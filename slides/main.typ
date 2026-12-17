@@ -2,22 +2,52 @@
 #import "@preview/fletcher:0.5.8": diagram, edge, node
 #import "@preview/lilaq:0.5.0" as lq
 
-#let accent = rgb("0267A5")
+// The look follows the Metropolis theme of my transformer talk.
+#let accent = blue.darken(30%)
+#let ink = rgb("23373b")
 #let built = rgb("2E7D32")
 #let missing = rgb("B0533A")
-#let planned = rgb("B8860B")
+#let planned = rgb("9A6F00")
 #let quiet = luma(90)
 
+#let side = 1.8cm
+#let top-margin = 3.1cm
+
 #set document(title: "An oxygen tip, unattended", author: "Martin Kronberger")
-#set page(width: 33.867cm, height: 19.05cm, margin: (x: 1.8cm, top: 1.5cm, bottom: 1.3cm), footer: context {
-  set text(13pt, fill: quiet)
-  grid(columns: (1fr, auto), align: horizon, image("assets/rusty-tip.svg", height: 0.75cm), counter(page).display())
-})
-#set text(font: "Inter", size: 21pt, lang: "en")
+#set page(
+  width: 33.867cm,
+  height: 19.05cm,
+  margin: (x: side, top: top-margin, bottom: 1.5cm),
+  fill: rgb("fafafa"),
+  footer: context {
+    let (now, last) = (counter(page).get().first(), counter(page).final().first())
+    set text(15pt, fill: ink)
+    align(right)[#now / #last]
+    place(bottom + left, dx: -side, dy: -1.5pt, line(length: 33.867cm, stroke: 3pt + accent.lighten(70%)))
+    place(bottom + left, dx: -side, dy: -1.5pt, line(length: 33.867cm * now / last, stroke: 3pt + accent))
+  },
+)
+#set text(font: "Libertinus Serif", size: 23pt, fill: ink, lang: "en")
 #set par(leading: 0.6em)
 #set list(marker: text(accent)[•], spacing: 0.9em)
-#show heading: it => block(below: 1em, text(31pt, fill: accent, weight: "bold", it.body))
-#let caption(body) = text(14pt, fill: quiet, body)
+// Bold is blue, unless the text already has a colour of its own.
+#show strong: it => context if text.fill == ink { text(accent, it) } else { it }
+// The title bar, with the TU signet at its right end.
+#show heading: it => place(top + left, dx: -side, dy: -top-margin, block(
+  width: 33.867cm,
+  height: 2.1cm,
+  fill: accent,
+  inset: (left: side, right: 0.5cm),
+  grid(
+    columns: (1fr, auto),
+    rows: 100%,
+    align: horizon,
+    text(30pt, fill: white, weight: "medium", it.body),
+    // The letters are cut out of the signet, so it needs white behind it.
+    block(fill: white, radius: 0.25cm, inset: 0.04cm, image("assets/tu-signet.pdf", height: 1.6cm)),
+  ),
+))
+#let caption(body) = text(15pt, fill: quiet, body)
 
 // 1. The problem
 = We want a microscope that makes its own oxygen tip
@@ -54,9 +84,9 @@
   let state(pos, name, title, body, color: built, dash: none) = node(
     pos,
     align(center, {
-      text(18pt, weight: "bold", title)
+      text(20pt, weight: "bold", title)
       linebreak()
-      text(13pt, body)
+      text(15pt, body)
     }),
     name: name,
     fill: color.lighten(85%),
@@ -65,7 +95,7 @@
     width: 4.7cm,
     height: 2cm,
   )
-  let says(pos, body, color: luma(40)) = node(pos, align(center, text(13pt, fill: color, body)), inset: 2pt)
+  let says(pos, body, color: luma(40)) = node(pos, align(center, text(15pt, fill: color, body)), inset: 2pt)
   let later = (paint: planned, thickness: 1.6pt, dash: "dashed")
   let open = 1.6pt + missing
   diagram(
@@ -169,9 +199,9 @@
   let box(pos, name, title, body, color, dash: none) = node(
     pos,
     align(center, {
-      text(18pt, weight: "bold", title)
+      text(20pt, weight: "bold", title)
       linebreak()
-      text(13pt, body)
+      text(15pt, body)
     }),
     name: name,
     fill: color.lighten(85%),
@@ -180,7 +210,7 @@
     width: 6cm,
     height: 2cm,
   )
-  let says(pos, body, color: luma(40)) = node(pos, text(14pt, fill: color, body), inset: 2pt)
+  let says(pos, body, color: luma(40)) = node(pos, text(16pt, fill: color, body), inset: 2pt)
   let later = (paint: planned, thickness: 1.6pt, dash: "dashed")
   diagram(
     spacing: (3.4cm, 1.7cm),

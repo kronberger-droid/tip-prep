@@ -278,13 +278,20 @@
   [
     We had *no detector*, so we build one:
 
-    #set enum(numbering: n => text(accent, weight: "bold")[#n.], spacing: 1em)
-    + *Level* the surface
-    + *Smooth out* the single atoms
-    + *Remove* dirt on the surface
-    + *Find* troughs darker than the Cu on both sides
-    + *Find* the direction they run in
-    + *Join* them into rows
+    // Order and methods as in src/analyzer/cuox_mask.rs of rusty-tip.
+    #let step(n, what, how) = (text(accent, weight: "bold")[#n.], [#what \ #text(17pt, fill: quiet, how)])
+    #grid(
+      columns: (auto, 1fr),
+      column-gutter: 0.5cm,
+      row-gutter: 0.62cm,
+      align: top,
+      ..step(1)[*Level* the surface][robust plane fit],
+      ..step(2)[*Find the direction* of the rows][angle search over 180°],
+      ..step(3)[*Remove* dirt][morphological opening along the rows],
+      ..step(4)[*Smooth out* the single atoms][morphological opening across the rows],
+      ..step(5)[*Find* dark troughs][sliding window against the Cu on both sides],
+      ..step(6)[*Join* them into rows][majority filter, connected regions],
+    )
   ],
 )
 #pagebreak()

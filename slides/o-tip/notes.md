@@ -40,8 +40,8 @@ If somebody asks:
 ## 5. Finding the copper oxide rows
 
 We had no detector, so we build one.
-We level the scan, smooth out the atoms and remove the dirt.
-Then we look for dark troughs, find their direction, and join them into rows.
+We level the scan and find the direction of the rows.
+Then we remove dirt, smooth out the atoms, look for dark troughs, and join them into rows.
 
 ## 6. When to stop the fingerprint
 
@@ -61,7 +61,13 @@ All scans are from `tip_dataset`.
   The marking is the real output of `CuoxMaskFinder` in rusty-tip.
   It misses the narrow row at the left edge, a known limit.
 - "No detector": rusty-tip got a first one for exported images in March 2026, the one for scan files shown here is from December 2026.
-- Detector steps: shortened from `docs/cuox-finder.md` in rusty-tip.
+- Detector steps: in the order of `src/analyzer/cuox_mask.rs` in rusty-tip.
+  1. Level: least-squares plane through the largest terrace, outliers dropped in 10 rounds. Also tried with the scan lines aligned (median of differences), and the clearer result wins.
+  2. Direction: the angle where the troughs add up to the most, first in steps of 2°, then 0.25°.
+  3. Dirt: a grey opening along the rows, only where a spot stands out by more than 30 pm.
+  4. Atoms: a grey opening across the rows, just wider than the row spacing of 0.51 nm.
+  5. Troughs: windows of 1.5 to 12 nm, the best by depth times the root of the width.
+  6. Join: majority over 4 nm along the rows, then connected regions, cut at half depth.
   It was tuned by eye on 70 scans, and a test on new ones is still open.
 - The Δf curve is a sketch, not a measurement.
 - Fingerprint: `SFig4_Al2O3(0001)_B3_103`, 3 August 2023, not part of `tip_dataset`.

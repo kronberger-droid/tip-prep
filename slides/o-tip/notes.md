@@ -62,6 +62,13 @@ If somebody asks: both read the scan while it is being made, and both start with
 The LSTM network looks at windows of 20 lines and hands one state from window to window.
 The transformer takes every line alone and looks back at all earlier lines, so it can answer from the first line on.
 
+## Backup: settings as extra input
+
+If somebody asks: this is an idea, it is not built.
+Bias, amplitude and setpoint change how a scan looks, and every saved scan carries them.
+In training we hide them at random, so the model also works without them.
+The loop has to vary the settings, but in the same way for good and bad tips, otherwise the settings give away the answer.
+
 ## Where the numbers are from
 
 - Name: "oxygen-terminated copper tip", short "CuOx tip", as in the papers of Mönig et al. who introduced it.
@@ -118,3 +125,7 @@ The transformer takes every line alone and looks back at all earlier lines, so i
   Each network is about level with the CNN on its own test images, which only hints that the two are close.
 - Both were trained on H:Si(100) with 4 tip states. For the CuOx tip the last layer would have two classes, and the network has to be trained again.
 - The layer drawings leave out the activations (ReLU after each convolution, GELU in the transformer) and the dropout.
+- Settings: read from the headers of all 131 scans in `tip_dataset`, which all carry bias, scan size, setpoint and amplitude.
+  The temperature is 290 K in every file, so it says nothing, and the surface is only in the file name.
+  The comment can name the tip ("Cu tip -0.5 Hz"), so it must not go into the model.
+- Why the dataset cannot be used for it: 1 V bias appears only with Cu tips (3 of 8), 300 pm amplitude only with CuOx tips (57 of 123), and all scans of 4 and 5 nm are CuOx.

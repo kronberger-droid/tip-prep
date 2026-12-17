@@ -666,3 +666,54 @@
   )
   #place(bottom + left, caption[About 0.76 million parameters, 78% of them in the three transformer layers. ÷2: stride 2. From the code of spm-transformer-rs.])
 ]
+
+// An idea, not built: scan settings as optional extra input.
+#backup[
+  = Backup idea: settings that help, but may be missing
+  #let field(y, name, value) = layer((7cm, y), name, value, accent, width: 5cm, height: 1.5cm)
+  #let embed(y, body, color) = layer((14.2cm, y), body, none, color, width: 4.6cm, height: 1.2cm)
+  #diagram(
+    edge-stroke: wire,
+    layer((1.7cm, -2cm), [Scan file], [header], quiet, width: 3.4cm),
+    field(0cm, [Bias], [−0.2 V]),
+    field(-2cm, [Amplitude], [500 pm]),
+    field(-4cm, [Setpoint], [100 pA]),
+    ..(0cm, -2cm, -4cm).map(y => edge((3.4cm, -2cm), (4.5cm, y), "-|>")),
+    embed(0cm, [128 numbers], built),
+    embed(-2cm, ["unknown"], planned),
+    embed(-4cm, [128 numbers], built),
+    flow((9.5cm, 0cm), (11.9cm, 0cm)),
+    edge((9.5cm, -2cm), (11.9cm, -2cm), "-|>", stroke: (paint: planned, thickness: 1.4pt, dash: "dashed"), label: text(13pt, fill: planned)[hidden], label-side: left),
+    flow((9.5cm, -4cm), (11.9cm, -4cm)),
+    op((18.7cm, -2cm), [+], quiet),
+    ..(0cm, -2cm, -4cm).map(y => edge((16.5cm, y), (18.34cm, -2cm), "-|>")),
+    note((18.7cm, 0.1cm))[line token $t_j$],
+    edge((18.7cm, -0.3cm), (18.7cm, -1.64cm), "-|>"),
+    layer((23cm, -2cm), [Transformer], [unchanged], built, width: 4cm),
+    flow((19.06cm, -2cm), (21cm, -2cm)),
+    layer((28.5cm, -2cm), [Class], [every line], quiet, width: 3.2cm),
+    flow((25cm, -2cm), (26.9cm, -2cm)),
+  )
+  #v(0.7em)
+  #set text(19pt)
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    column-gutter: 1cm,
+    [
+      *One model, both ways*
+      - Hide settings at random in training
+      - The image has to be enough
+      - Test with and without
+    ],
+    [
+      *Scan size is special*
+      - Resample every line to the same nm per pixel
+      - A row then always has the same width
+    ],
+    [
+      *Data from the loop*
+      - Vary the settings, but never depending on the tip
+      - Else the model learns our habits, not the tip
+    ],
+  )
+]

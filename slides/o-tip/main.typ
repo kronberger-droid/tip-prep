@@ -69,7 +69,7 @@
     [
       #text(34pt)[Towards Unattended #cuox Tips] \
       #v(0.1em)
-      #text(21pt, fill: quiet)[Automating scanning probe microscopy with rusty-tip]
+      #text(21pt, fill: quiet)[Automating scanning probe microscopy with #box(baseline: 35%, image("assets/rusty-tip.png", height: 1.25cm))]
     ],
     image("assets/tu-signet.pdf", width: 3.6cm),
   )
@@ -83,12 +83,7 @@
     Technical University Vienna
   ]
   v(0.6em)
-  grid(
-    columns: (1fr, auto),
-    align: bottom,
-    text(17pt, datetime.today().display("[month repr:long] [day], [year]")),
-    image("assets/rusty-tip.svg", width: 4.2cm),
-  )
+  text(17pt, datetime.today().display("[month repr:long] [day], [year]"))
 })
 
 #title-slide
@@ -259,20 +254,10 @@
   )
 })
 #v(0.5em)
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1.4cm,
-  [
-    *Why it can wait*
-    - It only saves time, the fingerprint decides
-    - Today: 57 scans with a #cuox tip, 4 usable with a Cu tip
-  ],
-  [
-    *Which one then?*
-    - A simple score, set by hand
-    - A transformer that reads line by line, *if it beats the score*
-  ],
-)
+*Why it can wait*
+- It only saves time, the fingerprint decides
+- Today: 57 scans with a #cuox tip, 4 usable with a Cu tip
+- Every fingerprint labels one more scan
 #pagebreak()
 
 // 5. Where the rows are

@@ -29,11 +29,11 @@ Yellow is a classifier that we skip for now.
 Why skip it?
 It would only save time, since the fingerprint decides anyway.
 But every fingerprint labels the scan before it, so the loop collects the training data by itself.
-Then a transformer has to beat a simple score.
 
 If somebody asks:
 
 - Why not train it now? A sharp copper tip can look like a CuOx tip: the simple score gives 0.13 to 0.49 for Cu tips and 0.32 to 1.36 for CuOx tips.
+- Which one then? A simple score set by hand first, then a transformer, if it beats the score (see the backup slides).
 - Why a transformer? It can judge a scan before it is finished. On another surface (H:Si) it reaches 0.86 AUROC after 16 of 128 lines.
 - Has the labelling been tried? No, it needs the fingerprint first. While collecting, every tip gets one, also those that look like metal.
 

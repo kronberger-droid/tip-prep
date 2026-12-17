@@ -44,9 +44,17 @@ We level the scan, find the direction, remove dirt and single atoms, and what is
 (Five clicks: the window moves down the scan.)
 
 During the fingerprint the tip comes closer line by line.
-We correlate the oxygen lines with the copper lines.
-First they show the same pattern, so the correlation is close to one.
+Along a row, oxygen and copper alternate, so we can sort the lines: bright is oxygen, dark is copper.
+First both show the same pattern across the rows, so their correlation is close to one.
 When the oxygen pushes back, its pattern flips and the correlation drops below zero: we stop.
+
+If somebody asks:
+
+- How do you know which line is O? We do not see the element. The mean of every line goes up and down with the known period of 0.361 nm, here 18 lines. We fit that wave: lines near its top count as O, lines near its bottom as Cu, and the 40% in between are left out. That bright means O is known from the literature on CuOx tips.
+- What is in r? Two curves across the rows, the average O line and the average Cu line, without their smooth background. r says how well the one follows the other, in shape only. It is no force, no height and no frequency.
+- Does a negative r prove that oxygen pushes? Not alone. If O and Cu were swapped, r would be the same. It proves that the two kinds of line show opposite patterns. That it is the oxygen comes from the brightness and the literature.
+- Why not a limit in Hz? The strength of the ripple changes with the tip, the amplitude and the distance, the flip does not need a number in Hz.
+- What if it never flips? Then this rule never stops the scan, so a limit on how close the tip may come is needed too.
 
 ## 7. Stop 2: the tip changed
 

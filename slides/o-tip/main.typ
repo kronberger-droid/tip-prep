@@ -326,6 +326,17 @@
           stroke: 3.5pt + mark,
         ),
       )
+      // The lines taken as O and as Cu, beside the window.
+      for (lines, color) in ((now.o_lines, accent), (now.cu_lines, luma(110))) {
+        for l in lines {
+          place(
+            top + left,
+            dx: wide * (now.left + now.width) / finger.width_nm + 0.18cm,
+            dy: high * l / finger.lines,
+            rect(width: 0.5cm, height: high / finger.lines + 0.01cm, fill: color),
+          )
+        }
+      }
     }),
     {
       set text(15pt)
@@ -333,7 +344,7 @@
       lq.diagram(
         width: 9.2cm,
         height: high,
-        title: [Average lines in the window],
+        title: [Average O line and average Cu line],
         xlabel: [Across the rows (nm)],
         ylabel: [Ripple in Δf (Hz)],
         xlim: (0, now.width),
@@ -349,7 +360,7 @@
       lq.diagram(
         width: 7.6cm,
         height: high,
-        title: [Correlation $r$ of the two],
+        title: [Same pattern? Correlation $r$],
         xlabel: [Scan line],
         xlim: (60, 300),
         ylim: (-1.1, 1.1),
@@ -362,11 +373,12 @@
   )
   v(0.2em)
   recipe(
-    [*Window:* the last 36 lines, a few Cu--O rows and their edge],
-    [*Average* the lines on O and the lines on Cu],
-    [*Correlate:* \ #box[$r = 1$] same pattern, \ #box[$r = -1$] opposite],
+    [*Window:* the last 36 lines, three Cu--O rows and their edge],
+    [*Sort* the lines: \ bright = O, \ dark = Cu],
+    [*Correlate* both: \ #box[$r = 1$] same pattern, \ #box[$r = -1$] opposite],
     [*Stop* when $r < 0$ for a full O--Cu period],
   )
+  place(bottom + left, caption[O bright, Cu dark: known from the literature for #cuox tips. The atoms repeat every 0.36 nm, so the lines can be sorted.])
   pagebreak()
   if i < finger.steps.len() - 1 { counter(page).update(n => n - 1) }
 }

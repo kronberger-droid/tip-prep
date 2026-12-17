@@ -48,32 +48,45 @@
 ))
 #let caption(body) = text(15pt, fill: quiet, body)
 
+// A square or wider scan with a scale bar: `bar` of `across`, both in nm.
+#let scan(file, width, across, bar) = box({
+  image(file, width: width)
+  place(bottom + left, dx: 0.35cm, dy: -0.35cm, block(fill: white.transparentize(20%), inset: 0.15cm, radius: 2pt, {
+    set align(center)
+    set text(13pt, fill: black)
+    stack(spacing: 0.12cm, [#bar nm], line(length: width * bar / across, stroke: 2.5pt + black))
+  }))
+})
+
 // 1. The problem
 = We want a microscope that makes its own oxygen tip
 #grid(
-  columns: (1fr, 12.2cm),
-  column-gutter: 1.4cm,
+  columns: (1fr, auto),
+  column-gutter: 1.1cm,
   align: horizon,
   [
-    - A single O atom on the tip shows what a bare metal tip cannot.
+    - One O atom on the tip, and single atoms appear.
     - Today it is made by hand: pulse, dip, look, repeat.
     - The surface offers the atom: rows of copper oxide on Cu(110).
 
-    #v(0.4em)
+    #v(0.3em)
     #block(fill: accent.lighten(88%), inset: 0.8em, radius: 5pt, width: 100%)[
       *Our own challenge:* from a blunt tip to a confirmed O tip, with nobody watching.
     ]
-    #v(0.4em)
-    #grid(columns: (auto, 1fr), column-gutter: 0.8cm, align: horizon,
-      image("assets/rusty-tip.svg", width: 4.6cm),
-      text(16pt)[Built on *rusty-tip*, our open Rust library for automating scanning probe microscopes.],
-    )
   ],
-  [
-    #image("assets/scan.png", width: 100%)
-    #caption[Cu(110), 30 nm wide. The dark bands are the oxide rows.]
-  ],
+  grid(
+    columns: 2,
+    column-gutter: 0.4cm,
+    row-gutter: 0.45cm,
+    scan("assets/cu-tip.png", 8.2cm, 10, 2), scan("assets/o-tip.png", 8.2cm, 10, 2),
+    align(center)[*Cu tip*], align(center)[*O tip*],
+    grid.cell(colspan: 2, align(center, caption[Same sample, same day, same settings])),
+  ),
 )
+#place(bottom + left, grid(columns: 2, column-gutter: 0.8cm, align: horizon,
+  image("assets/rusty-tip.svg", width: 4.6cm),
+  text(17pt)[Built on *rusty-tip*, our open Rust library for automating scanning probe microscopes.],
+))
 #pagebreak()
 
 // 2. The state machine, after the graph in docs/plans/o-tip-pickup.md of rusty-tip
@@ -141,55 +154,87 @@
 = Where are the rows?
 #grid(
   columns: (auto, auto, 1fr),
-  column-gutter: 0.9cm,
+  column-gutter: 0.8cm,
   align: horizon,
-  [#image("assets/scan.png", height: 10.6cm) #caption[the scan, 30 nm wide]],
-  [#image("assets/rows-marked.png", height: 10.6cm) #caption[what the finder marks]],
+  [#scan("assets/rows-scan.png", 10.6cm, 30, 5) \ #caption[the scan, with a Cu tip]],
+  [#scan("assets/rows-marked.png", 10.6cm, 30, 5) \ #caption[what our detector marks]],
   [
+    - We started *without a detector*, so we built one
     - Every pixel: row or not
-    - Copes with steps, dirt and rows that end
-    - Tuned by eye on 70 scans
+    - Copes with tilt, steps and dirt
 
     #v(0.3em)
-    #text(missing)[*Open:*] a test on scans it has not seen
+    #text(missing)[*Open:*] tuned by eye on 70 scans, no test on new ones yet
   ],
 )
 #pagebreak()
 
-// 4. When to stop
-= When do we stop the fingerprint?
-#grid(
-  columns: (auto, 1fr),
-  column-gutter: 1.2cm,
-  align: horizon,
-  {
-    set text(16pt)
-    let line = (8, 110, 178, 212, 280)
-    lq.diagram(
-      width: 15.5cm,
-      height: 9.4cm,
-      xlabel: [Scan line, the tip gets closer],
-      ylabel: [Rows against the gaps (Hz)],
-      xlim: (0, 296),
-      ylim: (-0.27, 0.15),
-      legend: (position: bottom + left),
-      lq.hlines(0.02, stroke: (paint: luma(90), dash: "dashed")),
-      lq.vlines(204, stroke: 1.5pt + missing),
-      lq.plot(line, (0.00, -0.02, 0.00, 0.05, 0.08), color: accent, stroke: 2.5pt, mark-size: 8pt, label: [on O]),
-      lq.plot(line, (0.00, -0.05, -0.14, -0.21, -0.23), color: luma(130), stroke: 2.5pt, mark-size: 8pt, label: [on Cu]),
-      lq.place(198, 0.115, align: right, text(missing)[*stop*]),
-    )
-  },
-  [
-    - Loop off, the tip comes closer line by line
-    - Too far shows nothing, too close costs the atom
-    - *Stop once the rows on O turn brighter than the gaps*
-
-    #v(0.3em)
-    #text(missing)[*Open:*] tried on one scan, and the threshold comes from the same one
-  ],
-)
-#pagebreak()
+// 4. When to stop. One page per step: the marked line moves down the scan
+// and its profile joins the plot. All steps carry the same page number.
+#let finger = json("assets/fingerprint.json")
+#let depth(i) = (rgb("7fb8dc"), rgb("4f9bcb"), rgb("2474b3"), rgb("084a8c"), missing).at(i)
+#for step in range(1, finger.profiles.len() + 1) {
+  [= When do we stop the fingerprint?]
+  let wide = 10cm
+  let high = wide * finger.height_nm / finger.width_nm
+  let shown = finger.profiles.slice(0, step)
+  grid(
+    columns: (auto, 1fr),
+    column-gutter: 1cm,
+    align: top,
+    {
+      box(width: wide, height: high, {
+        image("assets/fingerprint.png", width: wide, height: high)
+        for (i, p) in shown.enumerate() {
+          let now = i == step - 1
+          place(top + left, dy: high * (p.line + 0.5) / finger.lines, line(
+            length: wide,
+            stroke: (if now { 4pt } else { 2pt }) + depth(i),
+          ))
+        }
+      })
+      linebreak()
+      caption[O tip, loop off, scanned top to bottom]
+    },
+    {
+      set text(16pt)
+      lq.diagram(
+        width: 15.6cm,
+        height: high,
+        xlabel: [Across the rows (nm)],
+        ylabel: [Frequency shift Δf (Hz)],
+        xlim: (0, finger.width_nm),
+        ylim: (-15.8, -4),
+        ..shown.enumerate().map(((i, p)) => lq.plot(
+          range(p.df.len()).map(k => k * finger.step_nm),
+          p.df,
+          mark: none,
+          color: depth(i),
+          stroke: if i == step - 1 { 3.5pt } else { 2pt },
+        )),
+        lq.place(0.1, -15.1, align: left + horizon, text(18pt, fill: depth(step - 1), weight: "bold")[
+          #let closer = calc.round(-shown.last().z_pm)
+          #if closer == 0 [start height] else [#closer pm closer]
+        ]),
+      )
+    },
+  )
+  v(0.1em)
+  set text(21pt)
+  grid(
+    columns: (1fr, 1.15fr),
+    column-gutter: 1cm,
+    [
+      - Too far shows nothing, too close costs the atom
+      - *The closer the tip, the clearer the atoms*
+    ],
+    [
+      #text(missing)[*Open:*] when is it enough? Our first rule worked on one scan, but a first check on 43 others gave only 12.
+    ],
+  )
+  pagebreak()
+  if step < finger.profiles.len() { counter(page).update(n => n - 1) }
+}
 
 // 5. The classifier
 = The fingerprint teaches the classifier

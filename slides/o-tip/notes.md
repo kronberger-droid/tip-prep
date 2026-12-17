@@ -5,7 +5,7 @@ About 25 seconds a slide, a little more on the graph.
 ## 1. The problem
 
 We brought our own challenge.
-A scanning probe microscope sees much more with a single oxygen atom on its tip.
+This is the same surface on the same day, once with a copper tip and once with a single oxygen atom on it.
 Today somebody makes that tip by hand: pulse, dip, look at the scan, and start again.
 We want to go from a blunt tip to a confirmed oxygen tip with nobody watching.
 We build it on rusty-tip, our open library for automating these microscopes.
@@ -23,14 +23,18 @@ The loop works without it, so we skip it for now.
 ## 3. Where are the rows?
 
 The oxygen sits in these dark rows, so we have to hit one.
-Our finder marks every pixel, even with dirt on the surface or rows that end inside the image.
+We started without a detector, so we built one.
+It marks every pixel as row or not, even on a tilted and dirty surface.
 
 ## 4. When to stop the fingerprint
 
+(Five clicks: the line moves down the scan and its profile joins the plot.)
+
 For the fingerprint we switch the feedback off and lower the tip while it scans.
-Too far away we see nothing, too close we lose the atom.
-So we stop once the rows turn brighter than the gaps.
-That worked on one recorded scan, so we need more.
+Far away the profile is flat.
+Closer, the single rows appear.
+But too close, and we lose the atom.
+When it is enough is still open: our first rule worked on one scan, but not on most others.
 
 ## 5. The classifier
 
@@ -48,9 +52,19 @@ If somebody asks:
 
 ## Where the numbers are from
 
-- Rows marked: `CuoxMaskFinder` of rusty-tip on the poster's scan `Cu(110)_bad.png`.
-  The image has no height scale any more, so 200 pm from black to white was assumed; the rows come out nearly the same from 60 to 300 pm.
-- Stop rule: one recorded constant-height scan, means over 17 lines each.
-  The rule fires at line 204 with a threshold of 0.02 Hz, which was chosen on the same scan.
+All scans are from `tip_dataset`.
+
+- Cu tip and O tip: `MgAl2O4(111)_A02_0039` and `_0044`, 24 April 2025, 10:15 and 13:26, both 30 nm at -0.2 V, cut to 10 nm.
+- Rows: `Zeolite_A02_0006`, a Cu tip, 30 nm.
+  The marking is the real output of `CuoxMaskFinder` in rusty-tip.
+  It misses the narrow row at the left edge, a known limit.
+- Started without a detector: the first one came into rusty-tip in March 2026, the one shown here in December 2026.
+- Fingerprint: `MgAl2O4(001)_F03_0178`, labelled "Worked".
+  Each profile is the mean of three lines on a Cu line (the dark spots), forward and backward.
+- First stop rule: stop once the rows turn brighter than the gaps on the O lines, by more than 0.02 Hz.
+  It fired on the scan it was set on (`SFig4_Al2O3(0001)_B3_103`).
+  On the 43 close-ups with a clear ripple it fired in 12, and in 4 of the 13 labelled "Worked".
+  The ripple on the Cu lines grew in 42 of the 43.
+  This was a quick check with band edges found automatically, not a full test.
 - Scores: labelled frames, see `docs/plans/image-checks.md` in rusty-tip.
 - 0.86 AUROC: spm-transformer-rs, `RESEARCH.md` 3.10 to 3.12, on Gordon's H:Si data.

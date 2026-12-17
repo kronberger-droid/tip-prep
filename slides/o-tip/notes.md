@@ -4,31 +4,28 @@ About 20 seconds a slide.
 
 ## 1. The task
 
-We brought our own task: turn a blunt tip into a CuOx tip, with nobody watching.
+We want to turn a blunt tip into a CuOx tip, with nobody watching.
 That is a copper tip that ends in a single oxygen atom.
-We make it on copper, Cu(110), that is partly covered with rows of copper oxide: the tip picks the oxygen up there.
-And this is what it is for, the same aluminium oxide surface twice: with a copper tip you see triangles, with a CuOx tip you see the single atoms, and which ones are oxygen.
+It picks the oxygen up from copper that is partly covered with stripes of copper oxide.
+And this is what it is for: on aluminium oxide, a copper tip shows triangles, a CuOx tip shows single atoms.
 
 ## 2. The frequency shift
 
 Our tip vibrates, and the surface changes its frequency.
-That change is delta f, and it is our main signal.
+That change is delta f, our main signal.
 A blunt tip feels a strong pull, a sharp one only a weak pull.
-Very close to the surface the pull turns into a push, and delta f rises again.
+Very close, the pull turns into a push, and delta f rises again.
 
 ## 3. The state machine
 
 Tip prep makes the tip sharp.
-Then we find a copper oxide row, touch it to pick up an oxygen atom, and check the tip.
+Then we find a copper oxide stripe, touch it to pick up an oxygen atom, and check the tip.
 The fingerprint is a close-up scan that shows whether the oxygen is really there.
 Green exists, red is what we build.
-Yellow is a classifier that we skip for now.
 
 ## 4. The classifier
 
-Why skip it?
-It would only save time, since the fingerprint decides anyway.
-But every fingerprint labels the scan before it, so the loop collects the training data by itself.
+A classifier would only save time, so we skip it for now, and every fingerprint gives us one more labelled scan to train it later.
 
 If somebody asks:
 
@@ -37,25 +34,30 @@ If somebody asks:
 - Why a transformer? It can judge a scan before it is finished. On another surface (H:Si) it reaches 0.86 AUROC after 16 of 128 lines.
 - Has the labelling been tried? No, it needs the fingerprint first. While collecting, every tip gets one, also those that look like metal.
 
-## 5. Finding the copper oxide rows
+## 5. Finding the copper oxide stripes
 
-We had no detector, so we build one.
-We level the scan and find the direction of the rows.
-Then we remove dirt, smooth out the atoms, look for dark troughs, and join them into rows.
+We had no detector for the stripes, so we build one.
+We level the scan, find the direction, remove dirt and single atoms, and what is left are dark troughs: our stripes.
 
 ## 6. Stop 1: the oxygen pushes back
 
 (Five clicks: the window moves down the scan.)
 
 During the fingerprint the tip comes closer line by line.
-We average the oxygen lines and the copper lines, and correlate the two.
+We correlate the oxygen lines with the copper lines.
 First they show the same pattern, so the correlation is close to one.
 When the oxygen pushes back, its pattern flips and the correlation drops below zero: we stop.
 
 ## 7. Stop 2: the tip changed
 
-Here the rows suddenly vanish, so the tip is a different one.
-We see that on the bare copper: the signal jumps although nobody moved the tip.
+Here the stripe suddenly vanishes: the tip has changed.
+The signal on the bare copper jumps, although nobody moved the tip.
+Both rules are a first version, tried on recorded scans.
+Next we run the whole loop in simulation, then on the microscope.
+
+If somebody asks:
+
+- Stripes or rows? A stripe is the wide band, several nm across. The rows are the single Cu-O chains in it, 0.51 nm apart.
 
 ## Backup: the two networks
 
@@ -80,9 +82,9 @@ The loop has to vary the settings, but in the same way for good and bad tips, ot
 - Only a CuOx tip? A comparison of metal, CO, Xe and CuOx tips on oxidised Cu(110) found a clear contrast between Cu and O only for CuOx (Schulze Lammers et al., Nanoscale 2021, summed up in arXiv:2402.11045).
   On Al2O3 the figure only compares it with a Cu tip.
 - Stop 1: the same paper reads its fingerprint scan this way, with repulsive (bright) O and attractive (dark) Cu while the tip comes closer.
-- Rows, from `tip_dataset`: `Zeolite_A02_0006`, a Cu tip, 30 nm.
+- Stripes, from `tip_dataset`: `Zeolite_A02_0006`, a Cu tip, 30 nm.
   The marking is the real output of `CuoxMaskFinder` in rusty-tip.
-  It misses the narrow row at the left edge, a known limit.
+  It misses the narrow stripe at the left edge, a known limit.
 - "No detector": rusty-tip got a first one for exported images in March 2026, the one for scan files shown here is from December 2026.
 - Detector steps: in the order of `src/analyzer/cuox_mask.rs` in rusty-tip.
   1. Level: least-squares plane through the largest terrace, outliers dropped in 10 rounds. Also tried with the scan lines aligned (median of differences), and the clearer result wins.

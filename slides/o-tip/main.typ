@@ -103,7 +103,7 @@
     A #cuox tip is a copper tip that ends in a *single oxygen atom*.
 
     #v(0.3em)
-    We make it on *partially oxidized Cu(110)*: bare copper with rows of copper oxide.
+    We make it on *partially oxidized Cu(110)*: bare copper with stripes of copper oxide.
   ],
   [
     #grid(
@@ -158,7 +158,7 @@
 #pagebreak()
 
 // 3. The state machine, after the graph in docs/plans/o-tip-pickup.md of rusty-tip
-= One loop: sharpen, find a row, dip, check
+= One loop: sharpen, find a stripe, dip, check
 #v(0.2em)
 #align(center, {
   let state(pos, name, title, body, color: built, dash: none) = node(
@@ -182,8 +182,8 @@
     spacing: (1.5cm, 1.5cm),
     edge-stroke: 1.6pt + luma(70),
     state((0, 0), <prep>)[Tip prep][Δf sharp, stable],
-    state((1, 0), <overview>, color: missing)[Overview][scan, find rows],
-    state((2, 0), <dip>)[Dip][touch a row],
+    state((1, 0), <overview>, color: missing)[Overview][scan, find stripes],
+    state((2, 0), <dip>)[Dip][touch a stripe],
     state((3, 0), <check>)[Check][scan again, Δf],
     state((4, 0), <finger>, color: missing)[Fingerprint][close-up scan],
     state((3, -1.25), <classify>, color: planned, dash: "dashed")[Classify][#cuox or Cu tip?],
@@ -213,7 +213,7 @@
   columns: (1fr, 1fr, 1fr),
   column-gutter: 1cm,
   text(17pt)[#text(built)[*Built:*] tip prep runs on the real microscope, dip and check in simulation.],
-  text(17pt)[#text(missing)[*What we build:*] finding the rows, the fingerprint, and the full loop.],
+  text(17pt)[#text(missing)[*What we build:*] finding the stripes, the fingerprint, and the full loop.],
   text(17pt)[#text(planned)[*Skipped for now:*] a classifier before the fingerprint.],
 )
 #pagebreak()
@@ -261,7 +261,8 @@
 #pagebreak()
 
 // 5. Where the rows are
-= Finding the copper oxide rows
+// A stripe is a wide band of CuOx; "rows" on the later slides are the Cu-O chains in it.
+= Finding the copper oxide stripes
 #grid(
   columns: (auto, 1fr),
   column-gutter: 1.4cm,
@@ -278,11 +279,11 @@
       row-gutter: 0.62cm,
       align: top,
       ..step(1)[*Level* the surface][robust plane fit],
-      ..step(2)[*Find the direction* of the rows][angle search over 180°],
-      ..step(3)[*Remove* dirt][morphological opening along the rows],
-      ..step(4)[*Smooth out* the single atoms][morphological opening across the rows],
+      ..step(2)[*Find the direction* of the stripes][angle search over 180°],
+      ..step(3)[*Remove* dirt][morphological opening along the stripes],
+      ..step(4)[*Smooth out* the single atoms][morphological opening across the stripes],
       ..step(5)[*Find* dark troughs][sliding window against the Cu on both sides],
-      ..step(6)[*Join* them into rows][majority filter, connected regions],
+      ..step(6)[*Join* them into stripes][majority filter, connected regions],
     )
   ],
 )
@@ -361,7 +362,7 @@
   )
   v(0.2em)
   recipe(
-    [*Window:* the last 36 lines, a few rows and their edge],
+    [*Window:* the last 36 lines, a few Cu--O rows and their edge],
     [*Average* the lines on O and the lines on Cu],
     [*Correlate:* \ #box[$r = 1$] same pattern, \ #box[$r = -1$] opposite],
     [*Stop* when $r < 0$ for a full O--Cu period],
@@ -375,7 +376,7 @@
 #let change = json("assets/tip-change.json")
 #{
   let wide = 11.6cm
-  let high = 7.6cm
+  let high = 6.2cm
   let last = change.fires
   grid(
     columns: (auto, auto),
@@ -413,11 +414,16 @@
   )
   v(0.2em)
   recipe(
-    [*Average* the bare Cu on both sides of the rows],
+    [*Average* the bare Cu on both sides of the stripe],
     [*Compare* three lines before with three lines after],
     [*Stop* at a jump above 0.1 Hz and 6 times the noise, if the height stayed the same],
   )
 }
+
+#v(1fr)
+#text(21pt)[*Next:* the whole loop in simulation, then on the microscope.]
+\
+#caption[Both stop rules are a first version, tried on recorded scans only.]
 
 #metadata(none) <last>
 

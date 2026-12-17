@@ -9,6 +9,7 @@ Writing and figures for automatic, reproducible preparation of SPM tips
 | `report/` | Project work write-up |
 | `poster/` | Conference poster |
 | `figures/` | Per-run plots of tip-prep runs: frequency shift and pulse sequence |
+| `slides/` | Two-minute talk on the O-terminated tip, with speaker notes |
 
 Each folder is its own Typst project. Build from inside it, so that
 root-relative paths like `/data/...` resolve against that folder:

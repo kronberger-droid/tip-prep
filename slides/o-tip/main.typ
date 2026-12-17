@@ -511,3 +511,158 @@
   )
   #caption[Same dataset, H:Si(100), but each column has its own test images: compare with the plain CNN, not across.]
 ]
+
+// The layers of both networks, one page each: what happens to a single window or
+// line on top, the memory over the scan below. Shapes are on the arrows.
+#let backup = page.with(footer: align(right, text(15pt, fill: ink)[Backup]))
+#let wire = 1.4pt + luma(70)
+#let layer(pos, title, body, color, width: 3.3cm, height: 1.9cm) = node(
+  pos,
+  align(center, {
+    set par(leading: 0.35em)
+    text(15pt, weight: "bold", title)
+    if body != none { parbreak(); v(-0.55em); text(13pt, body) }
+  }),
+  fill: color.lighten(85%),
+  stroke: 1.4pt + color,
+  corner-radius: 5pt,
+  width: width,
+  height: height,
+  inset: 3pt,
+)
+#let op(pos, sign, color) = node(pos, text(16pt, sign), shape: "circle", radius: 0.36cm, inset: 0pt, fill: white, stroke: 1.4pt + color)
+#let note(pos, body, color: luma(40), width: auto) = node(pos, text(14pt, fill: color, body), inset: 2pt, width: width)
+#let frame(from, to, color) = node(
+  ((from.at(0) + to.at(0)) / 2, (from.at(1) + to.at(1)) / 2),
+  [],
+  width: to.at(0) - from.at(0),
+  height: from.at(1) - to.at(1),
+  fill: color.lighten(95%),
+  stroke: (paint: color, thickness: 1.2pt, dash: "dashed"),
+  corner-radius: 8pt,
+  snap: false,
+  layer: -1,
+)
+#let flow(from, to, shape: none) = edge(from, to, "-|>", stroke: wire, label: if shape != none { text(13pt, shape) }, label-side: left, label-sep: 3pt)
+
+#backup[
+  = Backup: CNN + LSTM, layer by layer
+  #let block(x, filters, first) = node(
+    (x, 0cm),
+    {
+      set align(center)
+      let bar(body, color) = rect(width: 4.3cm, height: 0.75cm, inset: 0pt, radius: 3pt, fill: color, align(center + horizon, text(14pt, fill: white, body)))
+      stack(spacing: 0.13cm, text(16pt, weight: "bold", filters), v(0.1cm), bar(first, accent), bar([Conv 3×3], accent), bar([Max pool 2×2], built))
+    },
+    width: 4.9cm,
+    height: 3.7cm,
+    fill: accent.lighten(85%),
+    stroke: 1.4pt + accent,
+    corner-radius: 5pt,
+    inset: 3pt,
+  )
+  #let gate(x, name, kind) = layer((x, -7.4cm), name, kind, missing, width: 2.3cm, height: 1.4cm)
+  #let red = 1.4pt + missing
+  #diagram(
+    edge-stroke: wire,
+    layer((1.5cm, 0cm), [Window], [30 lines], quiet, width: 3cm),
+    block(7.7cm, [32 filters], [Conv 7×7, stride 2]),
+    block(14.85cm, [64 filters], [Conv 3×3]),
+    block(22cm, [128 filters], [Conv 3×3]),
+    layer((28.4cm, 0cm), [Flatten], [896 numbers: $x_j$], quiet, width: 3.7cm),
+    flow((3cm, 0cm), (5.25cm, 0cm), shape: [30×128]),
+    flow((10.15cm, 0cm), (12.4cm, 0cm), shape: [6×30]),
+    flow((17.3cm, 0cm), (19.55cm, 0cm), shape: [3×15]),
+    flow((24.45cm, 0cm), (26.65cm, 0cm), shape: [1×7]),
+    // The LSTM cell: the cell state c on top, the output h at the bottom.
+    frame((4.4cm, -2.9cm), (20.6cm, -9.7cm), missing),
+    note((12.5cm, -3.5cm), color: missing)[*LSTM cell, 256 units:* the same cell for every window],
+    note((2.6cm, -4.9cm))[memory $c_(j-1)$],
+    note((2.6cm, -9.1cm))[output $h_(j-1)$],
+    op((7.4cm, -4.9cm), [×], missing),
+    op((13cm, -4.9cm), [+], missing),
+    op((13cm, -6cm), [×], missing),
+    op((18.8cm, -7.4cm), [×], missing),
+    gate(7.4cm, [Forget], [σ]),
+    gate(10.3cm, [Input], [σ]),
+    gate(13cm, [New], [tanh]),
+    gate(16.2cm, [Output], [σ]),
+    edge((4cm, -4.9cm), (7.04cm, -4.9cm), "-|>", stroke: 2.4pt + missing),
+    edge((7.76cm, -4.9cm), (12.64cm, -4.9cm), "-|>", stroke: 2.4pt + missing),
+    edge((13.36cm, -4.9cm), (21.6cm, -4.9cm), "-|>", stroke: 2.4pt + missing),
+    edge((7.4cm, -6.7cm), (7.4cm, -5.26cm), "-|>", stroke: red),
+    edge((10.3cm, -6.7cm), (10.3cm, -6cm), (12.64cm, -6cm), "-|>", stroke: red),
+    edge((13cm, -6.7cm), (13cm, -6.36cm), "-|>", stroke: red),
+    edge((13cm, -5.64cm), (13cm, -5.26cm), "-|>", stroke: red),
+    edge((17.35cm, -7.4cm), (18.44cm, -7.4cm), "-|>", stroke: red),
+    edge((18.8cm, -4.9cm), (18.8cm, -7.04cm), "-|>", stroke: red, label: text(13pt)[tanh], label-side: left),
+    // h and x reach every gate.
+    edge((4cm, -9.1cm), (16.2cm, -9.1cm), (16.2cm, -8.1cm), "-|>", stroke: wire),
+    ..(7.4cm, 10.3cm, 13cm).map(x => edge((x, -9.1cm), (x, -8.1cm), "-|>", stroke: wire)),
+    edge((5.6cm, -10.5cm), (5.6cm, -9.1cm), "-", stroke: wire),
+    note((6.9cm, -10.4cm))[window $x_j$],
+    edge((18.8cm, -7.76cm), (18.8cm, -9.1cm), (22.9cm, -9.1cm), "-|>", stroke: wire),
+    note((22.6cm, -4.9cm))[$c_j$],
+    note((21.7cm, -8.6cm))[$h_j$],
+    layer((24.4cm, -9.1cm), [Dense], [256 → 4], accent, width: 3.1cm),
+    flow((25.9cm, -9.1cm), (27.1cm, -9.1cm)),
+    layer((28.6cm, -9.1cm), [Class], [per window], quiet, width: 3cm),
+  )
+  #place(bottom + left, caption[About 1.5 million parameters, 80% of them in the LSTM. Layers: supplement of Gordon et al. 2020, for 30 lines.])
+]
+
+#backup[
+  = Backup: the transformer, layer by layer
+  #let xs = range(6).map(k => 1.65cm + k * 5.38cm)
+  #let shapes = ([1×128], [32×64], [64×32], [128×16], [128×8])
+  #let y = -6.3cm
+  #let green = 1.4pt + built
+  #diagram(
+    edge-stroke: wire,
+    layer((xs.at(0), 0cm), [One line], [128 points], quiet),
+    layer((xs.at(1), 0cm), [Conv 7], [32 filters, ÷2], accent),
+    layer((xs.at(2), 0cm), [Conv 3], [64 filters, ÷2], accent),
+    layer((xs.at(3), 0cm), [Conv 3], [128 filters, ÷2], accent),
+    layer((xs.at(4), 0cm), [Pool], [mean, to 8], built),
+    layer((xs.at(5), 0cm), [Linear], [to token $t_j$], quiet),
+    ..range(5).map(k => flow((xs.at(k) + 1.65cm, 0cm), (xs.at(k + 1) - 1.65cm, 0cm), shape: shapes.at(k))),
+    // One transformer layer, used three times.
+    frame((3.4cm, -2.6cm), (21.9cm, -8cm), built),
+    note((12.6cm, -3.2cm), color: built)[*Transformer layer, three in a row:* the only place where lines meet],
+    note((1.15cm, -4.2cm))[tokens \ $t_1$ to $t_j$],
+    op((1.15cm, y), [+], quiet),
+    note((1.6cm, -8.6cm))[line number, \ height range],
+    edge((1.15cm, -5cm), (1.15cm, -5.94cm), "-|>", stroke: wire),
+    edge((1.15cm, -7.8cm), (1.15cm, -6.66cm), "-|>", stroke: wire),
+    flow((1.51cm, y), (4.1cm, y)),
+    layer((5.3cm, y), [Norm], none, quiet, width: 2.4cm, height: 1.3cm),
+    flow((6.5cm, y), (7.4cm, y)),
+    layer((9.4cm, y), [Attention], [4 heads, causal], built, width: 4cm),
+    flow((11.4cm, y), (12.24cm, y)),
+    op((12.6cm, y), [+], built),
+    flow((12.96cm, y), (14cm, y)),
+    layer((15.2cm, y), [Norm], none, quiet, width: 2.4cm, height: 1.3cm),
+    flow((16.4cm, y), (17cm, y)),
+    layer((18.7cm, y), [Linear ×2], [128→512→128], accent, width: 3.4cm),
+    flow((20.4cm, y), (20.84cm, y)),
+    op((21.2cm, y), [+], built),
+    flow((21.56cm, y), (23.1cm, y)),
+    edge((3.75cm, y), (3.75cm, -4.4cm), (12.6cm, -4.4cm), (12.6cm, y + 0.36cm), "-|>", stroke: green),
+    edge((13.4cm, y), (13.4cm, -4.4cm), (21.2cm, -4.4cm), (21.2cm, y + 0.36cm), "-|>", stroke: green),
+    layer((24.6cm, y), [Norm, linear], [128 → 4], accent, width: 3.1cm),
+    flow((26.1cm, y), (27.1cm, y)),
+    layer((28.6cm, y), [Class], [every line], quiet, width: 3cm),
+    // What the causal mask lets every line see.
+    node((9.4cm, -10cm), inset: 0pt, grid(
+      columns: (0.36cm,) * 7,
+      rows: 0.36cm,
+      stroke: 0.6pt + white,
+      fill: (x, y) => if x <= y { built } else { luma(220) },
+      ..range(49).map(_ => []),
+    )),
+    edge((9.4cm, -8.65cm), (9.4cm, -7.25cm), "-|>", stroke: (paint: built, thickness: 1.4pt, dash: "dotted")),
+    note((14.6cm, -10cm), width: 7.6cm, align(left)[*Causal mask:* each line (row) sees only itself and the lines before it (green).]),
+    note((24.4cm, -10cm), width: 9cm, align(left)[*Green bypass:* the token is carried past each step, which only adds to it.]),
+  )
+  #place(bottom + left, caption[About 0.76 million parameters, 78% of them in the three transformer layers. ÷2: stride 2. From the code of spm-transformer-rs.])
+]

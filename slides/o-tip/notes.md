@@ -103,10 +103,13 @@ The transformer takes every line alone and looks back at all earlier lines, so i
 - 0.86 AUROC: spm-transformer-rs, `RESEARCH.md` 3.10 to 3.12, on Gordon's H:Si data.
 - LSTM network: Gordon et al., arXiv:1907.13401 (2020), section 3.3.
   A VGG-like 2D CNN (32, 64, 128 filters, two layers each) on a window of 20 lines, an LSTM in front of the last dense layer, 4 tip states.
-  The paper writes "256 hidden layers", which we read as 256 units.
+  The layers are in the supplement, figure "network structures", drawn for a window of 30 lines.
+  The paper writes "256 hidden layers": its LSTM kernel of 896 x 1024 means 256 units, since there are four gates.
+  The sizes on the arrows are worked out, not printed there: first convolution unpadded, the others padded, which gives exactly the 896 inputs of the LSTM.
+  The same layers give 1 469 412 parameters, 1 180 672 of them in the LSTM.
   0.960 AUROC and 0.847 balanced accuracy at the full scan.
 - Transformer: `CausalLineEncoder` in spm-transformer-rs, `docs/ARCHITECTURE.md`.
-  Three 1D convolutions (32, 64, 128 channels), 8 positions per line into one token of 128 numbers, 3 layers with 4 heads, causal mask, about 0.76 million parameters.
+  Three 1D convolutions (32, 64, 128 channels), 8 positions per line into one token of 128 numbers, 3 layers with 4 heads, causal mask, 757 956 parameters, 594 816 of them in the transformer layers, plus 256 for the height range.
   The height range of each line goes in as one extra number, since the line itself is scaled.
   0.926 AUROC and 0.753 balanced accuracy at the full scan, `RESEARCH.md` 3.10.
 - Same dataset, other test images: the 648 test images of the paper were never published, so we cut our own test set from the published file.
@@ -114,3 +117,4 @@ The transformer takes every line alone and looks back at all earlier lines, so i
   What we rebuilt is Gordon's plain CNN on the full image: 0.932 on our test images, 0.963 in the paper.
   Each network is about level with the CNN on its own test images, which only hints that the two are close.
 - Both were trained on H:Si(100) with 4 tip states. For the CuOx tip the last layer would have two classes, and the network has to be trained again.
+- The layer drawings leave out the activations (ReLU after each convolution, GELU in the transformer) and the dropout.

@@ -128,10 +128,11 @@
   align: top,
   [
     #align(center, image("assets/sensor.pdf", width: 8.4cm))
+    - *nc-AFM* in UHV with a *qPlus sensor*
     - The sensor oscillates at its resonance frequency $f_0$
     - Forces from the surface shift it: *$Delta f = f - f_0$*
-    - Blunt tip: strong attraction, *large* shift
-    - Sharp tip: weak attraction, *small* shift
+    - Blunt tip: *large* shift
+    - Sharp tip: *small* shift
   ],
   [
     #set text(16pt)
@@ -152,7 +153,7 @@
       lq.place(1.5, -5.2, align: left + horizon, text(18pt, fill: accent)[*attraction:* Δf decreases]),
       lq.place(0.97, 3.2, align: left + horizon, text(18pt, fill: missing)[*repulsion:* Δf increases]),
     )
-    #align(center, caption[Schematic. A fingerprint scan runs from right to left.])
+    #align(center, caption[Schematic. A fingerprint scan runs from right to left. \ nc-AFM: non-contact atomic force microscopy. UHV: ultra-high vacuum.])
   ],
 )
 #pagebreak()

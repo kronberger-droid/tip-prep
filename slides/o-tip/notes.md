@@ -11,10 +11,15 @@ Here is why it matters: on aluminium oxide, a copper tip shows only triangles, w
 
 ## 2. The frequency shift
 
-The sensor oscillates at its resonance frequency, and forces from the surface shift it.
-This shift, delta f, is our main signal.
+We use non-contact AFM in ultra-high vacuum, with a qPlus sensor.
+The sensor oscillates at its resonance frequency, and forces from the surface shift it: this is delta f, our main signal.
 A blunt tip is attracted strongly, a sharp tip only weakly.
 Very close to the surface the force becomes repulsive, and delta f increases again.
+
+If somebody asks:
+
+- What is a qPlus sensor? A small quartz fork with one prong fixed and the tip on the other. It is very stiff, so it can oscillate with amplitudes below a nanometre close to the surface without snapping into contact.
+- Why UHV? The surface and the single oxygen atom at the tip have to stay clean.
 
 ## 3. The preparation loop
 

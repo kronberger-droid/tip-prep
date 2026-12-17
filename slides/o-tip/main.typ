@@ -1,4 +1,4 @@
-// Two minutes, five slides. What to say is in notes.md.
+// Two minutes, six slides. What to say is in notes.md.
 #import "@preview/fletcher:0.5.8": diagram, edge, node
 #import "@preview/lilaq:0.5.0" as lq
 
@@ -13,7 +13,7 @@
 #let side = 1.8cm
 #let top-margin = 3.1cm
 
-#set document(title: "An oxygen tip, unattended", author: "Martin Kronberger")
+#set document(title: "Towards unattended oxygen tips", author: "Martin Kronberger")
 #set page(
   width: 33.867cm,
   height: 19.05cm,
@@ -64,7 +64,11 @@
   grid(
     columns: (1fr, auto),
     align: horizon,
-    text(32pt)[rusty-tip \ Making an Oxygen Tip, Unattended],
+    [
+      #text(34pt)[Towards Unattended Oxygen Tips] \
+      #v(0.1em)
+      #text(21pt, fill: quiet)[Automating scanning probe microscopy with rusty-tip]
+    ],
     image("assets/tu-signet.pdf", width: 3.6cm),
   )
   v(0.2em)
@@ -114,7 +118,44 @@
 ))
 #pagebreak()
 
-// 2. The state machine, after the graph in docs/plans/o-tip-pickup.md of rusty-tip
+// 2. What is measured
+= What we measure: the frequency shift Δf
+#grid(
+  columns: (1fr, auto),
+  column-gutter: 1.2cm,
+  align: top,
+  [
+    #align(center, image("assets/sensor.pdf", width: 8.4cm))
+    - The tip vibrates at its own frequency $f_0$
+    - The surface pulls and changes it: *$Delta f = f - f_0$*
+    - Blunt tip: strong pull, *large* Δf
+    - Sharp tip: weak pull, *small* Δf
+  ],
+  [
+    #set text(16pt)
+    #let curve(z) = 10 * (calc.pow(1 / z, 12) - 2 * calc.pow(1 / z, 6))
+    #let zs = range(0, 121).map(i => 0.882 + i * 0.012)
+    #lq.diagram(
+      width: 14.2cm,
+      height: 8.6cm,
+      xlabel: [Distance to the surface],
+      ylabel: [Δf],
+      xlim: (0.85, 2.3),
+      ylim: (-12, 6.5),
+      xaxis: (ticks: none, subticks: none),
+      yaxis: (ticks: ((0, [0]),), subticks: none),
+      grid: none,
+      lq.hlines(0, stroke: (paint: luma(120), dash: "dashed")),
+      lq.plot(zs, zs.map(curve), mark: none, color: accent, stroke: 3.5pt),
+      lq.place(1.5, -5.2, align: left + horizon, text(18pt, fill: accent)[*attraction:* Δf drops]),
+      lq.place(0.97, 3.2, align: left + horizon, text(18pt, fill: missing)[*repulsion:* Δf rises again]),
+    )
+    #align(center, caption[Sketch. The fingerprint goes from right to left, line by line.])
+  ],
+)
+#pagebreak()
+
+// 3. The state machine, after the graph in docs/plans/o-tip-pickup.md of rusty-tip
 = One loop: sharpen, find a row, dip, check
 #v(0.2em)
 #align(center, {
@@ -139,13 +180,13 @@
     spacing: (1.5cm, 1.5cm),
     edge-stroke: 1.6pt + luma(70),
     state((0, 0), <prep>)[Tip prep][Δf sharp, stable],
-    state((1, 0), <overview>)[Overview][scan, find bands],
-    state((2, 0), <dip>)[Dip][Δf, Tip Shaper, Δf],
-    state((3, 0), <check>)[Check][scan, mean Δf],
-    state((4, 0), <finger>, color: missing)[Fingerprint][close-up, loop off],
+    state((1, 0), <overview>, color: missing)[Overview][scan, find rows],
+    state((2, 0), <dip>)[Dip][touch a row],
+    state((3, 0), <check>)[Check][scan again, Δf],
+    state((4, 0), <finger>, color: missing)[Fingerprint][close-up scan],
     state((3, -1.25), <classify>, color: planned, dash: "dashed")[Classify][O tip or metal?],
-    edge(<prep>, <overview>, "-|>"),
-    edge(<overview>, <dip>, "-|>"),
+    edge(<prep>, <overview>, "-|>", stroke: open),
+    edge(<overview>, <dip>, "-|>", stroke: open),
     edge(<dip>, <check>, "-|>"),
     edge(<check>, <finger>, "-|>", stroke: open),
     // The detour a classifier would add.
@@ -154,13 +195,13 @@
     edge(<classify>, (2, -1.25), <dip>, "-|>", stroke: later),
     says((3.98, -1.5), color: planned)[O tip],
     says((2.2, -1.5), color: planned)[metal: dip again],
-    edge(<overview>, <overview>, "-|>", bend: 130deg),
-    says((0.62, -0.95))[none: \ new area],
+    edge(<overview>, <overview>, "-|>", bend: 130deg, stroke: open),
+    says((0.62, -0.95), color: missing)[none: \ new area],
     // Built: what a failed dip or check does. The loop at Dip goes below.
     edge(<dip>, <dip>, "-|>", bend: -130deg),
     says((2.5, 0.8))[no change: \ deeper],
     edge(<check>, (3, 1.35), (0, 1.35), <prep>, "-|>"),
-    says((0.9, 1.1))[contact, out of range],
+    says((0.9, 1.1))[tip got worse: sharpen again],
     edge(<finger>, (4, 1.75), (-0.2, 1.75), (-0.2, 0.35), "-|>", stroke: open),
     says((3.42, 1.55), color: missing)[bad, or make the next one],
   )
@@ -169,98 +210,13 @@
 #grid(
   columns: (1fr, 1fr, 1fr),
   column-gutter: 1cm,
-  text(17pt)[#text(built)[*Built*] and tested, on a simulated microscope only.],
-  text(17pt)[#text(missing)[*Missing:*] the fingerprint and the loop for tip after tip.],
+  text(17pt)[#text(built)[*Built:*] tip prep runs on the real microscope, dip and check in simulation.],
+  text(17pt)[#text(missing)[*What we build:*] finding the rows, the fingerprint, and the full loop.],
   text(17pt)[#text(planned)[*Skipped for now:*] a classifier before the fingerprint.],
 )
 #pagebreak()
 
-// 3. Where the rows are
-= Where are the rows?
-#grid(
-  columns: (auto, auto, 1fr),
-  column-gutter: 0.8cm,
-  align: horizon,
-  [#scan("assets/rows-scan.png", 10.6cm, 30, 5) \ #caption[the scan, with a Cu tip]],
-  [#scan("assets/rows-marked.png", 10.6cm, 30, 5) \ #caption[what our detector marks]],
-  [
-    - We started *without a detector*, so we built one
-    - Every pixel: row or not
-    - Copes with tilt, steps and dirt
-
-    #v(0.3em)
-    #text(missing)[*Open:*] tuned by eye on 70 scans, no test on new ones yet
-  ],
-)
-#pagebreak()
-
-// 4. When to stop. One page per step: the window moves down the scan and the
-// plot shows the rows inside it. All steps carry the same page number.
-#let finger = json("assets/fingerprint.json")
-#for (i, now) in finger.steps.enumerate() {
-  [= When do we stop the fingerprint?]
-  let wide = 9.7cm
-  let high = wide * finger.height_nm / finger.width_nm
-  let stop = now.corr < 0
-  let mark = if stop { missing } else { planned }
-  grid(
-    columns: (auto, 1fr),
-    column-gutter: 1cm,
-    align: top,
-    {
-      box(width: wide, height: high, {
-        image("assets/fingerprint.png", width: wide, height: high)
-        place(
-          top + left,
-          dx: wide * now.left / finger.width_nm,
-          dy: high * now.first / finger.lines,
-          rect(
-            width: wide * now.width / finger.width_nm,
-            height: high * (now.line + 1 - now.first) / finger.lines,
-            stroke: 3.5pt + mark,
-          ),
-        )
-      })
-      linebreak()
-      caption[Loop off, the tip gets closer]
-    },
-    {
-      set text(16pt)
-      let x = range(now.o.len()).map(k => k * finger.step_nm)
-      lq.diagram(
-        width: 15.8cm,
-        height: high,
-        xlabel: [Across three rows and their edge (nm)],
-        ylabel: [Ripple in Δf (Hz)],
-        xlim: (0, now.width),
-        ylim: (-0.32, 0.42),
-        legend: (position: top + right),
-        lq.plot(x, now.cu, mark: none, color: luma(130), stroke: 3pt, label: [Cu lines]),
-        lq.plot(x, now.o, mark: none, color: accent, stroke: 3.5pt, label: [O lines]),
-        lq.place(0.06, 0.36, align: left + horizon, text(19pt, fill: mark, weight: "bold")[
-          #if i == 0 [same pattern] else if stop [opposite: stop] else if now.corr > 0.8 [still the same] else [about to flip]
-        ]),
-      )
-    },
-  )
-  v(0.1em)
-  set text(21pt)
-  grid(
-    columns: (1.25fr, 1fr),
-    column-gutter: 1cm,
-    [
-      - *Oxygen repels:* O and Cu lines look opposite
-      - *Tip changes:* the bare Cu beside them jumps
-    ],
-    [
-      #text(missing)[*Open:*] only tried on recordings, and just two of them get this close.
-    ],
-  )
-  pagebreak()
-  if i < finger.steps.len() - 1 { counter(page).update(n => n - 1) }
-}
-
-// 5. The classifier
+// 4. The classifier
 = The fingerprint teaches the classifier
 #v(0.3em)
 #align(center, {
@@ -310,6 +266,99 @@
     - A transformer that reads line by line, *if it beats the score*
   ],
 )
+#pagebreak()
+
+// 5. Where the rows are
+= Where are the rows?
+#grid(
+  columns: (auto, auto, 1fr),
+  column-gutter: 0.8cm,
+  align: horizon,
+  [#scan("assets/rows-scan.png", 10.6cm, 30, 5) \ #caption[the scan, with a Cu tip]],
+  [#scan("assets/rows-marked.png", 10.6cm, 30, 5) \ #caption[what the detector marks]],
+  [
+    We had *no detector*, so we build one:
+
+    #set enum(numbering: n => text(accent, weight: "bold")[#n.], spacing: 0.75em)
+    + *Level* the surface
+    + *Smooth out* the atoms
+    + *Remove* dirt
+    + *Find* dark troughs
+    + *Find* their direction
+    + *Join* them into rows
+  ],
+)
+#pagebreak()
+
+// 6. When to stop. One page per step: the window moves down the scan and the
+// plot shows the rows inside it. All steps carry the same page number.
+#let finger = json("assets/fingerprint.json")
+#for (i, now) in finger.steps.enumerate() {
+  [= When do we stop the fingerprint?]
+  let wide = 9.7cm
+  let high = wide * finger.height_nm / finger.width_nm
+  let stop = now.corr < 0
+  let mark = if stop { missing } else { planned }
+  grid(
+    columns: (auto, 1fr),
+    column-gutter: 1cm,
+    align: top,
+    {
+      box(width: wide, height: high, {
+        image("assets/fingerprint.png", width: wide, height: high)
+        place(
+          top + left,
+          dx: wide * now.left / finger.width_nm,
+          dy: high * now.first / finger.lines,
+          rect(
+            width: wide * now.width / finger.width_nm,
+            height: high * (now.line + 1 - now.first) / finger.lines,
+            stroke: 3.5pt + mark,
+          ),
+        )
+      })
+      linebreak()
+      caption[The tip comes closer line by line]
+    },
+    {
+      set text(16pt)
+      let x = range(now.o.len()).map(k => k * finger.step_nm)
+      lq.diagram(
+        width: 15.8cm,
+        height: high,
+        xlabel: [Across three rows and their edge (nm)],
+        ylabel: [Ripple in Δf (Hz)],
+        xlim: (0, now.width),
+        ylim: (-0.32, 0.42),
+        legend: (position: top + right),
+        lq.plot(x, now.cu, mark: none, color: luma(130), stroke: 3pt, label: [Cu lines]),
+        lq.plot(x, now.o, mark: none, color: accent, stroke: 3.5pt, label: [O lines]),
+        lq.place(0.06, 0.36, align: left + horizon, text(19pt, fill: mark, weight: "bold")[
+          #if i == 0 [same pattern] else if stop [opposite: stop] else if now.corr > 0.8 [still the same] else [about to flip]
+        ]),
+      )
+    },
+  )
+  v(0.1em)
+  set text(21pt)
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1.2cm,
+    [
+      *Stop 1: the oxygen pushes back.* \
+      The pattern on the O atoms turns into the opposite of the one on the Cu atoms.
+    ],
+    [
+      *Stop 2: the tip changed.* \
+      The signal on the bare Cu jumps, although the height stayed the same.
+    ],
+  )
+  if i < finger.steps.len() - 1 {
+    pagebreak()
+    counter(page).update(n => n - 1)
+  }
+}
+
 #metadata(none) <last>
 
 #title-slide

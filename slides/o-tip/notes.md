@@ -1,55 +1,56 @@
 # Speaker notes, two minutes
 
-About 25 seconds a slide, a little more on the graph.
+About 20 seconds a slide.
 
 ## 1. The problem
 
 We brought our own challenge.
-This is the same surface on the same day, once with a copper tip and once with a single oxygen atom on it.
-Today somebody makes that tip by hand: pulse, dip, look at the scan, and start again.
-We want to go from a blunt tip to a confirmed oxygen tip with nobody watching.
-We build it on rusty-tip, our open library for automating these microscopes.
+This is the same surface, once with a copper tip and once with a single oxygen atom on it.
+Today somebody makes that tip by hand.
+We want to get there with nobody watching.
 
-## 2. The state machine
+## 2. The frequency shift
+
+Our tip vibrates, and the surface changes its frequency.
+That change is delta f, and it is our main signal.
+A blunt tip feels a strong pull, a sharp one only a weak pull.
+Very close to the surface the pull turns into a push, and delta f rises again.
+
+## 3. The state machine
 
 Tip prep makes the tip sharp.
-Then we scan, find a row, dip into it, and check whether the tip still scans well.
-If not, it dips deeper or goes back to tip prep.
-Green is built, but only ran on a simulated microscope so far.
-Red is missing: the fingerprint, which confirms the oxygen, and the loop for tip after tip.
-Yellow is a classifier that would send a metal tip straight back to the dip.
-The loop works without it, so we skip it for now.
+Then we find a copper oxide row, touch it to pick up an oxygen atom, and check the tip.
+The fingerprint is a close-up scan that shows whether the oxygen is really there.
+Green exists, red is what we build.
+Yellow is a classifier that we skip for now.
 
-## 3. Where are the rows?
+## 4. The classifier
 
-The oxygen sits in these dark rows, so we have to hit one.
-We started without a detector, so we built one.
-It marks every pixel as row or not, even on a tilted and dirty surface.
-
-## 4. When to stop the fingerprint
-
-(Five clicks: the window moves down the scan.)
-
-For the fingerprint we switch the feedback off and lower the tip while it scans.
-At first, the oxygen lines and the copper lines show the same pattern.
-Then the oxygen starts to repel, and its pattern flips.
-That is where we stop.
-We also stop if the tip changes.
-So far we only tried this on recordings.
-
-## 5. The classifier
-
-Why no classifier yet?
+Why skip it?
 It would only save time, since the fingerprint decides anyway.
-And we only have four usable copper scans to train it on.
 But every fingerprint labels the scan before it, so the loop collects the training data by itself.
-Then a transformer that reads line by line has to beat a simple score.
+Then a transformer has to beat a simple score.
 
 If somebody asks:
 
 - Why not train it now? A sharp copper tip can look like an oxygen tip: the simple score gives 0.13 to 0.49 for copper and 0.32 to 1.36 for oxygen.
 - Why a transformer? It can judge a scan before it is finished. On another surface (H:Si) it reaches 0.86 AUROC after 16 of 128 lines.
 - Has the labelling been tried? No, it needs the fingerprint first. While collecting, every tip gets one, also those that look like metal.
+
+## 5. Where are the rows?
+
+We had no detector, so we build one.
+We level the scan, smooth out the atoms and remove the dirt.
+Then we look for dark troughs, find their direction, and join them into rows.
+
+## 6. When to stop the fingerprint
+
+(Five clicks: the window moves down the scan.)
+
+During the fingerprint the tip comes closer line by line.
+First, oxygen and copper show the same pattern.
+Then the oxygen pushes back and its pattern flips: we stop.
+We also stop if the signal jumps, since then the tip has changed.
 
 ## Where the numbers are from
 
@@ -59,7 +60,10 @@ All scans are from `tip_dataset`.
 - Rows: `Zeolite_A02_0006`, a Cu tip, 30 nm.
   The marking is the real output of `CuoxMaskFinder` in rusty-tip.
   It misses the narrow row at the left edge, a known limit.
-- Started without a detector: the first one came into rusty-tip in March 2026, the one shown here in December 2026.
+- "No detector": rusty-tip got a first one for exported images in March 2026, the one for scan files shown here is from December 2026.
+- Detector steps: shortened from `docs/cuox-finder.md` in rusty-tip.
+  It was tuned by eye on 70 scans, and a test on new ones is still open.
+- The Δf curve is a sketch, not a measurement.
 - Fingerprint: `SFig4_Al2O3(0001)_B3_103`, 3 August 2023, not part of `tip_dataset`.
   The tip comes 319 pm closer.
   Every line is shown against the bare Cu on the right.

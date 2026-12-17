@@ -20,7 +20,7 @@
   margin: (x: side, top: top-margin, bottom: 1.5cm),
   fill: white,
   footer: context {
-    let (now, last) = (counter(page).get().first(), counter(page).final().first())
+    let (now, last) = (counter(page).get().first(), counter(page).at(<last>).first())
     set text(15pt, fill: ink)
     align(right)[#now / #last]
     place(bottom + left, dx: -side, dy: -1.5pt, line(length: 33.867cm, stroke: 3pt + accent.lighten(70%)))
@@ -57,6 +57,31 @@
     stack(spacing: 0.12cm, [#bar nm], line(length: width * bar / across, stroke: 2.5pt + black))
   }))
 })
+
+// The title slide of the seminar talk, shown first and last, without a number.
+#let title-slide = page(footer: none, margin: (x: 3.4cm, y: 2cm), {
+  set align(horizon)
+  grid(
+    columns: (1fr, auto),
+    align: horizon,
+    text(32pt)[rusty-tip \ Making an Oxygen Tip, Unattended],
+    image("assets/tu-signet.pdf", width: 3.6cm),
+  )
+  v(0.2em)
+  line(length: 100%, stroke: 1.2pt + accent)
+  v(0.4em)
+  text(20pt)[Martin Kronberger --- #link("https://github.com/kronberger-droid")[github.com/kronberger-droid]]
+  v(0.8em)
+  text(17pt)[
+    Institute for Applied Physics -- Surface Physics Group \
+    Technical University Vienna
+  ]
+  v(0.6em)
+  text(17pt, datetime.today().display("[month repr:long] [day], [year]"))
+})
+
+#title-slide
+#counter(page).update(1)
 
 // 1. The problem
 = We want a microscope that makes its own oxygen tip
@@ -286,3 +311,6 @@
     - A transformer that reads line by line, *if it beats the score*
   ],
 )
+#metadata(none) <last>
+
+#title-slide

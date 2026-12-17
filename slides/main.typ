@@ -163,40 +163,52 @@
 #pagebreak()
 
 // 5. The classifier
-= Why there is no classifier yet
+= The fingerprint teaches the classifier
+#v(0.3em)
+#align(center, {
+  let box(pos, name, title, body, color, dash: none) = node(
+    pos,
+    align(center, {
+      text(18pt, weight: "bold", title)
+      linebreak()
+      text(13pt, body)
+    }),
+    name: name,
+    fill: color.lighten(85%),
+    stroke: (paint: color, thickness: 1.6pt, dash: dash),
+    corner-radius: 6pt,
+    width: 6cm,
+    height: 2cm,
+  )
+  let says(pos, body, color: luma(40)) = node(pos, text(14pt, fill: color, body), inset: 2pt)
+  let later = (paint: planned, thickness: 1.6pt, dash: "dashed")
+  diagram(
+    spacing: (3.4cm, 1.7cm),
+    edge-stroke: 1.6pt + luma(70),
+    box((0, 0), <scan>, [Scan], [after every dip], built),
+    box((1, 0), <finger>, [Fingerprint], [is the tip good?], missing),
+    box((2, 0), <label>, [Label], [good or bad], accent),
+    box((1, 1), <classify>, [Classifier], [worth a fingerprint?], planned, dash: "dashed"),
+    edge(<scan>, <finger>, "-|>"),
+    edge(<finger>, <label>, "-|>"),
+    edge(<scan>, (0, 1), <classify>, "-|>", stroke: later),
+    edge(<label>, (2, 1), <classify>, "-|>", stroke: later),
+    says((0.36, 1.22), color: planned)[the image],
+    says((1.64, 1.22), color: planned)[the answer],
+  )
+})
+#v(0.5em)
 #grid(
-  columns: (1.15fr, 1fr),
-  column-gutter: 1.5cm,
+  columns: (1fr, 1fr),
+  column-gutter: 1.4cm,
   [
-    #align(center, {
-      set text(14pt)
-      lq.diagram(
-        width: 14.2cm,
-        height: 5.4cm,
-        xlabel: [Score: ripple across the rows / depth of the band],
-        xlim: (0, 1.45),
-        ylim: (0.4, 2.6),
-        yaxis: (ticks: ((1, [O tip]), (2, [Cu tip])), subticks: none),
-        grid: none,
-        lq.rect(0.32, 0.4, width: 0.17, height: 2.2, fill: missing.lighten(75%), stroke: none),
-        lq.plot((0.32, 1.36), (1, 1), color: accent, stroke: 9pt, mark: none),
-        lq.plot((0.13, 0.24, 0.39, 0.49), (2, 2, 2, 2), color: luma(90), stroke: none, mark-size: 11pt),
-      )
-    })
-    - Sharp Cu tips look like O tips
-    - 57 scans with an O tip, but only 4 usable ones with Cu
-    - So the fingerprint decides, and *its result becomes the label*
+    *Why it can wait*
+    - It only saves time, the fingerprint decides
+    - Today: 57 scans with an O tip, 4 usable with Cu
   ],
   [
-    *Then, one score per scan line*
-    + *By hand:* the ripple score above
-    + *Learned:* a transformer that reads line by line
-
-    #v(0.4em)
-    #block(fill: accent.lighten(88%), inset: 0.8em, radius: 5pt, width: 100%)[
-      On another surface (H:Si) it gets *0.86 AUROC after 16 of 128 lines*, so a bad scan could stop early.
-    ]
-    #v(0.2em)
-    The transformer goes in only if it beats the simple score.
+    *Which one then?*
+    - A simple score, set by hand
+    - A transformer that reads line by line, *if it beats the score*
   ],
 )

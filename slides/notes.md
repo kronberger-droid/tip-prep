@@ -34,9 +34,17 @@ That worked on one recorded scan, so we need more.
 
 ## 5. The classifier
 
-A sharp copper tip can look like an oxygen tip, and we only have four usable copper scans.
-The fingerprint is the better judge, and it gives us the labels.
-With those we can compare a simple score with a transformer that reads line by line.
+Why no classifier yet?
+It would only save time, since the fingerprint decides anyway.
+And we only have four usable copper scans to train it on.
+But every fingerprint labels the scan before it, so the loop collects the training data by itself.
+Then a transformer that reads line by line has to beat a simple score.
+
+If somebody asks:
+
+- Why not train it now? A sharp copper tip can look like an oxygen tip: the simple score gives 0.13 to 0.49 for copper and 0.32 to 1.36 for oxygen.
+- Why a transformer? It can judge a scan before it is finished. On another surface (H:Si) it reaches 0.86 AUROC after 16 of 128 lines.
+- Has the labelling been tried? No, it needs the fingerprint first. While collecting, every tip gets one, also those that look like metal.
 
 ## Where the numbers are from
 

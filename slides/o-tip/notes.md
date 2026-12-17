@@ -56,6 +56,12 @@ When the oxygen pushes back, its pattern flips and the correlation drops below z
 Here the rows suddenly vanish, so the tip is a different one.
 We see that on the bare copper: the signal jumps although nobody moved the tip.
 
+## Backup: the two networks
+
+If somebody asks: both read the scan while it is being made, and both start with a CNN.
+The LSTM network looks at windows of 20 lines and hands one state from window to window.
+The transformer takes every line alone and looks back at all earlier lines, so it can answer from the first line on.
+
 ## Where the numbers are from
 
 - Name: "oxygen-terminated copper tip", short "CuOx tip", as in the papers of Mönig et al. who introduced it.
@@ -95,3 +101,14 @@ We see that on the bare copper: the signal jumps although nobody moved the tip.
 - Both were set on these same recordings, so a test on new ones is missing.
 - Scores: labelled frames, see `docs/plans/image-checks.md` in rusty-tip.
 - 0.86 AUROC: spm-transformer-rs, `RESEARCH.md` 3.10 to 3.12, on Gordon's H:Si data.
+- LSTM network: Gordon et al., arXiv:1907.13401 (2020), section 3.3.
+  A VGG-like 2D CNN (32, 64, 128 filters, two layers each) on a window of 20 lines, an LSTM in front of the last dense layer, 4 tip states.
+  The paper writes "256 hidden layers", which we read as 256 units.
+  0.960 AUROC and 0.847 balanced accuracy at the full scan.
+- Transformer: `CausalLineEncoder` in spm-transformer-rs, `docs/ARCHITECTURE.md`.
+  Three 1D convolutions (32, 64, 128 channels), 8 positions per line into one token of 128 numbers, 3 layers with 4 heads, causal mask, about 0.76 million parameters.
+  The height range of each line goes in as one extra number, since the line itself is scaled.
+  0.926 AUROC and 0.753 balanced accuracy at the full scan, `RESEARCH.md` 3.10.
+- The two were never compared on the same test images, and we did not rebuild the LSTM.
+  Our own copy of Gordon's plain CNN gets 0.932 on our test images, the paper reports 0.963 on its own.
+- Both were trained on H:Si(100) with 4 tip states. For the CuOx tip the last layer would have two classes, and the network has to be trained again.

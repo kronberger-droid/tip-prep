@@ -434,3 +434,79 @@
 #metadata(none) <last>
 
 #title-slide
+
+// Backup, after the end slide. Both networks have the same four stages, so they
+// are drawn as two rows; the memory is unrolled over the scan.
+#page(footer: align(right, text(15pt, fill: ink)[Backup]))[
+  = Backup: two networks that read a scan line by line
+  #let stage(pos, title, body, color, width: 4.6cm) = node(
+    pos,
+    align(center, {
+      text(18pt, weight: "bold", title)
+      linebreak()
+      text(14pt, body)
+    }),
+    fill: color.lighten(85%),
+    stroke: 1.6pt + color,
+    corner-radius: 6pt,
+    width: width,
+    height: 2cm,
+  )
+  #let step(pos, body, color) = node(
+    pos,
+    text(14pt, body),
+    fill: color.lighten(85%),
+    stroke: 1.6pt + color,
+    corner-radius: 3pt,
+    width: 1.5cm,
+    height: 1cm,
+    inset: 2pt,
+  )
+  #let says(pos, body, color: luma(40)) = node(pos, text(14pt, fill: color, body), inset: 2pt)
+  #let name(pos, title, body) = node(pos, width: 4.6cm, inset: 0pt, align(left, {
+    text(18pt, weight: "bold", fill: accent, title)
+    linebreak()
+    text(14pt, fill: quiet, body)
+  }))
+  #let cells = (14.3cm, 16.75cm, 19.2cm, 21.65cm)
+  #let flow = 1.6pt + luma(70)
+  #diagram(
+    edge-stroke: flow,
+    // CNN + LSTM
+    name((0cm, 0cm), [CNN + LSTM], [Gordon et al. 2020]),
+    stage((4.6cm, 0cm), [Last 20 lines], [a rolling window], quiet, width: 4.2cm),
+    stage((9.7cm, 0cm), [2D CNN], [6 conv. layers], accent, width: 4.2cm),
+    ..cells.zip(($j - 3$, $j - 2$, $j - 1$, $j$)).map(((x, t)) => step((x, 0cm), t, missing)),
+    ..cells.windows(2).map(((a, b)) => edge((a + 0.75cm, 0cm), (b - 0.75cm, 0cm), "-|>", stroke: 1.4pt + missing)),
+    says((17.98cm, 1.35cm), color: missing)[*LSTM*, 256 units: one state is handed on],
+    stage((25.95cm, 0cm), [Class], [from line 20 on], quiet, width: 3.8cm),
+    edge((6.7cm, 0cm), (7.6cm, 0cm), "-|>"),
+    edge((11.8cm, 0cm), (13.5cm, 0cm), "-|>"),
+    edge((22.45cm, 0cm), (24.05cm, 0cm), "-|>"),
+    // Causal transformer
+    name((0cm, -4.6cm), [Transformer], [ours, causal]),
+    stage((4.6cm, -4.6cm), [One line], [as it arrives], quiet, width: 4.2cm),
+    stage((9.7cm, -4.6cm), [1D CNN], [3 conv. layers], accent, width: 4.2cm),
+    ..cells.zip(($j - 3$, $j - 2$, $j - 1$, $j$)).map(((x, t)) => step((x, -4.6cm), t, built)),
+    ..cells.slice(0, 3).enumerate().map(((i, x)) => edge(
+      (x, -4.1cm), (21.65cm + (0.5cm, 0cm, -0.5cm).at(i), -4.1cm), "-|>", stroke: 1.4pt + built, bend: (34deg, 38deg, 48deg).at(i),
+    )),
+    says((17.98cm, -5.7cm), color: built)[*Attention*, 3 layers: looks back at every line],
+    stage((25.95cm, -4.6cm), [Class], [from line 1 on], quiet, width: 3.8cm),
+    edge((6.7cm, -4.6cm), (7.6cm, -4.6cm), "-|>"),
+    edge((11.8cm, -4.6cm), (13.5cm, -4.6cm), "-|>"),
+    edge((22.45cm, -4.6cm), (24.05cm, -4.6cm), "-|>"),
+  )
+  #v(0.2em)
+  #set text(18pt)
+  #table(
+    columns: (6.4cm, 1fr, 1.15fr),
+    stroke: (x, y) => if y > 0 { (top: 0.6pt + luma(180)) },
+    inset: (x: 0.2cm, y: 0.22cm),
+    table.header([], [*CNN + LSTM*], [*Transformer*]),
+    [First answer], [after 20 lines], [after the first line],
+    [Memory], [one state, rewritten at every step], [all earlier lines stay available],
+    [Neighbouring lines], [seen together, as a small image], [compared by the attention],
+    [AUROC, full scan], [0.96], [0.93 #text(14pt, fill: quiet)[(other test images, so not a fair race)]],
+  )
+]

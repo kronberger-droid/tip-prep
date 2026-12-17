@@ -28,13 +28,14 @@ It marks every pixel as row or not, even on a tilted and dirty surface.
 
 ## 4. When to stop the fingerprint
 
-(Five clicks: the line moves down the scan and its profile joins the plot.)
+(Five clicks: the window moves down the scan.)
 
 For the fingerprint we switch the feedback off and lower the tip while it scans.
-Far away the profile is flat.
-Closer, the single rows appear.
-But too close, and we lose the atom.
-When it is enough is still open: our first rule worked on one scan, but not on most others.
+At first, the oxygen lines and the copper lines show the same pattern.
+Then the oxygen starts to repel, and its pattern flips.
+That is where we stop.
+We also stop if the tip changes.
+So far we only tried this on recordings.
 
 ## 5. The classifier
 
@@ -59,12 +60,17 @@ All scans are from `tip_dataset`.
   The marking is the real output of `CuoxMaskFinder` in rusty-tip.
   It misses the narrow row at the left edge, a known limit.
 - Started without a detector: the first one came into rusty-tip in March 2026, the one shown here in December 2026.
-- Fingerprint: `MgAl2O4(001)_F03_0178`, labelled "Worked".
-  Each profile is the mean of three lines on a Cu line (the dark spots), forward and backward.
-- First stop rule: stop once the rows turn brighter than the gaps on the O lines, by more than 0.02 Hz.
-  It fired on the scan it was set on (`SFig4_Al2O3(0001)_B3_103`).
-  On the 43 close-ups with a clear ripple it fired in 12, and in 4 of the 13 labelled "Worked".
-  The ripple on the Cu lines grew in 42 of the 43.
-  This was a quick check with band edges found automatically, not a full test.
+- Fingerprint: `SFig4_Al2O3(0001)_B3_103`, 3 August 2023, not part of `tip_dataset`.
+  The tip comes 319 pm closer.
+  Every line is shown against the bare Cu on the right.
+- Oxygen trigger: the window holds the last two Cu-O periods (36 lines) over three rows and their edge.
+  Every line loses its smooth background, then the mean O line is correlated with the mean Cu line.
+  It stops once the correlation stays below 0 for half a period and the ripple is above the noise.
+  Here it goes from +0.98 to -0.90 and fires at line 221.
+  It needs no limit in Hz, and works with one row and its edge too (line 223).
+- On 43 close-ups of the dataset that are long enough, it fires on one (with one row): `MgAl2O4(001)_D01_0172`, labelled "Worked", where the bright O lines are visible by eye.
+- Tip-change trigger: the bare Cu jumps by more than 0.1 Hz and 6 times the noise while the height stands still.
+  It fires on 10 of 56 close-ups and on none of the 16 labelled "Worked".
+- Both were set on these same recordings, so a test on new ones is missing.
 - Scores: labelled frames, see `docs/plans/image-checks.md` in rusty-tip.
 - 0.86 AUROC: spm-transformer-rs, `RESEARCH.md` 3.10 to 3.12, on Gordon's H:Si data.

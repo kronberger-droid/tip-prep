@@ -194,15 +194,15 @@
 )
 #pagebreak()
 
-// 4. When to stop. One page per step: the marked line moves down the scan
-// and its profile joins the plot. All steps carry the same page number.
+// 4. When to stop. One page per step: the window moves down the scan and the
+// plot shows the rows inside it. All steps carry the same page number.
 #let finger = json("assets/fingerprint.json")
-#let depth(i) = (rgb("7fb8dc"), rgb("4f9bcb"), rgb("2474b3"), rgb("084a8c"), missing).at(i)
-#for step in range(1, finger.profiles.len() + 1) {
+#for (i, now) in finger.steps.enumerate() {
   [= When do we stop the fingerprint?]
-  let wide = 10cm
+  let wide = 9.7cm
   let high = wide * finger.height_nm / finger.width_nm
-  let shown = finger.profiles.slice(0, step)
+  let stop = now.corr < 0
+  let mark = if stop { missing } else { planned }
   grid(
     columns: (auto, 1fr),
     column-gutter: 1cm,
@@ -210,36 +210,35 @@
     {
       box(width: wide, height: high, {
         image("assets/fingerprint.png", width: wide, height: high)
-        for (i, p) in shown.enumerate() {
-          let now = i == step - 1
-          place(top + left, dy: high * (p.line + 0.5) / finger.lines, line(
-            length: wide,
-            stroke: (if now { 4pt } else { 2pt }) + depth(i),
-          ))
-        }
+        place(
+          top + left,
+          dx: wide * now.left / finger.width_nm,
+          dy: high * now.first / finger.lines,
+          rect(
+            width: wide * now.width / finger.width_nm,
+            height: high * (now.line + 1 - now.first) / finger.lines,
+            stroke: 3.5pt + mark,
+          ),
+        )
       })
       linebreak()
-      caption[O tip, loop off, scanned top to bottom]
+      caption[Loop off, the tip gets closer]
     },
     {
       set text(16pt)
+      let x = range(now.o.len()).map(k => k * finger.step_nm)
       lq.diagram(
-        width: 15.6cm,
+        width: 15.8cm,
         height: high,
-        xlabel: [Across the rows (nm)],
-        ylabel: [Frequency shift Δf (Hz)],
-        xlim: (0, finger.width_nm),
-        ylim: (-15.8, -4),
-        ..shown.enumerate().map(((i, p)) => lq.plot(
-          range(p.df.len()).map(k => k * finger.step_nm),
-          p.df,
-          mark: none,
-          color: depth(i),
-          stroke: if i == step - 1 { 3.5pt } else { 2pt },
-        )),
-        lq.place(0.1, -15.1, align: left + horizon, text(18pt, fill: depth(step - 1), weight: "bold")[
-          #let closer = calc.round(-shown.last().z_pm)
-          #if closer == 0 [start height] else [#closer pm closer]
+        xlabel: [Across three rows and their edge (nm)],
+        ylabel: [Ripple in Δf (Hz)],
+        xlim: (0, now.width),
+        ylim: (-0.32, 0.42),
+        legend: (position: top + right),
+        lq.plot(x, now.cu, mark: none, color: luma(130), stroke: 3pt, label: [Cu lines]),
+        lq.plot(x, now.o, mark: none, color: accent, stroke: 3.5pt, label: [O lines]),
+        lq.place(0.06, 0.36, align: left + horizon, text(19pt, fill: mark, weight: "bold")[
+          #if i == 0 [same pattern] else if stop [opposite: stop] else if now.corr > 0.8 [still the same] else [about to flip]
         ]),
       )
     },
@@ -247,18 +246,18 @@
   v(0.1em)
   set text(21pt)
   grid(
-    columns: (1fr, 1.15fr),
+    columns: (1.25fr, 1fr),
     column-gutter: 1cm,
     [
-      - Too far shows nothing, too close costs the atom
-      - *The closer the tip, the clearer the atoms*
+      - *Oxygen repels:* O and Cu lines look opposite
+      - *Tip changes:* the bare Cu beside them jumps
     ],
     [
-      #text(missing)[*Open:*] when is it enough? Our first rule worked on one scan, but a first check on 43 others gave only 12.
+      #text(missing)[*Open:*] only tried on recordings, and just two of them get this close.
     ],
   )
   pagebreak()
-  if step < finger.profiles.len() { counter(page).update(n => n - 1) }
+  if i < finger.steps.len() - 1 { counter(page).update(n => n - 1) }
 }
 
 // 5. The classifier

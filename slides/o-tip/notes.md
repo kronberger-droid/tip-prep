@@ -72,6 +72,15 @@ Bias, amplitude and setpoint change how a scan looks, and every saved scan carri
 In training we hide them at random, so the model also works without them.
 The loop has to vary the settings, but in the same way for good and bad tips, otherwise the settings give away the answer.
 
+## Backup: pull requests and agents
+
+If somebody asks: most of the code was written by Claude, in several sessions at the same time.
+First we wrote the plan and merged the types that everybody needs.
+Then every session got a one-page handoff and its own part.
+They cannot see each other's chat, so everything they share has to be in a file: the plan, the handoff, and a log of decisions.
+In the end a fresh session reviewed all of it together, and that led to ten more pull requests.
+The agents were fast, the waiting was for a person.
+
 ## Where the numbers are from
 
 - Surface: Cu(110) with the oxygen added-row reconstruction, (2×1)O, named "partially oxidized Cu(110)" as on our poster.
@@ -133,3 +142,11 @@ The loop has to vary the settings, but in the same way for good and bad tips, ot
   The temperature is 290 K in every file, so it says nothing, and the surface is only in the file name.
   The comment can name the tip ("Cu tip -0.5 Hz"), so it must not go into the model.
 - Why the dataset cannot be used for it: 1 V bias appears only with Cu tips (3 of 8), 300 pm amplitude only with CuOx tips (57 of 123), and all scans of 4 and 5 nm are CuOx.
+- Pull requests: GitHub, `kronberger-droid/rusty-tip`, read on 17 December 2026.
+  The 25 are #74, #76 to #82, #85 to #97 and #99 to #102, opened from 16 December 11:32 on and all merged by 17 December 13:30.
+  #81 and #85 are the same work: the first was merged into the wrong branch. Without it, 15 027 lines were added and 2 005 removed, with a median of 354 changed lines.
+  Opened to merged is not working time, since a pull request is opened when the work is mostly done.
+  All 25 carry a marker for the use of AI: the code was written by Claude, and either read by Martin or only checked by running it.
+- Agents: four handoffs (guards, simulator, score per line, transformer) of 340 to 530 words, written on 16 December after the shared types were merged.
+  The score per line never became part of the program: its types were removed again in #102.
+- What went wrong: from the log in the context repo, entries of 16 and 17 December.

@@ -109,6 +109,8 @@ The transformer takes every line alone and looks back at all earlier lines, so i
   Three 1D convolutions (32, 64, 128 channels), 8 positions per line into one token of 128 numbers, 3 layers with 4 heads, causal mask, about 0.76 million parameters.
   The height range of each line goes in as one extra number, since the line itself is scaled.
   0.926 AUROC and 0.753 balanced accuracy at the full scan, `RESEARCH.md` 3.10.
-- The two were never compared on the same test images, and we did not rebuild the LSTM.
-  Our own copy of Gordon's plain CNN gets 0.932 on our test images, the paper reports 0.963 on its own.
+- Same dataset, other test images: the 648 test images of the paper were never published, so we cut our own test set from the published file.
+  We did not rebuild the LSTM, its 0.960 is from the paper.
+  What we rebuilt is Gordon's plain CNN on the full image: 0.932 on our test images, 0.963 in the paper.
+  Each network is about level with the CNN on its own test images, which only hints that the two are close.
 - Both were trained on H:Si(100) with 4 tip states. For the CuOx tip the last layer would have two classes, and the network has to be trained again.

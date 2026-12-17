@@ -507,6 +507,7 @@
     [First answer], [after 20 lines], [after the first line],
     [Memory], [one state, rewritten at every step], [all earlier lines stay available],
     [Neighbouring lines], [seen together, as a small image], [compared by the attention],
-    [AUROC, full scan], [0.96], [0.93 #text(14pt, fill: quiet)[(other test images, so not a fair race)]],
+    [AUROC, full scan], [0.960 #text(fill: quiet)[(plain CNN: 0.963)]], [0.926 #text(fill: quiet)[(plain CNN: 0.932)]],
   )
+  #caption[Same dataset, H:Si(100), but each column has its own test images: compare with the plain CNN, not across.]
 ]

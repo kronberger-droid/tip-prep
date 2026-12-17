@@ -37,7 +37,7 @@ If somebody asks:
 - Why a transformer? It can judge a scan before it is finished. On another surface (H:Si) it reaches 0.86 AUROC after 16 of 128 lines.
 - Has the labelling been tried? No, it needs the fingerprint first. While collecting, every tip gets one, also those that look like metal.
 
-## 5. Where are the rows?
+## 5. Finding the copper oxide rows
 
 We had no detector, so we build one.
 We level the scan, smooth out the atoms and remove the dirt.

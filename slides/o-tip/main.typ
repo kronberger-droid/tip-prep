@@ -269,22 +269,21 @@
 #pagebreak()
 
 // 5. Where the rows are
-= Where are the rows?
+= Finding the copper oxide rows
 #grid(
-  columns: (auto, auto, 1fr),
-  column-gutter: 0.8cm,
+  columns: (auto, 1fr),
+  column-gutter: 1.4cm,
   align: horizon,
-  [#scan("assets/rows-scan.png", 10.6cm, 30, 5) \ #caption[the scan, with a Cu tip]],
-  [#scan("assets/rows-marked.png", 10.6cm, 30, 5) \ #caption[what the detector marks]],
+  [#scan("assets/rows-marked.png", 12.6cm, 30, 5) \ #caption[Scan with a Cu tip, in blue what the detector marks]],
   [
     We had *no detector*, so we build one:
 
-    #set enum(numbering: n => text(accent, weight: "bold")[#n.], spacing: 0.75em)
+    #set enum(numbering: n => text(accent, weight: "bold")[#n.], spacing: 1em)
     + *Level* the surface
-    + *Smooth out* the atoms
-    + *Remove* dirt
-    + *Find* dark troughs
-    + *Find* their direction
+    + *Smooth out* the single atoms
+    + *Remove* dirt on the surface
+    + *Find* troughs darker than the Cu on both sides
+    + *Find* the direction they run in
     + *Join* them into rows
   ],
 )

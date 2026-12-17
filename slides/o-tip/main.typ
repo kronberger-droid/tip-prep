@@ -106,6 +106,9 @@
 
     #v(0.6em)
     A #cuox tip is a copper tip that ends in a *single oxygen atom*.
+
+    #v(0.3em)
+    We make it on *partially oxidized Cu(110)*: bare copper with rows of copper oxide.
   ],
   [
     #grid(
@@ -115,7 +118,7 @@
     )
     #v(0.1em)
     #align(center, caption[
-      The same surface, Al#sub[2]O#sub[3]\(0001): the #cuox tip tells O (bright) from Al (dark). \
+      What it is for: on Al#sub[2]O#sub[3]\(0001), the #cuox tip tells O (bright) from Al (dark). \
       #text(12pt)[Cropped from Hütner et al., arXiv:2405.19263 (CC BY 4.0); _Science_ *385*, 1241 (2024).]
     ])
   ],
@@ -278,7 +281,7 @@
   columns: (auto, 1fr),
   column-gutter: 1.4cm,
   align: horizon,
-  [#scan("assets/rows-marked.png", 12.6cm, 30, 5) \ #caption[Scan with a Cu tip, in blue what the detector marks]],
+  [#scan("assets/rows-marked.png", 12.6cm, 30, 5) \ #caption[Partially oxidized Cu(110), scanned with a Cu tip. \ Blue: what the detector marks]],
   [
     We had *no detector*, so we build one:
 

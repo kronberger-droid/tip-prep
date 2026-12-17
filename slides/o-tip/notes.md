@@ -6,7 +6,8 @@ About 20 seconds a slide.
 
 We brought our own task: turn a blunt tip into a CuOx tip, with nobody watching.
 That is a copper tip that ends in a single oxygen atom.
-This is the same aluminium oxide surface twice: with a copper tip you see triangles, with a CuOx tip you see the single atoms, and which ones are oxygen.
+We make it on copper, Cu(110), that is partly covered with rows of copper oxide: the tip picks the oxygen up there.
+And this is what it is for, the same aluminium oxide surface twice: with a copper tip you see triangles, with a CuOx tip you see the single atoms, and which ones are oxygen.
 
 ## 2. The frequency shift
 
@@ -71,6 +72,7 @@ The loop has to vary the settings, but in the same way for good and bad tips, ot
 
 ## Where the numbers are from
 
+- Surface: Cu(110) with the oxygen added-row reconstruction, (2×1)O, named "partially oxidized Cu(110)" as on our poster.
 - Name: "oxygen-terminated copper tip", short "CuOx tip", as in the papers of Mönig et al. who introduced it.
 - Al2O3 pictures: Figure S2 A and B of Hütner et al., arXiv:2405.19263 (CC BY 4.0), published in Science 385, 1241 (2024), cropped and with a new scale bar.
   The two were not taken with the same settings: 80 pm and -0.8 V with the Cu tip, 500 pm and -2.7 V with the CuOx tip.

@@ -2,8 +2,8 @@
 #import "@preview/fletcher:0.5.8": diagram, edge, node
 #import "@preview/lilaq:0.5.0" as lq
 
-// The look follows the Metropolis theme of my transformer talk.
-#let accent = blue.darken(30%)
+// The look follows the talk in ../taiwan-seminar (Metropolis in TU blue).
+#let accent = rgb("0070af")
 #let ink = rgb("23373b")
 #let built = rgb("2E7D32")
 #let missing = rgb("B0533A")
@@ -18,7 +18,7 @@
   width: 33.867cm,
   height: 19.05cm,
   margin: (x: side, top: top-margin, bottom: 1.5cm),
-  fill: rgb("fafafa"),
+  fill: white,
   footer: context {
     let (now, last) = (counter(page).get().first(), counter(page).final().first())
     set text(15pt, fill: ink)
@@ -27,7 +27,7 @@
     place(bottom + left, dx: -side, dy: -1.5pt, line(length: 33.867cm * now / last, stroke: 3pt + accent))
   },
 )
-#set text(font: "Libertinus Serif", size: 23pt, fill: ink, lang: "en")
+#set text(font: "Source Serif Pro", size: 23pt, fill: ink, lang: "en")
 #set par(leading: 0.6em)
 #set list(marker: text(accent)[•], spacing: 0.9em)
 // Bold is blue, unless the text already has a colour of its own.
@@ -43,8 +43,7 @@
     rows: 100%,
     align: horizon,
     text(30pt, fill: white, weight: "medium", it.body),
-    // The letters are cut out of the signet, so it needs white behind it.
-    block(fill: white, radius: 0.25cm, inset: 0.04cm, image("assets/tu-signet.pdf", height: 1.6cm)),
+    image("assets/tu-signet-white.png", height: 1.6cm),
   ),
 ))
 #let caption(body) = text(15pt, fill: quiet, body)
@@ -101,7 +100,7 @@
   diagram(
     spacing: (1.5cm, 1.5cm),
     edge-stroke: 1.6pt + luma(70),
-    state((0, 0), <prep>)[Tip prep][Δf sharp and stable],
+    state((0, 0), <prep>)[Tip prep][Δf sharp, stable],
     state((1, 0), <overview>)[Overview][scan, find bands],
     state((2, 0), <dip>)[Dip][Δf, Tip Shaper, Δf],
     state((3, 0), <check>)[Check][scan, mean Δf],
@@ -125,7 +124,7 @@
     edge(<check>, (3, 1.35), (0, 1.35), <prep>, "-|>"),
     says((0.9, 1.1))[contact, out of range],
     edge(<finger>, (4, 1.75), (-0.2, 1.75), (-0.2, 0.35), "-|>", stroke: open),
-    says((3.5, 1.55), color: missing)[bad, or make the next one],
+    says((3.42, 1.55), color: missing)[bad, or make the next one],
   )
 })
 #v(0.1em)

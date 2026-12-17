@@ -1,16 +1,17 @@
-// Two minutes, four slides. What to say is in notes.md.
+// Two minutes, five slides. What to say is in notes.md.
 #import "@preview/fletcher:0.5.8": diagram, edge, node
 #import "@preview/lilaq:0.5.0" as lq
 
 #let accent = rgb("0267A5")
 #let built = rgb("2E7D32")
 #let missing = rgb("B0533A")
+#let planned = rgb("B8860B")
 #let quiet = luma(90)
 
 #set document(title: "An oxygen tip, unattended", author: "Martin Kronberger")
 #set page(width: 33.867cm, height: 19.05cm, margin: (x: 1.8cm, top: 1.5cm, bottom: 1.3cm), footer: context {
   set text(13pt, fill: quiet)
-  [rusty-tip #h(1fr) #counter(page).display()]
+  grid(columns: (1fr, auto), align: horizon, image("assets/rusty-tip.svg", height: 0.75cm), counter(page).display())
 })
 #set text(font: "Inter", size: 21pt, lang: "en")
 #set par(leading: 0.6em)
@@ -29,10 +30,15 @@
     - Today it is made by hand: pulse, dip, look, repeat.
     - The surface offers the atom: rows of copper oxide on Cu(110).
 
-    #v(0.6em)
+    #v(0.4em)
     #block(fill: accent.lighten(88%), inset: 0.8em, radius: 5pt, width: 100%)[
       *Our own challenge:* from a blunt tip to a confirmed O tip, with nobody watching.
     ]
+    #v(0.4em)
+    #grid(columns: (auto, 1fr), column-gutter: 0.8cm, align: horizon,
+      image("assets/rusty-tip.svg", width: 4.6cm),
+      text(16pt)[Built on *rusty-tip*, our open Rust library for automating scanning probe microscopes.],
+    )
   ],
   [
     #image("assets/scan.png", width: 100%)
@@ -41,88 +47,122 @@
 )
 #pagebreak()
 
-// 2. The state machine
+// 2. The state machine, after the graph in docs/plans/o-tip-pickup.md of rusty-tip
 = One loop: sharpen, find a row, dip, check
-#v(0.4em)
+#v(0.2em)
 #align(center, {
-  set text(19pt, weight: "bold", fill: white)
-  let state(x, name, body, fill: built) = node(
-    (x, 0), align(center, body), name: name, fill: fill, corner-radius: 6pt, width: 4.5cm, height: 2cm,
+  let state(pos, name, title, body, color: built, dash: none) = node(
+    pos,
+    align(center, {
+      text(18pt, weight: "bold", title)
+      linebreak()
+      text(13pt, body)
+    }),
+    name: name,
+    fill: color.lighten(85%),
+    stroke: (paint: color, thickness: 1.6pt, dash: dash),
+    corner-radius: 6pt,
+    width: 4.7cm,
+    height: 2cm,
   )
-  let says(body) = text(15pt, weight: "regular", fill: black, body)
+  let says(pos, body, color: luma(40)) = node(pos, align(center, text(13pt, fill: color, body)), inset: 2pt)
+  let later = (paint: planned, thickness: 1.6pt, dash: "dashed")
+  let open = 1.6pt + missing
   diagram(
-    spacing: (1.65cm, 1.7cm),
+    spacing: (1.5cm, 1.5cm),
     edge-stroke: 1.6pt + luma(70),
-    state(0, <prep>)[Tip prep],
-    state(1, <overview>)[Overview],
-    state(2, <dip>)[Dip],
-    state(3, <check>)[Check],
-    state(4, <finger>, fill: missing)[Fingerprint],
+    state((0, 0), <prep>)[Tip prep][Δf sharp and stable],
+    state((1, 0), <overview>)[Overview][scan, find bands],
+    state((2, 0), <dip>)[Dip][Δf, Tip Shaper, Δf],
+    state((3, 0), <check>)[Check][scan, mean Δf],
+    state((4, 0), <finger>, color: missing)[Fingerprint][close-up, loop off],
+    state((3, -1.25), <classify>, color: planned, dash: "dashed")[Classify][O tip or metal?],
     edge(<prep>, <overview>, "-|>"),
     edge(<overview>, <dip>, "-|>"),
     edge(<dip>, <check>, "-|>"),
-    edge(<check>, <finger>, "-|>"),
-    edge(<dip>, <dip>, "-|>", bend: 130deg, says[no change: \ deeper, next spot]),
-    edge(<check>, (3, 1), (0, 1), <prep>, "-|>"),
-    node((1, 0.72), says[failed: sharpen again], inset: 2pt),
-    edge(<dip>, (2, 1), "-"),
-    edge(<finger>, (4, 1.75), (0, 1.75), <prep>, "--|>", stroke: 1.6pt + missing, says[blunt the tip, make the next one], label-pos: 0.5, label-side: right),
+    edge(<check>, <finger>, "-|>", stroke: open),
+    // The detour a classifier would add.
+    edge(<check>, <classify>, "-|>", stroke: later),
+    edge(<classify>, (4, -1.25), <finger>, "-|>", stroke: later),
+    edge(<classify>, (2, -1.25), <dip>, "-|>", stroke: later),
+    says((3.98, -1.5), color: planned)[O tip],
+    says((2.2, -1.5), color: planned)[metal: dip again],
+    edge(<overview>, <overview>, "-|>", bend: 130deg),
+    says((0.62, -0.95))[none: \ new area],
+    // Built: what a failed dip or check does. The loop at Dip goes below.
+    edge(<dip>, <dip>, "-|>", bend: -130deg),
+    says((2.5, 0.8))[no change: \ deeper],
+    edge(<check>, (3, 1.35), (0, 1.35), <prep>, "-|>"),
+    says((0.9, 1.1))[contact, out of range],
+    edge(<finger>, (4, 1.75), (-0.2, 1.75), (-0.2, 0.35), "-|>", stroke: open),
+    says((3.5, 1.55), color: missing)[bad, or make the next one],
   )
 })
+#v(0.1em)
 #grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1.4cm,
-  [
-    #text(built)[*Built*] \
-    One function decides every next step, so it can be tested without a microscope and extended state by state.
-  ],
-  [
-    #text(missing)[*Missing*] \
-    The fingerprint, the loop around it, and a real run: so far it only ran on a simulated microscope.
-  ],
+  columns: (1fr, 1fr, 1fr),
+  column-gutter: 1cm,
+  text(17pt)[#text(built)[*Built*] and tested, on a simulated microscope only.],
+  text(17pt)[#text(missing)[*Missing:*] the fingerprint and the loop for tip after tip.],
+  text(17pt)[#text(planned)[*Skipped for now:*] a classifier before the fingerprint.],
 )
 #pagebreak()
 
-// 3. Two interesting problems
-= Two problems that were harder than they look
+// 3. Where the rows are
+= Where are the rows?
 #grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1.6cm,
+  columns: (auto, auto, 1fr),
+  column-gutter: 0.9cm,
+  align: horizon,
+  [#image("assets/scan.png", height: 10.6cm) #caption[the scan, 30 nm wide]],
+  [#image("assets/rows-marked.png", height: 10.6cm) #caption[what the finder marks]],
   [
-    *Where are the rows?*
-    #v(0.2em)
-    #align(center, image("assets/rows-marked.png", height: 8.6cm))
     - Every pixel: row or not
-    - Set on 70 scans by eye, an independent test is still open
-  ],
-  [
-    *When to stop the fingerprint?*
-    #v(0.2em)
-    #align(center, {
-      set text(14pt)
-      let line = (8, 110, 178, 212, 280)
-      lq.diagram(
-        width: 11.2cm,
-        height: 6.8cm,
-        xlabel: [Scan line, the tip gets closer],
-        ylabel: [Row contrast (Hz)],
-        xlim: (0, 296),
-        ylim: (-0.27, 0.15),
-        legend: (position: bottom + left),
-        lq.hlines(0.02, stroke: (paint: luma(90), dash: "dashed")),
-        lq.vlines(204, stroke: 1.5pt + missing),
-        lq.plot(line, (0.00, -0.02, 0.00, 0.05, 0.08), color: accent, stroke: 2pt, mark-size: 7pt, label: [on O]),
-        lq.plot(line, (0.00, -0.05, -0.14, -0.21, -0.23), color: luma(130), stroke: 2pt, mark-size: 7pt, label: [on Cu]),
-        lq.place(198, 0.115, align: right, text(missing)[*stop*]),
-      )
-    })
-    - Stop once the rows turn brighter than the gaps
-    - Tried on one scan, the threshold comes from the same one
+    - Copes with steps, dirt and rows that end
+    - Tuned by eye on 70 scans
+
+    #v(0.3em)
+    #text(missing)[*Open:*] a test on scans it has not seen
   ],
 )
 #pagebreak()
 
-// 4. The classifier
+// 4. When to stop
+= When do we stop the fingerprint?
+#grid(
+  columns: (auto, 1fr),
+  column-gutter: 1.2cm,
+  align: horizon,
+  {
+    set text(16pt)
+    let line = (8, 110, 178, 212, 280)
+    lq.diagram(
+      width: 15.5cm,
+      height: 9.4cm,
+      xlabel: [Scan line, the tip gets closer],
+      ylabel: [Rows against the gaps (Hz)],
+      xlim: (0, 296),
+      ylim: (-0.27, 0.15),
+      legend: (position: bottom + left),
+      lq.hlines(0.02, stroke: (paint: luma(90), dash: "dashed")),
+      lq.vlines(204, stroke: 1.5pt + missing),
+      lq.plot(line, (0.00, -0.02, 0.00, 0.05, 0.08), color: accent, stroke: 2.5pt, mark-size: 8pt, label: [on O]),
+      lq.plot(line, (0.00, -0.05, -0.14, -0.21, -0.23), color: luma(130), stroke: 2.5pt, mark-size: 8pt, label: [on Cu]),
+      lq.place(198, 0.115, align: right, text(missing)[*stop*]),
+    )
+  },
+  [
+    - Loop off, the tip comes closer line by line
+    - Too far shows nothing, too close costs the atom
+    - *Stop once the rows on O turn brighter than the gaps*
+
+    #v(0.3em)
+    #text(missing)[*Open:*] tried on one scan, and the threshold comes from the same one
+  ],
+)
+#pagebreak()
+
+// 5. The classifier
 = Why there is no classifier yet
 #grid(
   columns: (1.15fr, 1fr),

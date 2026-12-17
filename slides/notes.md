@@ -1,40 +1,42 @@
 # Speaker notes, two minutes
 
-About 30 seconds a slide.
+About 25 seconds a slide, a little more on the graph.
 
 ## 1. The problem
 
 We brought our own challenge.
 A scanning probe microscope sees much more with a single oxygen atom on its tip.
 Today somebody makes that tip by hand: pulse, dip, look at the scan, and start again.
-The oxygen sits on our surface, in these dark rows.
 We want to go from a blunt tip to a confirmed oxygen tip with nobody watching.
+We build it on rusty-tip, our open library for automating these microscopes.
 
 ## 2. The state machine
 
 Tip prep makes the tip sharp.
-Then we scan, find a row, dip into it, and check whether the tip has changed and still scans well.
-If not, it goes deeper, to the next spot, or back to tip prep.
-One function decides all of that, so we can test it without a microscope and add states to it.
+Then we scan, find a row, dip into it, and check whether the tip still scans well.
+If not, it dips deeper or goes back to tip prep.
 Green is built, but only ran on a simulated microscope so far.
-Missing are the fingerprint, which confirms the oxygen, and the loop for tip after tip.
+Red is missing: the fingerprint, which confirms the oxygen, and the loop for tip after tip.
+Yellow is a classifier that would send a metal tip straight back to the dip.
+The loop works without it, so we skip it for now.
 
-## 3. Two interesting problems
+## 3. Where are the rows?
 
-First, where are the rows?
-Our finder marks every pixel, even for rows that end inside the image.
-Second, the fingerprint: we switch the feedback off and lower the tip while it scans.
-When do we stop?
-Once the rows turn brighter than the gaps between them.
+The oxygen sits in these dark rows, so we have to hit one.
+Our finder marks every pixel, even with dirt on the surface or rows that end inside the image.
+
+## 4. When to stop the fingerprint
+
+For the fingerprint we switch the feedback off and lower the tip while it scans.
+Too far away we see nothing, too close we lose the atom.
+So we stop once the rows turn brighter than the gaps.
 That worked on one recorded scan, so we need more.
 
-## 4. The classifier
+## 5. The classifier
 
-The obvious idea is a network that says copper or oxygen.
-We left it out for now, since a sharp copper tip looks like an oxygen tip, and we only have four usable copper scans.
+A sharp copper tip can look like an oxygen tip, and we only have four usable copper scans.
 The fingerprint is the better judge, and it gives us the labels.
-With those we compare a simple score per line with a transformer that reads line by line.
-It could stop a bad scan early, but it has to beat the simple score first.
+With those we can compare a simple score with a transformer that reads line by line.
 
 ## Where the numbers are from
 

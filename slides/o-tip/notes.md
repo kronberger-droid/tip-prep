@@ -59,6 +59,15 @@ If somebody asks:
 
 - Stripes or rows? A stripe is the wide band, several nm across. The rows are the single Cu-O chains in it, 0.51 nm apart.
 
+## Backup: pull requests and agents
+
+If somebody asks: most of the code was written by Claude, in several sessions at the same time.
+First we wrote the plan and merged the types that everybody needs.
+Then every session got a one-page handoff and its own part.
+They cannot see each other's chat, so everything they share has to be in a file: the plan, the handoff, and a log of decisions.
+In the end a fresh session reviewed all of it together, and that led to ten more pull requests.
+The agents were fast, the waiting was for a person.
+
 ## Backup: the two networks
 
 If somebody asks: both read the scan while it is being made, and both start with a CNN.
@@ -71,15 +80,6 @@ If somebody asks: this is an idea, it is not built.
 Bias, amplitude and setpoint change how a scan looks, and every saved scan carries them.
 In training we hide them at random, so the model also works without them.
 The loop has to vary the settings, but in the same way for good and bad tips, otherwise the settings give away the answer.
-
-## Backup: pull requests and agents
-
-If somebody asks: most of the code was written by Claude, in several sessions at the same time.
-First we wrote the plan and merged the types that everybody needs.
-Then every session got a one-page handoff and its own part.
-They cannot see each other's chat, so everything they share has to be in a file: the plan, the handoff, and a log of decisions.
-In the end a fresh session reviewed all of it together, and that led to ten more pull requests.
-The agents were fast, the waiting was for a person.
 
 ## Where the numbers are from
 

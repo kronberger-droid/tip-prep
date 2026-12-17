@@ -429,9 +429,105 @@
 
 #title-slide
 
-// Backup, after the end slide. Both networks have the same four stages, so they
+// Backup pages, after the end slide and without a number.
+#let backup = page.with(footer: align(right, text(15pt, fill: ink)[Backup]))
+
+// The pull requests of the CuOx loop in rusty-tip, from opened to merged. Hours
+// count from 16 December 2026, 9:00 in Vienna.
+#backup[
+  = Backup: 25 pull requests in 26 hours
+  #let prs = json("assets/pull-requests.json")
+  #let lanes = (
+    ("shared", [Shared types], quiet),
+    ("guard", [Safety rules], accent),
+    ("mock", [Simulator], built),
+    ("job", [Pickup and loop], planned),
+    ("finder", [Stripe finder], missing),
+    ("review", [Fixes after review], accent),
+  )
+  #let (names, wide, bar, gap) = (5cm, 15.6cm, 0.3cm, 0.36cm)
+  #let at(h) = names + wide * h / 30
+  #let rows = ()
+  #let y = 0.2cm
+  #for (key, label, color) in lanes {
+    let mine = prs.filter(p => p.lane == key).sorted(key: p => p.from)
+    rows.push((label: label, color: color, top: y, prs: mine))
+    y += mine.len() * 0.385cm + gap
+  }
+  #grid(
+    columns: (names + wide, 1fr),
+    column-gutter: 1.1cm,
+    box(width: names + wide, height: y + 0.9cm, {
+      for (h, name) in ((0, [9:00]), (6, [15:00]), (12, [21:00]), (18, [3:00]), (24, [9:00]), (30, [15:00])) {
+        place(top + left, dx: at(h), line(length: y, angle: 90deg, stroke: 0.6pt + luma(205)))
+        place(top + left, dx: at(h) - 1cm, dy: y + 0.15cm, box(width: 2cm, align(center, text(13pt, fill: quiet, name))))
+      }
+      for row in rows {
+        place(top + left, dy: row.top + row.prs.len() * 0.385cm / 2 - 0.28cm, text(15pt, fill: row.color, weight: "bold", row.label))
+        for (i, p) in row.prs.enumerate() {
+          place(top + left, dx: at(p.from), dy: row.top + i * 0.385cm, rect(
+            width: calc.max(wide * (p.to - p.from) / 30, 0.12cm), height: bar, radius: 2pt, fill: row.color,
+          ))
+        }
+      }
+    }),
+    {
+      let fact(number, body) = [#text(32pt, fill: accent, weight: "bold", number) \ #text(17pt, body) #v(0.5em)]
+      set par(leading: 0.4em)
+      fact([15 000], [lines added, with tests and docs])
+      fact([354], [lines changed in a typical one])
+      fact([10], [fix what a fresh review found])
+      fact([92], [merged in rusty-tip since August])
+    },
+  )
+  #place(bottom + left, caption[16 and 17 December, each bar from opened to merged. The long ones waited overnight for a person. Tested in simulation only.])
+]
+
+#backup[
+  = Backup: what we learned about working with agents
+  #set text(19pt)
+  #let card(n, title, color, body) = block(
+    width: 100%,
+    height: 9cm,
+    inset: 0.55cm,
+    radius: 6pt,
+    fill: color.lighten(92%),
+    stroke: 1.4pt + color,
+    [#text(24pt, fill: color, weight: "bold")[#n. #title] #v(0.1em) #body],
+  )
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    column-gutter: 0.7cm,
+    card(1, [Plan first], accent)[
+      - One plan with every decision *and its reason*
+      - Agree on the shared types and merge them *before* anybody starts
+      - Write down open questions
+    ],
+    card(2, [Then split], built)[
+      - Work packages that hardly touch each other
+      - Each agent has its own branch and working copy
+      - Small pull requests, so a person can still check them
+    ],
+    card(3, [Let them talk], missing)[
+      - In *files*, since no agent sees the chat of another
+      - One-page handoff: goal, order, easy to get wrong, open
+      - One log of decisions, read at every start
+    ],
+  )
+  #v(0.5em)
+  #grid(
+    columns: (auto, 1fr),
+    column-gutter: 0.8cm,
+    row-gutter: 0.55cm,
+    [*Then check*], [A fresh agent that wrote none of it reviews the whole, a person decides.],
+    text(fill: missing, weight: "bold")[What went wrong], [An agent missed that another had just built a file reader, and wrote its own. \
+      A test had the same wrong sign as the code, so it passed.],
+  )
+]
+
+// Both networks have the same four stages, so they
 // are drawn as two rows; the memory is unrolled over the scan.
-#page(footer: align(right, text(15pt, fill: ink)[Backup]))[
+#backup[
   = Backup: two networks that read a scan line by line
   #let stage(pos, title, body, color, width: 4.6cm) = node(
     pos,
@@ -508,7 +604,6 @@
 
 // The layers of both networks, one page each: what happens to a single window or
 // line on top, the memory over the scan below. Shapes are on the arrows.
-#let backup = page.with(footer: align(right, text(15pt, fill: ink)[Backup]))
 #let wire = 1.4pt + luma(70)
 #let layer(pos, title, body, color, width: 3.3cm, height: 1.9cm) = node(
   pos,
@@ -709,98 +804,5 @@
       - Vary the settings, but never depending on the tip
       - Else the model learns our habits, not the tip
     ],
-  )
-]
-
-// The pull requests of the CuOx loop in rusty-tip, from opened to merged. Hours
-// count from 16 December 2026, 9:00 in Vienna.
-#backup[
-  = Backup: 25 pull requests in 26 hours
-  #let prs = json("assets/pull-requests.json")
-  #let lanes = (
-    ("shared", [Shared types], quiet),
-    ("guard", [Safety rules], accent),
-    ("mock", [Simulator], built),
-    ("job", [Pickup and loop], planned),
-    ("finder", [Stripe finder], missing),
-    ("review", [Fixes after review], accent),
-  )
-  #let (names, wide, bar, gap) = (5cm, 15.6cm, 0.3cm, 0.36cm)
-  #let at(h) = names + wide * h / 30
-  #let rows = ()
-  #let y = 0.2cm
-  #for (key, label, color) in lanes {
-    let mine = prs.filter(p => p.lane == key).sorted(key: p => p.from)
-    rows.push((label: label, color: color, top: y, prs: mine))
-    y += mine.len() * 0.385cm + gap
-  }
-  #grid(
-    columns: (names + wide, 1fr),
-    column-gutter: 1.1cm,
-    box(width: names + wide, height: y + 0.9cm, {
-      for (h, name) in ((0, [9:00]), (6, [15:00]), (12, [21:00]), (18, [3:00]), (24, [9:00]), (30, [15:00])) {
-        place(top + left, dx: at(h), line(length: y, angle: 90deg, stroke: 0.6pt + luma(205)))
-        place(top + left, dx: at(h) - 1cm, dy: y + 0.15cm, box(width: 2cm, align(center, text(13pt, fill: quiet, name))))
-      }
-      for row in rows {
-        place(top + left, dy: row.top + row.prs.len() * 0.385cm / 2 - 0.28cm, text(15pt, fill: row.color, weight: "bold", row.label))
-        for (i, p) in row.prs.enumerate() {
-          place(top + left, dx: at(p.from), dy: row.top + i * 0.385cm, rect(
-            width: calc.max(wide * (p.to - p.from) / 30, 0.12cm), height: bar, radius: 2pt, fill: row.color,
-          ))
-        }
-      }
-    }),
-    {
-      let fact(number, body) = [#text(32pt, fill: accent, weight: "bold", number) \ #text(17pt, body) #v(0.5em)]
-      set par(leading: 0.4em)
-      fact([15 000], [lines added, with tests and docs])
-      fact([354], [lines changed in a typical one])
-      fact([10], [fix what a fresh review found])
-      fact([92], [merged in rusty-tip since August])
-    },
-  )
-  #place(bottom + left, caption[16 and 17 December, each bar from opened to merged. The long ones waited overnight for a person. Tested in simulation only.])
-]
-
-#backup[
-  = Backup: what we learned about working with agents
-  #set text(19pt)
-  #let card(n, title, color, body) = block(
-    width: 100%,
-    height: 9cm,
-    inset: 0.55cm,
-    radius: 6pt,
-    fill: color.lighten(92%),
-    stroke: 1.4pt + color,
-    [#text(24pt, fill: color, weight: "bold")[#n. #title] #v(0.1em) #body],
-  )
-  #grid(
-    columns: (1fr, 1fr, 1fr),
-    column-gutter: 0.7cm,
-    card(1, [Plan first], accent)[
-      - One plan with every decision *and its reason*
-      - Agree on the shared types and merge them *before* anybody starts
-      - Write down open questions
-    ],
-    card(2, [Then split], built)[
-      - Work packages that hardly touch each other
-      - Each agent has its own branch and working copy
-      - Small pull requests, so a person can still check them
-    ],
-    card(3, [Let them talk], missing)[
-      - In *files*, since no agent sees the chat of another
-      - One-page handoff: goal, order, easy to get wrong, open
-      - One log of decisions, read at every start
-    ],
-  )
-  #v(0.5em)
-  #grid(
-    columns: (auto, 1fr),
-    column-gutter: 0.8cm,
-    row-gutter: 0.55cm,
-    [*Then check*], [A fresh agent that wrote none of it reviews the whole, a person decides.],
-    text(fill: missing, weight: "bold")[What went wrong], [An agent missed that another had just built a file reader, and wrote its own. \
-      A test had the same wrong sign as the code, so it passed.],
   )
 ]

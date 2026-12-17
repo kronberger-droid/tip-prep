@@ -42,14 +42,19 @@ We had no detector, so we build one.
 We level the scan and find the direction of the rows.
 Then we remove dirt, smooth out the atoms, look for dark troughs, and join them into rows.
 
-## 6. When to stop the fingerprint
+## 6. Stop 1: the oxygen pushes back
 
 (Five clicks: the window moves down the scan.)
 
 During the fingerprint the tip comes closer line by line.
-First, oxygen and copper show the same pattern.
-Then the oxygen pushes back and its pattern flips: we stop.
-We also stop if the signal jumps, since then the tip has changed.
+We average the oxygen lines and the copper lines, and correlate the two.
+First they show the same pattern, so the correlation is close to one.
+When the oxygen pushes back, its pattern flips and the correlation drops below zero: we stop.
+
+## 7. Stop 2: the tip changed
+
+Here the rows suddenly vanish, so the tip is a different one.
+We see that on the bare copper: the signal jumps although nobody moved the tip.
 
 ## Where the numbers are from
 
@@ -78,10 +83,13 @@ We also stop if the signal jumps, since then the tip has changed.
   Every line is shown against the bare Cu on the right.
 - Oxygen trigger: the window holds the last two Cu-O periods (36 lines) over three rows and their edge.
   Every line loses its smooth background, then the mean O line is correlated with the mean Cu line.
-  It stops once the correlation stays below 0 for half a period and the ripple is above the noise.
-  Here it goes from +0.98 to -0.90 and fires at line 221.
+  It stops once the correlation stays below 0 for a full period (18 lines) and the ripple is above the noise: 2.5 times on the O lines, 3 times on the Cu lines.
+  The correlation is Pearson's, so only the shape counts and not how strong the ripple is.
+  Here it goes from +0.98 to -0.90, is below 0 for good from line 203 and fires at line 221.
   It needs no limit in Hz, and works with one row and its edge too (line 223).
 - On 43 close-ups of the dataset that are long enough, it fires on one (with one row): `MgAl2O4(001)_D01_0172`, labelled "Worked", where the bright O lines are visible by eye.
+- Tip-change example: `MgAl2O4(111)_A02_0035` from `tip_dataset`, a jump of about 1 Hz at line 107, with noise of 0.013 Hz.
+  The step around line 75 is the operator moving 10 pm closer, and it does not count.
 - Tip-change trigger: the bare Cu jumps by more than 0.1 Hz and 6 times the noise while the height stands still.
   It fires on 10 of 56 close-ups and on none of the 16 labelled "Worked".
 - Both were set on these same recordings, so a test on new ones is missing.

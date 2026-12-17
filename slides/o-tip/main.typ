@@ -1,4 +1,4 @@
-// Two minutes, six slides. What to say is in notes.md.
+// Two minutes, seven slides. What to say is in notes.md.
 #import "@preview/fletcher:0.5.8": diagram, edge, node
 #import "@preview/lilaq:0.5.0" as lq
 
@@ -300,73 +300,135 @@
 )
 #pagebreak()
 
-// 6. When to stop. One page per step: the window moves down the scan and the
-// plot shows the rows inside it. All steps carry the same page number.
+// 6. Stop 1. One page per step: the window moves down the scan, the plots show
+// the rows inside it and the correlation so far. All steps share a page number.
 #let finger = json("assets/fingerprint.json")
+#let recipe(..steps) = {
+  set text(19pt)
+  grid(
+    columns: (1fr,) * steps.pos().len(),
+    column-gutter: 0.9cm,
+    ..steps.pos().enumerate().map(((i, body)) => grid(
+      columns: (auto, 1fr),
+      column-gutter: 0.3cm,
+      text(accent, weight: "bold")[#(i + 1).], body,
+    )),
+  )
+}
 #for (i, now) in finger.steps.enumerate() {
-  [= When do we stop the fingerprint?]
-  let wide = 9.7cm
+  [= Stop the fingerprint: the oxygen pushes back]
+  let wide = 8.4cm
   let high = wide * finger.height_nm / finger.width_nm
-  let stop = now.corr < 0
+  let stop = now.line >= finger.fires
   let mark = if stop { missing } else { planned }
   grid(
-    columns: (auto, 1fr),
-    column-gutter: 1cm,
+    columns: (auto, auto, auto),
+    column-gutter: 0.5cm,
     align: top,
+    box(width: wide, height: high, {
+      image("assets/fingerprint.png", width: wide, height: high)
+      place(
+        top + left,
+        dx: wide * now.left / finger.width_nm,
+        dy: high * now.first / finger.lines,
+        rect(
+          width: wide * now.width / finger.width_nm,
+          height: high * (now.line + 1 - now.first) / finger.lines,
+          stroke: 3.5pt + mark,
+        ),
+      )
+    }),
     {
-      box(width: wide, height: high, {
-        image("assets/fingerprint.png", width: wide, height: high)
-        place(
-          top + left,
-          dx: wide * now.left / finger.width_nm,
-          dy: high * now.first / finger.lines,
-          rect(
-            width: wide * now.width / finger.width_nm,
-            height: high * (now.line + 1 - now.first) / finger.lines,
-            stroke: 3.5pt + mark,
-          ),
-        )
-      })
-      linebreak()
-      caption[The tip comes closer line by line]
-    },
-    {
-      set text(16pt)
+      set text(15pt)
       let x = range(now.o.len()).map(k => k * finger.step_nm)
       lq.diagram(
-        width: 15.8cm,
+        width: 9.2cm,
         height: high,
-        xlabel: [Across three rows and their edge (nm)],
+        title: [Average lines in the window],
+        xlabel: [Across the rows (nm)],
         ylabel: [Ripple in Δf (Hz)],
         xlim: (0, now.width),
         ylim: (-0.32, 0.42),
         legend: (position: top + right),
-        lq.plot(x, now.cu, mark: none, color: luma(130), stroke: 3pt, label: [Cu lines]),
-        lq.plot(x, now.o, mark: none, color: accent, stroke: 3.5pt, label: [O lines]),
-        lq.place(0.06, 0.36, align: left + horizon, text(19pt, fill: mark, weight: "bold")[
-          #if i == 0 [same pattern] else if stop [opposite: stop] else if now.corr > 0.8 [still the same] else [about to flip]
-        ]),
+        lq.plot(x, now.cu, mark: none, color: luma(130), stroke: 3pt, label: [Cu]),
+        lq.plot(x, now.o, mark: none, color: accent, stroke: 3.5pt, label: [O]),
+      )
+    },
+    {
+      set text(15pt)
+      let seen = finger.trace.line.zip(finger.trace.r).filter(((l, _)) => l <= now.line)
+      lq.diagram(
+        width: 7.6cm,
+        height: high,
+        title: [Correlation $r$ of the two],
+        xlabel: [Scan line],
+        xlim: (60, 300),
+        ylim: (-1.1, 1.1),
+        yaxis: (ticks: (-1, 0, 1), subticks: none),
+        lq.hlines(0, stroke: (paint: missing, thickness: 1.5pt, dash: "dashed")),
+        lq.plot(seen.map(p => p.at(0)), seen.map(p => p.at(1)), mark: none, color: mark, stroke: 3.5pt),
+        ..if stop { (lq.vlines(finger.fires, stroke: 2pt + missing), lq.place(finger.fires + 8, 0.75, align: left + horizon, text(19pt, fill: missing)[*stop*])) },
       )
     },
   )
-  v(0.1em)
-  set text(21pt)
-  grid(
-    columns: (1fr, 1fr),
-    column-gutter: 1.2cm,
-    [
-      *Stop 1: the oxygen pushes back.* \
-      The pattern on the O atoms turns into the opposite of the one on the Cu atoms.
-    ],
-    [
-      *Stop 2: the tip changed.* \
-      The signal on the bare Cu jumps, although the height stayed the same.
-    ],
+  v(0.2em)
+  recipe(
+    [*Window:* the last 36 lines, a few rows and their edge],
+    [*Average* the lines on O and the lines on Cu],
+    [*Correlate:* \ #box[$r = 1$] same pattern, \ #box[$r = -1$] opposite],
+    [*Stop* when $r < 0$ for a full O--Cu period],
   )
-  if i < finger.steps.len() - 1 {
-    pagebreak()
-    counter(page).update(n => n - 1)
-  }
+  pagebreak()
+  if i < finger.steps.len() - 1 { counter(page).update(n => n - 1) }
+}
+
+// 7. Stop 2
+= Stop the fingerprint: the tip changed
+#let change = json("assets/tip-change.json")
+#{
+  let wide = 11.6cm
+  let high = 7.6cm
+  let last = change.fires
+  grid(
+    columns: (auto, auto),
+    column-gutter: 0.9cm,
+    align: top,
+    // The scan is stretched along the lines, so that its axis fits the plot.
+    box(width: wide, height: high, {
+      image("assets/tip-change.png", width: wide, height: high, fit: "stretch")
+      let side(from, to) = place(top + left, dx: wide * from / change.width_nm, rect(
+        width: wide * (to - from) / change.width_nm,
+        height: high,
+        stroke: 2.5pt + accent,
+      ))
+      side(0, change.left_nm)
+      side(change.right_nm, change.width_nm)
+      place(top + left, dy: high * last / change.lines, line(length: wide, stroke: 2.5pt + missing))
+    }),
+    {
+      set text(15pt)
+      let x = range(change.lines)
+      lq.diagram(
+        width: 14.6cm,
+        height: high,
+        title: [Average Δf on the bare Cu, line by line],
+        xlabel: [Scan line],
+        ylabel: [Δf (Hz)],
+        xlim: (0, change.lines),
+        ylim: (-4.4, -2.8),
+        lq.plot(x, change.cu, mark: none, color: accent, stroke: 3pt),
+        lq.vlines(last, stroke: 2pt + missing),
+        lq.place(last - 3, -2.97, align: right + horizon, text(19pt, fill: missing)[*stop*]),
+        lq.place(77, -3.74, align: left + horizon, text(15pt, fill: quiet)[moved closer]),
+      )
+    },
+  )
+  v(0.2em)
+  recipe(
+    [*Average* the bare Cu on both sides of the rows],
+    [*Compare* three lines before with three lines after],
+    [*Stop* at a jump above 0.1 Hz and 6 times the noise, if the height stayed the same],
+  )
 }
 
 #metadata(none) <last>

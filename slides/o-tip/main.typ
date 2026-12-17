@@ -13,7 +13,7 @@
 #let side = 1.8cm
 #let top-margin = 3.1cm
 
-#set document(title: "Towards unattended oxygen tips", author: "Martin Kronberger")
+#set document(title: "Towards unattended CuOx tips", author: "Martin Kronberger")
 #set page(
   width: 33.867cm,
   height: 19.05cm,
@@ -46,6 +46,8 @@
     image("assets/tu-signet-white.png", height: 1.6cm),
   ),
 ))
+// The oxygen-terminated copper tip, as Mönig et al. and Hütner et al. name it.
+#let cuox = [CuO#sub[x]]
 #let caption(body) = text(15pt, fill: quiet, body)
 
 // A square or wider scan with a scale bar: `bar` of `across`, both in nm.
@@ -65,7 +67,7 @@
     columns: (1fr, auto),
     align: horizon,
     [
-      #text(34pt)[Towards Unattended Oxygen Tips] \
+      #text(34pt)[Towards Unattended #cuox Tips] \
       #v(0.1em)
       #text(21pt, fill: quiet)[Automating scanning probe microscopy with rusty-tip]
     ],
@@ -81,41 +83,43 @@
     Technical University Vienna
   ]
   v(0.6em)
-  text(17pt, datetime.today().display("[month repr:long] [day], [year]"))
+  grid(
+    columns: (1fr, auto),
+    align: bottom,
+    text(17pt, datetime.today().display("[month repr:long] [day], [year]")),
+    image("assets/rusty-tip.svg", width: 4.2cm),
+  )
 })
 
 #title-slide
 #counter(page).update(1)
 
 // 1. The problem
-= We want a microscope that makes its own oxygen tip
+= The task: make a #cuox tip
+#let panel(name, body) = [#scan("assets/al2o3-" + name + "-tip.png", 9.2cm, 6.39, 2) #align(center, body)]
 #grid(
   columns: (1fr, auto),
-  column-gutter: 1.1cm,
+  column-gutter: 1.3cm,
   align: horizon,
   [
-    - One O atom on the tip, and single atoms appear.
-    - Today it is made by hand: pulse, dip, look, repeat.
-    - The surface offers the atom: rows of copper oxide on Cu(110).
+    #text(29pt)[From a blunt tip to a #cuox tip, *with nobody watching*.]
 
-    #v(0.3em)
-    #block(fill: accent.lighten(88%), inset: 0.8em, radius: 5pt, width: 100%)[
-      *Our own challenge:* from a blunt tip to a confirmed O tip, with nobody watching.
-    ]
+    #v(0.6em)
+    A #cuox tip is a copper tip that ends in a *single oxygen atom*.
   ],
-  grid(
-    columns: 2,
-    column-gutter: 0.4cm,
-    row-gutter: 0.45cm,
-    scan("assets/cu-tip.png", 8.2cm, 10, 2), scan("assets/o-tip.png", 8.2cm, 10, 2),
-    align(center)[*Cu tip*], align(center)[*O tip*],
-    grid.cell(colspan: 2, align(center, caption[Same sample, same day, same settings])),
-  ),
+  [
+    #grid(
+      columns: 2,
+      column-gutter: 0.4cm,
+      panel("cu")[*Cu tip*], panel("cuox")[*#cuox tip*],
+    )
+    #v(0.1em)
+    #align(center, caption[
+      The same surface, Al#sub[2]O#sub[3]\(0001): the #cuox tip tells O (bright) from Al (dark). \
+      #text(12pt)[Cropped from Hütner et al., arXiv:2405.19263 (CC BY 4.0); _Science_ *385*, 1241 (2024).]
+    ])
+  ],
 )
-#place(bottom + left, grid(columns: 2, column-gutter: 0.8cm, align: horizon,
-  image("assets/rusty-tip.svg", width: 4.6cm),
-  text(17pt)[Built on *rusty-tip*, our open Rust library for automating scanning probe microscopes.],
-))
 #pagebreak()
 
 // 2. What is measured
@@ -184,7 +188,7 @@
     state((2, 0), <dip>)[Dip][touch a row],
     state((3, 0), <check>)[Check][scan again, Δf],
     state((4, 0), <finger>, color: missing)[Fingerprint][close-up scan],
-    state((3, -1.25), <classify>, color: planned, dash: "dashed")[Classify][O tip or metal?],
+    state((3, -1.25), <classify>, color: planned, dash: "dashed")[Classify][#cuox or Cu tip?],
     edge(<prep>, <overview>, "-|>", stroke: open),
     edge(<overview>, <dip>, "-|>", stroke: open),
     edge(<dip>, <check>, "-|>"),
@@ -193,8 +197,8 @@
     edge(<check>, <classify>, "-|>", stroke: later),
     edge(<classify>, (4, -1.25), <finger>, "-|>", stroke: later),
     edge(<classify>, (2, -1.25), <dip>, "-|>", stroke: later),
-    says((3.98, -1.5), color: planned)[O tip],
-    says((2.2, -1.5), color: planned)[metal: dip again],
+    says((3.98, -1.5), color: planned)[#cuox tip],
+    says((2.2, -1.5), color: planned)[Cu tip: dip again],
     edge(<overview>, <overview>, "-|>", bend: 130deg, stroke: open),
     says((0.62, -0.95), color: missing)[none: \ new area],
     // Built: what a failed dip or check does. The loop at Dip goes below.
@@ -258,7 +262,7 @@
   [
     *Why it can wait*
     - It only saves time, the fingerprint decides
-    - Today: 57 scans with an O tip, 4 usable with Cu
+    - Today: 57 scans with a #cuox tip, 4 usable with a Cu tip
   ],
   [
     *Which one then?*

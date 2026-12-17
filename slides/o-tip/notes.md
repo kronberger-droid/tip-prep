@@ -2,12 +2,11 @@
 
 About 20 seconds a slide.
 
-## 1. The problem
+## 1. The task
 
-We brought our own challenge.
-This is the same surface, once with a copper tip and once with a single oxygen atom on it.
-Today somebody makes that tip by hand.
-We want to get there with nobody watching.
+We brought our own task: turn a blunt tip into a CuOx tip, with nobody watching.
+That is a copper tip that ends in a single oxygen atom.
+This is the same aluminium oxide surface twice: with a copper tip you see triangles, with a CuOx tip you see the single atoms, and which ones are oxygen.
 
 ## 2. The frequency shift
 
@@ -33,7 +32,7 @@ Then a transformer has to beat a simple score.
 
 If somebody asks:
 
-- Why not train it now? A sharp copper tip can look like an oxygen tip: the simple score gives 0.13 to 0.49 for copper and 0.32 to 1.36 for oxygen.
+- Why not train it now? A sharp copper tip can look like a CuOx tip: the simple score gives 0.13 to 0.49 for Cu tips and 0.32 to 1.36 for CuOx tips.
 - Why a transformer? It can judge a scan before it is finished. On another surface (H:Si) it reaches 0.86 AUROC after 16 of 128 lines.
 - Has the labelling been tried? No, it needs the fingerprint first. While collecting, every tip gets one, also those that look like metal.
 
@@ -54,10 +53,14 @@ We also stop if the signal jumps, since then the tip has changed.
 
 ## Where the numbers are from
 
-All scans are from `tip_dataset`.
-
-- Cu tip and O tip: `MgAl2O4(111)_A02_0039` and `_0044`, 24 April 2025, 10:15 and 13:26, both 30 nm at -0.2 V, cut to 10 nm.
-- Rows: `Zeolite_A02_0006`, a Cu tip, 30 nm.
+- Name: "oxygen-terminated copper tip", short "CuOx tip", as in the papers of Mönig et al. who introduced it.
+- Al2O3 pictures: Figure S2 A and B of Hütner et al., arXiv:2405.19263 (CC BY 4.0), published in Science 385, 1241 (2024), cropped and with a new scale bar.
+  The two were not taken with the same settings: 80 pm and -0.8 V with the Cu tip, 500 pm and -2.7 V with the CuOx tip.
+  The paper itself puts the change in contrast down to the tip.
+- Only a CuOx tip? A comparison of metal, CO, Xe and CuOx tips on oxidised Cu(110) found a clear contrast between Cu and O only for CuOx (Schulze Lammers et al., Nanoscale 2021, summed up in arXiv:2402.11045).
+  On Al2O3 the figure only compares it with a Cu tip.
+- Stop 1: the same paper reads its fingerprint scan this way, with repulsive (bright) O and attractive (dark) Cu while the tip comes closer.
+- Rows, from `tip_dataset`: `Zeolite_A02_0006`, a Cu tip, 30 nm.
   The marking is the real output of `CuoxMaskFinder` in rusty-tip.
   It misses the narrow row at the left edge, a known limit.
 - "No detector": rusty-tip got a first one for exported images in March 2026, the one for scan files shown here is from December 2026.

@@ -137,7 +137,7 @@ With no failed stability test, the maximum-voltage pulse of @sec:criteria-applie
   ),
 ) <tab:run-params>
 
-Not every accepted reading was a measurement.
+Some accepted readings did not measure the frequency shift.
 Of 4430 accepted readings, 520 ($11.7 %$) lay beyond $plus.minus 76$ Hz, 494 of them at exactly $plus.minus 76.29$ Hz and one at $152.59$ Hz.
 These are limits of the PLL controller's range, and readings at them are called railed in what follows.
 A railed reading marks a frequency shift beyond what the PLL follows, possibly from a tip tapping the surface.

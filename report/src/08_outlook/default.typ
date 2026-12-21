@@ -26,7 +26,9 @@ For an agent it is a set of tools with defined arguments, limits and a log.
 Language-model agents already run experiments and operate instruments, imperfectly @boiko2023 @mandal2025; standards for giving them tools and for reaching laboratory hardware are being written @mcp2024 @mhs2026.
 Such agents have also conditioned STM tips end to end after a brief apprenticeship, reaching their limits where the effect of an action could not be observed directly or the agent's picture of the instrument did not contain the state that had changed @cheng2026.
 Those are the two things a framework like this one supplies around a routine: a measurement discipline that never assumes what a pulse has done (@sec:routine), and a harness in which the instrument's state can be modelled once, for every caller (@sec:poc-lessons).
-The read-only half of such access exists: the control server answers requests from scripts and agents as JSON over a local socket, so that a run can be analysed in few steps and without risk to the tip.
+The read-only half of such access exists: the control server answers requests from scripts and agents as JSON over a local socket.
+A command-line tool wraps it: each call sends one request and prints the reply.
+A run can thus be analysed in few steps and without risk to the tip.
 The acting half, routed through the same handles as a routine, does not exist yet and would need the model of the instrument named above.
 As agents improve, a toolbox of safe, defined operations gains value rather than losing it.
 A second backend remains the test of whether a routine written here runs elsewhere (@sec:architecture-eval).

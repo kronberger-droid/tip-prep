@@ -16,7 +16,7 @@
 = Foundations <sec:foundations>
 
 This chapter summarizes the physical background that the later chapters rely on and reviews prior work on tip conditioning.
-The interpretation of the frequency shift as a proxy for apex bluntness in @sec:apex is this work's own inference; all other material is prior work.
+The interpretation of the frequency shift as a measure of apex bluntness in @sec:apex is this work's own inference; all other material is prior work.
 
 Scanning probe microscopy images a surface by scanning it with a sharp tip at a distance small enough for the two to interact.
 The measured interaction is either the tunnelling current that flows when a bias voltage is applied between tip and sample @binnig1982, or the force between tip and sample, detected through a cantilever @binnig1986.
@@ -30,11 +30,11 @@ The routine of @sec:routine reads this signal.
 
 == Tip apex and terminations <sec:apex>
 
-The geometry and composition of the apex determine what the tip resolves: a blunt tip blurs an image, and a contaminated one increases noise @ceddia2024.
+The geometry and composition of the apex determine what the tip resolves: a blunt tip blurs an image @ceddia2024.
 
-The frequency shift can serve as a proxy for apex bluntness.
+The frequency shift can serve as a measure of apex bluntness.
 The tip-sample force has a short-range part from chemical bonding between the apex atoms and the surface, and a long-range part from van der Waals and electrostatic forces @giessibl2019.
-The long-range part does not contribute to atomic resolution, but it grows with the amount of tip material close to the surface, and the proxy rests on this dependence.
+The long-range part does not contribute to atomic resolution, but it grows with the amount of tip material close to the surface, and its use as a measure rests on this dependence.
 The long-range force is weakly distance-dependent but large, and it contributes more to $Delta f$ the larger the oscillation amplitude @giessibl2019.
 For a tip modelled as a sphere of radius $R$ whose closest part lies a distance $macron(s)$ from a flat sample, the van der Waals part of the frequency shift at large amplitude $A$ is
 $ (Delta f_"vdW") / f_0 k A = - (H R) / (6 macron(s) sqrt(2 macron(s) A)) $
@@ -42,7 +42,7 @@ with the Hamaker constant $H$ @meyer2021[eq.~3.31].
 The electrostatic part likewise grows with $R$.
 At fixed separation and amplitude, a blunter apex thus shifts the frequency further negative.
 
-Reading $Delta f$ at a fixed tunnelling setpoint as a proxy for bluntness is this work's inference.
+Reading $Delta f$ at a fixed tunnelling setpoint as a measure of bluntness is this work's inference.
 On a relatively clean surface, the feedback of scanning tunnelling microscopy (STM) sets similar tunnelling conditions from tip to tip, and with them a similar separation.
 At nonzero bias, short- and long-range forces both act, but under STM feedback a reasonably sharp tip sits far enough from the surface for the short-range part to contribute little.
 $Delta f$ close to zero then indicates a sharp apex.

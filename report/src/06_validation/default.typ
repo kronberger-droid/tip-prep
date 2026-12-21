@@ -19,7 +19,7 @@ All runs used the rusty-tip 0.5 development line (@sec:framework), thirteen sour
 The statistics below cover the 106 runs that completed or were stopped by the operator, not those that ended in an instrument error during commissioning.
 This chapter reports what was observed; @sec:discussion interprets it.
 
-== Frequency shift as a quality proxy <sec:proxy-validation>
+== Frequency shift as a measure of tip quality <sec:proxy-validation>
 
 The results of the routine are only as meaningful as the quantity it optimizes.
 @fig:proxy shows constant-current images of partially oxidized Cu(110) taken with three apexes on three separate days, independent of the conditioning runs.

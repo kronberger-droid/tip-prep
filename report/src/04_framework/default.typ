@@ -27,6 +27,7 @@ Separating the two is meant to make a routine reproducible, shareable, extendabl
       Structure of the framework.
       The harness runs a routine, which owns the control flow and reaches the controller interface only through subsystem handles that check the backend's capabilities.
       Routine and handles report to the event bus.
+      Arrows point along calls towards the instrument, dashed arrows mark reported events.
       Dark: hardware; dashed: not used by tip preparation.
     ],
     [Structure of the framework],
@@ -48,7 +49,8 @@ The question the model answered remains: a routine's author now answers it in th
 // status, scan activity, safe-tip) and that actions declared requirements
 // against it: rusty-tip src/machine_state.rs before its deletion in f76a991.
 
-Measurements went into a shared store as JSON under string keys, which made every consumer a parser and every schema change a silent breakage.
+Measurements went into a shared store as JSON under string keys.
+Every reader had to decode the value itself, and when the stored format changed, the readers broke without warning.
 Once routines handed results on as return values, nothing read it any more, and the store had no job left.
 
 The resulting rule is that a configuration file holds a run's parameters, not its control flow.

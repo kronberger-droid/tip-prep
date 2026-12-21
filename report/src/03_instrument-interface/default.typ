@@ -90,9 +90,9 @@ Each case is handled in the function for that command, where a caller would othe
 // response; error status unsigned where the rest is signed; feedback slope
 // encoded differently per module; 13 data types announced, 14 listed.
 
-== Connection management and tip safety <sec:connection>
+== Connection failures and tip withdrawal <sec:connection>
 
-A connection that has failed once is not trusted again.
+The client treats a connection as unusable after its first failure.
 Any I/O error, and any response under a name other than the one requested, marks it poisoned.
 Its socket may then hold half a message, and the next response the client reads would belong to the wrong command.
 Every later command is refused until the caller explicitly reconnects, as the session of @sec:harness does.

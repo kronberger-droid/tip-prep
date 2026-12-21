@@ -81,7 +81,7 @@ Auto-CO-AFM is tied to one vendor's control software @alldritt2022.
 Scanbot is the closest relative @ceddia2024.
 It is open source and runs on any STM controlled by the Nanonis V5 software, not on one installation.
 It also exposes hooks for the laboratory-specific parts, the same transferability this work argues for.
-It differs in what it judges, an imprint scan rather than a $Delta f$ reading (@sec:conditioning), and in the record it leaves: this work adds typed contracts at the instrument boundary (@sec:interface) and a log from which each run can be reconstructed (@sec:events).
+It differs in what it judges, an imprint scan rather than a $Delta f$ reading (@sec:conditioning), and in the record it leaves: this work adds a typed interface to the instrument (@sec:interface) and a log from which each run can be reconstructed (@sec:events).
 
 In return, this work asks that the routine be written down once and its window calibrated for the surface at hand (@sec:limitations).
 It is bound to one vendor, as Scanbot is, until the backend for a second controller of @sec:architecture-eval exists.

@@ -93,7 +93,7 @@ Optionally, every $n$-th pulse fires at the opposite polarity.
 
 == Measurement validation <sec:measurement>
 
-No single $Delta f$ value is trusted on its own.
+The routine never decides on a single sample of $Delta f$.
 A reading is a batch of samples from the Nanonis controller's data stream (@sec:message-format), $100$ by default.
 At a $1$ kHz stream rate, such a batch takes a tenth of a second.
 Its value is the batch mean, accepted only once the batch passes the two measurement gates.

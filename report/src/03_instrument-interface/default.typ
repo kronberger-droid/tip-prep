@@ -58,7 +58,7 @@ It is matched by position, as the next message on an in-order connection, and ch
 A second port streams the data logger as records of one value per channel, at a base rate of $2$ kHz divided by an integer, with no request-response structure.
 The protocol specification omits this format; only a vendor-supplied LabVIEW example documents it.
 
-== Type safety at the protocol boundary <sec:typed-api>
+== Type safety in the client <sec:typed-api>
 
 Beyond the framing, the specification leaves much to the caller.
 Value arrays arrive untyped and arguments are positional.
@@ -68,7 +68,7 @@ An unattended routine requires that every call either succeeds or reports why it
 The client answers with one function per command, so the argument order is fixed by a signature rather than remembered by the caller.
 For plain integers it uses newtypes, distinct types that each wrap an integer, such as a channel index constructible only within the logger's 24 channels or a motor step count checked to fit its field.
 For numeric codes it uses enumerations, such as the six motor directions.
-Commands with many optional settings take a builder in which an unset field means "no change".
+Commands with many optional settings take a set of named fields, a builder, in which an unset field means "no change".
 Argument order, numeric codes, and channel and step-count ranges thus move from run time to compile time.
 Signal indices do not: they are newtypes built without a range check, and conversion from a machine-sized integer truncates instead of failing.
 Of the 661 commands in the targeted specification revision, the client wraps 576 ($87 %$), including every scanning command.
@@ -93,7 +93,7 @@ Each case is handled in the function for that command, where a caller would othe
 == Connection failures and tip withdrawal <sec:connection>
 
 The client treats a connection as unusable after its first failure.
-Any I/O error, and any response under a name other than the one requested, marks it poisoned.
+Any I/O error, and any response under a name other than the one requested, counts as such a failure.
 Its socket may then hold half a message, and the next response the client reads would belong to the wrong command.
 Every later command is refused until the caller explicitly reconnects, as the session of @sec:harness does.
 

@@ -79,9 +79,13 @@
       fill: hard-fill,
     ),
 
-    edge(<session>, <harness>, "-|>", tag[jobs], ..lbl),
-    edge(<harness>, <routine>, "-|>", tag[runs], ..lbl),
-    edge(<config>, <routine>, "-|>"),
+    // Arrowheads only where a direction is meant: the calls from the routine
+    // down to the instrument, and the reports to the bus. Everything else is
+    // a plain line, since "runs", "configures" and "implements" are not the
+    // same relation as a call (Jiri's review, 2026-12).
+    edge(<session>, <harness>, "-", tag[jobs], ..lbl),
+    edge(<harness>, <routine>, "-", tag[runs], ..lbl),
+    edge(<config>, <routine>, "-"),
     edge(<routine>, <handles>, "-|>"),
     edge(<handles>, <interface>, "-|>", tag[capability \ check], ..lbl),
     edge(<interface>, <nanonis>, "-|>"),
@@ -92,7 +96,7 @@
     // collide in the narrow space between the two arrows.
     edge(<routine>, <events>, "--|>"),
     edge(<handles>, <events>, "--|>"),
-    edge(<routine>, <analyzers>, "<|-|>", stroke: (
+    edge(<routine>, <analyzers>, "-", stroke: (
       paint: th.grey(140),
       dash: "dashed",
     )),

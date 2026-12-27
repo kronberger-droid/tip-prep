@@ -29,6 +29,10 @@ Those are the two things a framework like this one supplies around a routine: a 
 The read-only half of such access exists: the control server answers requests from scripts and agents as JSON over a local socket, so that a run can be analysed in few steps and without risk to the tip.
 The acting half, routed through the same handles as a routine, does not exist yet and would need the model of the instrument named above.
 As agents improve, a toolbox of safe, defined operations gains value rather than losing it.
+// Testing the claim was Jiri's suggestion in his review of the build of
+// 2026-11-11; his wording is not at hand. The design of the test is a
+// proposal of 2026-12-27 and has not been run.
+This claim can be tested: the same task, first the analysis of a run and later a conditioning run against the mock backend, can be given to an agent with the toolbox and without it, and the steps, errors and outcomes compared.
 A second backend remains the test of whether a routine written here runs elsewhere (@sec:architecture-eval).
 
 The criterion is the next thing to change.

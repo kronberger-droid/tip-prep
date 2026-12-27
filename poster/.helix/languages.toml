@@ -2,17 +2,8 @@
 # it, so tinymist takes `poster/` as the Typst root instead of the git root one
 # level up. Without it root-relative imports such as `/lib.typ` do not resolve.
 #
-# `lockDatabase` makes tinymist take the entry file from `tinymist.lock` beside
-# this directory, so a file opened on its own is checked as part of `main.typ`
-# and its citations and cross-references resolve. A file that `main.typ` does
-# not include is still checked on its own.
-#
-# The lock file only names the document. Which files belong to it is a list
-# tinymist keeps under `~/.cache/tinymist`, so run this once per machine and
-# checkout, and again after adding a file, from this folder:
-#   tinymist compile main.typ --save-lock
+# Pin the entry file per session with `ret p`, bound in `config.toml` beside
+# this file. Until then tinymist checks each file as a document of its own,
+# and its citations and cross-references read as unresolved.
 # Setting `typstExtraArgs = ["main.typ"]` here instead silences tinymist's
 # diagnostics altogether (tinymist 0.15.10 and 0.15.14).
-
-[language-server.tinymist.config]
-projectResolution = "lockDatabase"

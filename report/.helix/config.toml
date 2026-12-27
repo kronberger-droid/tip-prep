@@ -1,0 +1,6 @@
+# `ret p` pins `main.typ` as tinymist's entry file for this session. The path
+# is taken from the directory `hx` was started in, which has to be `report/`.
+# The key joins the `ret` menu of the user config, it does not replace it.
+
+[keys.normal.ret]
+p = ':lsp-workspace-command tinymist.pinMain "%sh{realpath main.typ}"'

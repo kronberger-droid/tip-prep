@@ -42,10 +42,10 @@ Three earlier structures were deleted, and each deletion fixed a requirement tha
 
 Routines were written as data, not as code: a declarative engine with its own steps, loops and conditionals sequenced actions that a registry constructed by name.
 It worked, but it rebuilt inside a configuration file what a general-purpose language already provides, and did so less well.
-@sec:harness replaced it with control flow in Rust, where the compiler can check it.
-Because the compiler cannot check a step list read from a file, the engine also carried a machine-state model, which tracked the instrument's state and decided at run time whether a step was legal.
+@sec:harness replaced it with control flow in Rust, where the compiler checks names and types but not the instrument's state.
+A step list read from a file can only be checked at run time, so the engine also carried a machine-state model, which tracked the instrument's state and decided whether a step was legal.
 Engine, registry and state model were deleted together.
-The question the model answered remains: a routine's author now answers it in the control flow, and a caller that the compiler cannot check would need the model again (@sec:outlook).
+The question the model answered remains: a routine's author now answers it in the control flow, and a caller that sends its steps at run time would need the model again (@sec:outlook).
 // What the model tracked (tip engagement, bias, Z-setpoint, Z-controller
 // status, scan activity, safe-tip) and that actions declared requirements
 // against it: rusty-tip src/machine_state.rs before its deletion in f76a991.
@@ -91,7 +91,7 @@ Around the routine, the harness manages the run.
 It prepares the backend and sets what the routine declares it needs (for tip preparation, the Z home position and the safe-tip protection).
 It then runs the routine.
 Whatever the outcome, it leaves the tip as the routine's exit policy says, restores the protection and tears down.
-That includes a panic, Rust's term for a program aborting on an internal error.
+That includes a panic, Rust's mechanism for reporting an unrecoverable internal error.
 A guard around the routine intercepts it, cleans up the hardware and re-raises the panic unchanged.
 
 Two properties follow from the structure rather than from the routine author's care.

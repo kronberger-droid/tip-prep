@@ -6,7 +6,7 @@ this table is the short form to edit against. The reader-facing glossary is
 
 | Concept | Use | Replace these variants |
 |---|---|---|
-| a batch of samples from the data stream, judged by its mean | reading; "confirmation readings" | read(s) as a noun, measurement, value (when meaning this); "reading" for the mean alone. Exception: chapter 6 "Not every accepted reading was a measurement" is a deliberate contrast and stays. "measurement" stays where it is generic (chapter 4: the store, analyzers turning a measurement into a decision). "reading" in the sense of interpretation becomes "interpretation". |
+| a batch of samples from the data stream, judged by its mean | reading; "confirmation readings" | read(s) as a noun, measurement, value (when meaning this); "reading" for the mean alone. "measurement" stays where it is generic (chapter 4: the store, analyzers turning a measurement into a decision). "reading" in the sense of interpretation becomes "interpretation". |
 | reading at the limit of the PLL controller's range | railed reading (introduced in chapter 6) | reading at the limit, edge of the range |
 | the noise and drift checks on a reading | the measurement gates; noise gate, drift gate | bare "the gates", "both gates" where the landing gate could be meant |
 | the check that a landing counts | landing gate | "this criterion" |

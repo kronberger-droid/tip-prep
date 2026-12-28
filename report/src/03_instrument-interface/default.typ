@@ -94,7 +94,7 @@ Each case is handled in the function for that command, where a caller would othe
 
 The client treats a connection as unusable after its first failure.
 Any I/O error, and any response under a name other than the one requested, counts as such a failure.
-Its socket may then hold half a message, and the next response the client reads would belong to the wrong command.
+The connection's socket may then hold half a message, and the next response the client reads would belong to the wrong command.
 Every later command is refused until the caller explicitly reconnects, as the session of @sec:harness does.
 
 When the client is released (dropped, in Rust terms), it can withdraw the tip and make a coarse Z retract, but only on request and only while the connection is healthy.

@@ -27,8 +27,8 @@ Separating the two is meant to make a routine reproducible, shareable, extendabl
       Structure of the framework.
       The harness runs a routine, which owns the control flow and reaches the controller interface only through subsystem handles that check the backend's capabilities.
       Routine and handles report to the event bus.
-      Arrows point along calls towards the instrument, dashed arrows mark reported events.
-      Dark: hardware; dashed: not used by tip preparation.
+      Solid arrows point along calls towards the instrument; dashed arrows mark reported events.
+      Dark: hardware; grey: not used by tip preparation.
     ],
     [Structure of the framework],
   ),

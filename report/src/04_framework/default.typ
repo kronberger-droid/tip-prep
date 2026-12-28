@@ -38,7 +38,7 @@ The framework's structure follows from the shortcomings of earlier versions, so 
 
 == Precursor implementations <sec:poc-lessons>
 
-Three earlier structures were deleted, and each deletion fixed a requirement that the rest of the chapter meets.
+Two earlier designs were deleted, and each deletion fixed a requirement that the rest of the chapter meets.
 
 Routines were written as data, not as code: a declarative engine with its own steps, loops and conditionals sequenced actions that a registry constructed by name.
 It worked, but it rebuilt inside a configuration file what a general-purpose language already provides, and did so less well.

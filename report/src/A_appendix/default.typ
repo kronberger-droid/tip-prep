@@ -159,6 +159,7 @@ The code reference gives, for each part of the framework this report names, the 
     [
       Configuration fields that shape a run, with their defaults in rusty-tip.
       The fixed strategy takes a `voltage` and the linear one a `linear_clamp`, neither with a default; see @tab:run-params for the values the counted runs used.
+      Since the runs, `data_collection_duration_ms` ($500$ ms) sets the length of a reading in place of `stable_signal_samples`, and `max_unstable_sites` ($3$) limits the sites tried when readings fail the measurement gates.
     ],
     [Configuration fields and their defaults],
   ),

@@ -4,7 +4,7 @@
 The frequency shift of a qPlus sensor, used as the criterion for tip sharpness in a loop of pulsing, repositioning and measuring, was sufficient to condition a tip without operator intervention.
 Of 106 runs, 53 ended with a confirmed sharp tip; the operator stopped the other 53 to change parameters.
 In 14 of the completed runs, a tip that had reached the sharp window failed the readings at the next sites, so a single good reading is not enough to call a tip sharp.
-The tip was withdrawn after completed and stopped runs on the instrument; exhausted budgets and faults were tested against a simulated one.
+The tip was withdrawn after completed and stopped runs on the instrument; a reached cycle budget and faults were tested against a simulated one.
 
 The routine is the first application of a framework that is not limited to tip preparation.
 The same framework already compensates piezo drift and switches between complete operating points, with controller, bias and scan settings applied in one step, and further repetitive tasks can be added in the same way.

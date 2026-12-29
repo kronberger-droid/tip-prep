@@ -33,6 +33,7 @@ Good defaults help with that choice, but a single setting for all systems is nei
 
 The parameters were varied as the work went along, not in a designed comparison.
 The data therefore show that the routine reaches a confirmed sharp tip under a range of settings, not that one strategy, voltage or window does so faster than another.
+The linear strategy as designed has not been tested on the instrument at all, since its mapping was inverted in every run that used it (@sec:hardware-results).
 
 The medians of @sec:hardware-results describe only the runs that completed.
 The 53 stopped runs lasted up to $69$ min, with a median of $3.6$ min, and how long they would have needed is unknown.
@@ -45,7 +46,9 @@ A railed reading lies outside every interval the linear strategy maps, so it dra
 That pulse fires where the tip may be in contact with the surface.
 The 290 readings that failed the measurement gates on every retry were used anyway, by design (@sec:measurement).
 This trades a stalled run for a decision on a doubtful number.
-A guard against the first case is planned but not yet built.
+Both cases have been addressed in the code since the runs.
+A batch that holds one constant value no longer passes the measurement gates, and a reading that fails them sends the tip to a fresh site before anything is decided.
+These changes are tested against the mock backend, not yet on the instrument.
 
 Several parts of the routine rest on little or no evidence from the instrument (@sec:mock-results).
 The one stability test was judged against a tolerance of $1.0$ Hz, where the default is $0.2$ Hz.

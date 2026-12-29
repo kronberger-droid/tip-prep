@@ -62,6 +62,7 @@ A large pulse reshapes the apex unpredictably and often strongly, while a small 
   Within a configured $Delta f$ interval, called the clamp, the voltage rises linearly with the distance from the sharp window: the gentlest pulse at the clamp's end next to the sharp window, the hardest at its far end (@fig:strategies).
   Outside the clamp, that is below it or above the window, the hardest pulse applies.
   A tip close to the window thus receives only gentle pulses.
+  In the counted runs, the mapping was inverted by an error in the code (@sec:hardware-results).
 
 #figure(
   drawn(strategies-figure()),
@@ -93,6 +94,7 @@ A batch still failing after the last retry is used anyway, with a warning, and m
 A run on a persistently noisy tip thus continues on the mean of its last batch.
 Both thresholds are set per run and can be loosened for noisier tips.
 The measurement gates judge how a batch varies, not where it lies, which leaves the blind spot of @sec:limitations.
+This section describes the measurement as the counted runs used it; @sec:limitations names what has changed since.
 
 == Sharpness and stability criteria <sec:criteria-applied>
 

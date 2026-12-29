@@ -90,6 +90,8 @@ This happened 25 times in total and up to four times in one run.
 Each time, the routine resumed pulsing and later confirmed a tip.
 
 The runs covered a range of parameters (@tab:run-params); the stepping strategy was not used.
+The 67 runs with the linear strategy did not pulse as @sec:pulse describes.
+An error in the code, corrected only after the runs, inverted the mapping inside the clamp: the hardest pulses fell next to the sharp window and the gentlest at the far end.
 The stability test was enabled in four runs and ran in one, on a tip sharp from the start.
 Its reading went from a baseline of $-1.26$ Hz to $-1.19$ Hz.
 This change of $0.07$ Hz lay within a tolerance of $1.0$ Hz, and the tip was classified stable.
@@ -150,6 +152,7 @@ A further 290 readings failed the measurement gates on every retry and were used
 
 The mock backend of @sec:controller-interface exercises paths that are hard or unwise to provoke on the instrument, from each outcome of the routine to injected faults and a panicking routine.
 Each test checks that the tip ends withdrawn and that the run reports the right outcome.
+The time budget is the exception: it is tested on the cycle driver alone, not through a whole run.
 @tab:coverage sets these tests beside the runs on the instrument.
 
 #figure(

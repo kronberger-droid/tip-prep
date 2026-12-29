@@ -40,7 +40,9 @@ One scalar stands in for the state of an atomic-scale apex.
 That it tracks image quality rests on operator experience; the three apexes of @sec:proxy-validation illustrate it, but they are no calibration.
 The sharp window and the stability tolerance were set on one instrument and one surface.
 Even there the choice is unsettled: the runs used four lower bounds of the window between $-1.0$ and $-2.0$ Hz (@tab:run-params).
-What would need re-establishing on another instrument or surface is an open question.
+On another instrument or surface, the window, the tolerance and the pulse parameters have to be chosen again.
+Good defaults help with that choice, but a single setting for all systems is neither expected nor intended.
+// Parameters are per system, no one-size-fits-all: Martin, 2026-12-29.
 
 The parameters were varied as the work went along, not in a designed comparison.
 The data therefore show that the routine reaches a confirmed sharp tip under a range of settings, not that one strategy, voltage or window does so faster than another.

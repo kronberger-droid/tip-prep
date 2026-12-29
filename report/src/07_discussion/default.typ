@@ -47,6 +47,12 @@ Good defaults help with that choice, but a single setting for all systems is nei
 The parameters were varied as the work went along, not in a designed comparison.
 The data therefore show that the routine reaches a confirmed sharp tip under a range of settings, not that one strategy, voltage or window does so faster than another.
 
+The medians of @sec:hardware-results describe only the runs that completed.
+The 53 stopped runs lasted up to $69$ min, with a median of $3.6$ min, and how long they would have needed is unknown.
+The time to a sharp tip is therefore likely underestimated.
+// Durations from `run_finished` in the 53 logs stopped by the operator,
+// 2026-12-29: 32 ran longer than 2.4 min, two longer than 34 min.
+
 The measurement gates have a blind spot.
 They judge how a batch varies, not where it lies.
 A frequency shift beyond the PLL controller's range reads as a constant value at its limit, and all 494 readings at that limit passed both measurement gates (@fig:readings).

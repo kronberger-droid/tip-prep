@@ -42,8 +42,8 @@ described.
 - A chapter opens with lead-in prose under its title. A subsection is for a
   topic a reader arrives at directly, from the contents or a cross-reference.
   Anything that is one paragraph of a larger argument stays a paragraph.
-- Section titles are formal noun phrases: `Connection management and tip
-  safety`, not `What type safety bought`.
+- Section titles are formal noun phrases: `Connection failures and tip
+  withdrawal`, not `What type safety bought`.
 - Prose in the `.typ` sources is one sentence per line, never hard-wrapped;
   the editor soft-wraps. Nothing enforces it: typstyle on save keeps whatever
   line breaks it finds, so the writer holds the line. Bind an abbreviation to

@@ -28,7 +28,7 @@ The framework's structure follows from the shortcomings of earlier versions, so 
 
 == Precursor implementations <sec:poc-lessons>
 
-Two earlier designs were deleted, and each deletion fixed a requirement that the rest of the chapter meets.
+Two earlier designs were deleted, and each deletion set a requirement that the rest of the chapter meets.
 
 Routines were written as data, not as code: a declarative engine with its own steps, loops and conditionals sequenced actions that a registry constructed by name.
 It worked, but it rebuilt inside a configuration file what a general-purpose language already provides, and did so less well.
@@ -42,7 +42,7 @@ Every reader had to decode the value itself, and when the stored format changed,
 Once routines handed results on as return values, nothing read the store any more, and it was deleted.
 
 The resulting rule is that a configuration file holds a run's parameters, not its control flow.
-The reproducible artifact this report's abstract promises is then twofold: the run's log, which embeds its configuration (@sec:events), and the routine itself, which is written against the controller interface and not against one instrument (@sec:controller-interface).
+What makes a run reproducible is then twofold: its log, which embeds its configuration (@sec:events), and the routine itself, which is written against the controller interface and not against one instrument (@sec:controller-interface).
 
 == Hardware abstraction <sec:controller-interface>
 
@@ -75,7 +75,7 @@ The runtime absorbs the scaffolding every routine would otherwise reimplement, s
   #code("Rt::guarded")[`rt.guarded`] pairs a body with a cleanup that runs however the body ends, restoring hardware such as a running scan or a changed scan speed.
 
 Around the routine, the harness manages the run.
-It prepares the backend and sets what the routine declares it needs (for tip preparation, the Z home position and the safe-tip protection).
+It prepares the backend and sets what the routine declares it needs (for tip preparation, the Z home position and the safe-tip protection of @sec:outcomes).
 It then runs the routine.
 Whatever the outcome, it leaves the tip as the routine's exit policy says, restores the protection and tears down.
 That includes a panic, Rust's mechanism for reporting an unrecoverable internal error.
@@ -92,7 +92,7 @@ A session builds on this.
 It connects once, loads the instrument's layout and settings and starts the data stream.
 It then runs jobs one at a time, each with its own log.
 Tip preparation is the reference routine, not the only one: measuring and compensating the Z-piezo drift is a second routine on the same harness.
-Both can be run from a graphical workbench, which also saves complete operating points, the Z-controller and PLLs with the bias and the scan settings, and applies them in one step.
+Both can be run from a graphical workbench, which also saves complete operating points (the settings of the Z-controller, the PLLs, the bias and the scan) and applies them in one step.
 
 == Event system <sec:events>
 

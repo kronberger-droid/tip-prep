@@ -14,8 +14,8 @@ It measures on a fresh site, since a pulse leaves material behind that would dis
 These decisions form a state machine over three apex states: blunt, sharp and stable (@fig:fsm).
 @sec:apex discusses their physical meaning.
 A blunt tip is pulsed and moved to a fresh site until $Delta f$ falls inside a configured sharp window.
-A sharp tip must hold that window at several sites, then survive bias sweeps while scanning.
-It either passes as stable, which ends the run, or returns to blunt.
+A sharp tip must hold that window at several sites and, if the stability test is switched on, survive bias sweeps while scanning.
+It either passes, which ends the run, or returns to blunt.
 A run starts with one reading after the first approach, so an already sharp tip goes straight to these checks.
 
 #figure(
@@ -84,7 +84,7 @@ Optionally, every $n$-th pulse fires at the opposite polarity.
 The routine never decides on a single sample of $Delta f$.
 A reading is a batch of samples from the Nanonis controller's data stream (@sec:message-format), $100$ by default.
 At a $1$ kHz stream rate, such a batch takes a tenth of a second.
-Its value is the batch mean, accepted only once the batch passes the two measurement gates.
+Its value is the batch mean, and the batch should pass two measurement gates.
 A noise gate bounds its standard deviation, $1.5$ Hz by default, and a drift gate the slope of a linear fit through it, $0.5$ Hz/s by default.
 A batch failing either is retried up to three times.
 

@@ -8,7 +8,7 @@
 
 The routine ran on a Nanonis-controlled instrument for STM and non-contact atomic force microscopy (NC-AFM) with a qPlus sensor @nanonis, on partially oxidized Cu(110), from 15 September to 6 October 2026.
 All runs used the rusty-tip 0.5 development line (@sec:framework), thirteen source revisions in all, each recorded in its log.
-The statistics below cover the 106 runs that completed or were stopped by the operator, not those that ended in an instrument error during commissioning.
+The statistics below cover the 106 runs that completed or were stopped by the operator, not those that ended in an error, most of them during commissioning.
 This chapter reports what was observed; @sec:discussion interprets it.
 
 == Frequency shift as an indicator of tip quality <sec:proxy-validation>
@@ -126,8 +126,8 @@ With no failed stability test, the maximum-voltage pulse of @sec:criteria-applie
   ),
 ) <tab:run-params>
 
-Some accepted readings did not measure the frequency shift.
-Of 4430 accepted readings, 520 ($11.7 %$) lay beyond $plus.minus 76$ Hz, 494 of them at exactly $plus.minus 76.29$ Hz and one at $152.59$ Hz.
+Some of the readings the routine used did not measure the frequency shift.
+Of 4430 readings, 520 ($11.7 %$) lay beyond $plus.minus 76$ Hz, 494 of them at exactly $plus.minus 76.29$ Hz and one at $152.59$ Hz.
 These are limits of the PLL controller's range, and readings at them are called railed in what follows.
 A railed reading marks a frequency shift beyond what the PLL follows, possibly from a tip tapping the surface.
 Of the 494, 446 were negative and 48 positive; a positive frequency shift of that size indicates an insulating tip.
@@ -138,11 +138,11 @@ A further 290 readings failed the measurement gates on every retry and were used
   drawn(readings-figure()),
   caption: flex-caption(
     [
-      The 4430 accepted readings of the counted runs in $2$ Hz bins, split into those that passed the noise and drift gates and those that failed them on every retry.
+      The 4430 readings of the counted runs in $2$ Hz bins, split into those that passed the noise and drift gates and those that failed them on every retry.
       The bins at $plus.minus 76.29$ Hz hold the readings at the limit of the PLL controller's range.
       Nine readings beyond $plus.minus 80$ Hz are not shown.
     ],
-    [The accepted frequency-shift readings],
+    [The frequency-shift readings of the counted runs],
   ),
 ) <fig:readings>
 

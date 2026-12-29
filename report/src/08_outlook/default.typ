@@ -1,13 +1,13 @@
 = Outlook <sec:outlook>
 
-The routine of @sec:routine is not only a step towards reliable automated tip functionalization; it is the first application of an automation framework designed to carry most operating procedures of a scanning probe microscope.
-As routines are added and refined, the framework is where their stability and safety can grow once, for all of them.
+The routine of @sec:routine is a step towards reliable automated tip functionalization and the first application of an automation framework designed to carry most operating procedures of a scanning probe microscope.
+As routines are added and refined, their stability and safety can be improved in the framework once, for all of them.
 
-The harness is the place for that growth.
+The harness is the place for these improvements.
 Guards that today live in one routine, such as the safe-tip handling of @sec:outcomes, can become harness policy that refuses an unsafe sequence before it reaches the instrument.
 Value limits are a first piece: the control server already loads an operator-written limits file, which bounds the bias, the pulse voltage, the coarse steps and the Z-controller setpoint that a request may ask for.
 Sequence limits need the internal model of the instrument that the deleted engine of @sec:poc-lessons carried, since requests that arrive from outside the compiled program can only be checked at run time.
-The log allows a second kind of growth: because every run can be reconstructed from it, parameter sweeps can run unattended, and a routine is improved by measuring it rather than by reasoning about it.
+The log allows a second kind of improvement: because every run can be reconstructed from it, parameter sweeps can run unattended, and a routine is improved by measuring it rather than by reasoning about it.
 
 A problem solved once on the harness is solved for every routine and every front end.
 Operating points and drift compensation exist as tools of the workbench, the CuO#sub[x]-row detector exists as an analyzer, and tilt compensation is planned.

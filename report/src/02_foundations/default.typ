@@ -55,4 +55,4 @@ Models trained on archived spectra recognize the surface state of gold and condi
 Scanbot indents the tip into a clean metal on a second sample holder and judges the imprint's area and circularity @ceddia2024.
 For functionalization, a pre-trained library finds CO molecules in an image and picks one up @alldritt2022.
 
-None of them judges the tip by a single reading of the frequency shift, taken each time the tip has approached the surface.
+None of them judges the tip by the frequency shift, read each time the tip has approached the surface.

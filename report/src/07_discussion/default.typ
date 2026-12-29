@@ -3,18 +3,18 @@
 = Discussion <sec:discussion>
 
 This chapter weighs the work as a whole: the architecture of @sec:framework against what it cost, the criterion of @sec:apex and the routine built on it against the evidence of @sec:validation, and both against the related work of @sec:conditioning.
-It also marks where the results stop being trustworthy.
+It also states how far the results can be trusted.
 
 == Assessment of the architecture <sec:architecture-eval>
 
 Whether the interfaces and boundaries of @sec:framework justify their cost must be judged against the shortcomings of @sec:poc-lessons and against what they delivered.
-The deletions recorded there make the first case on their own.
-For the second, three results of @sec:validation rest on the structure: every number in that chapter was computed from the run logs alone, across thirteen source revisions (@sec:events); the paths of @tab:coverage that no counted run took are tested all the same, through the mock backend; and a configuration change mid-run and a second routine arrived without changes to the routine's control flow.
+For the first, the deletions recorded there are evidence enough.
+For the second, three results of @sec:validation rest on the structure: every run statistic in that chapter was computed from the run logs alone, across thirteen source revisions (@sec:events); the paths of @tab:coverage that no counted run took are tested all the same, through the mock backend; and a configuration change mid-run and a second routine arrived without changes to the routine's control flow.
 
 The structure also opens three routes a script could not.
 Guards can move into the harness as policy, refusing unsafe sequences before they reach the instrument; the limits file of the control server is a first piece (@sec:outlook).
 The same server already gives an agent or a script read-only access to the instrument and to a run, so that data can be analysed in few steps and without risk to the tip.
-And a routine written against the controller interface runs on another backend once one exists.
+And a routine written against the controller interface should run on another backend once one exists.
 
 Against that, the framework is large for what tip preparation alone needs: a fixed script with a minimal front end could condition a tip on this instrument.
 
@@ -72,6 +72,6 @@ It also exposes hooks for the laboratory-specific parts, the same transferabilit
 It differs in what it judges, an imprint scan rather than a $Delta f$ reading (@sec:conditioning).
 This work also adds a typed client for the instrument (@sec:interface) and a log from which each run can be reconstructed (@sec:events).
 
-In return, this work asks that the routine be written down once and its window calibrated for the surface at hand (@sec:limitations).
+In return, this work asks that the routine be written down once and its window set for the surface at hand (@sec:limitations).
 It is bound to one vendor, as Scanbot is, until the backend for a second controller of @sec:architecture-eval exists.
 But the binding sits in a backend behind an interface, not in the routine itself.

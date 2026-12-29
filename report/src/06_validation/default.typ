@@ -8,7 +8,8 @@
 
 The routine ran on a Nanonis-controlled instrument for STM and non-contact atomic force microscopy (NC-AFM) with a qPlus sensor @nanonis, on partially oxidized Cu(110), from 15 September to 6 October 2026.
 All runs used the rusty-tip 0.5 development line (@sec:framework), thirteen source revisions in all, each recorded in its log.
-The statistics below cover the 106 runs that completed or were stopped by the operator, not those that ended in an error, most of them during commissioning.
+The statistics below cover the 106 runs that completed or were stopped by the operator.
+A further 86 logs from September and October 2026 are not counted, since they end in an error or without a recorded outcome; most of them date from commissioning.
 This chapter reports what was observed; @sec:discussion interprets it.
 
 == Frequency shift as an indicator of tip quality <sec:proxy-validation>

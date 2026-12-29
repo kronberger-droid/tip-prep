@@ -67,13 +67,6 @@ The code reference gives, for each part of the framework this report names, the 
 
 == Configuration fields and their defaults <apx:config>
 
-// Defaults from rusty-tip main (7976b24): src/config.rs (`default_*` and the
-// `Default` impls of DataAcquisitionConfig, TipPrepConfig, TimingConfig,
-// SignalStabilityConfig), src/controller_types.rs (StabilityConfig,
-// PulseMethod) and src/action/z_controller.rs (DEFAULT_APPROACH_TIMEOUT_MS).
-// Connection, logging and console settings are left out: they do not change
-// what a run does to the tip.
-// The shaded row that opens a group in the tables of this appendix.
 #let group-row(body, cols: 3) = table.cell(colspan: cols, fill: th.grey(240), body)
 #let section(name) = group-row(raw("[" + name + "]"))
 
@@ -173,8 +166,6 @@ The code reference gives, for each part of the framework this report names, the 
 
 == Code reference <apx:code>
 
-// Generated: scripts/code_refs.nu resolves every line at the pinned revision
-// and writes data/code_refs.json, which `code()` in lib.typ reads as well.
 #let code-rows = {
   let rows = ()
   let group = none
@@ -210,8 +201,6 @@ The code reference gives, for each part of the framework this report names, the 
 Listings #lst-ref(code-refs.listings.first()) to #lst-ref(code-refs.listings.last()) print code from that commit, chosen to show how what chapters @sec:framework[] and @sec:routine[] describe is modelled, not to document the library.
 Each fragment is headed by its file and lines, which link to the repository; in an abridged one a `// ...` line stands for omitted lines, logging in the cycle and the other operations in the interface.
 
-// Which code is printed, and what is cut from it, is the LISTINGS list in
-// scripts/code_refs.nu.
 #let fragment-head(f) = {
   let lines = str(f.first_line) + "-" + str(f.last_line)
   text(size: 7.5pt, fill: th.grey(90), {
@@ -238,7 +227,6 @@ Each fragment is headed by its file and lines, which link to the repository; in 
     kind: raw,
     supplement: [Listing],
     context if target() == "html" {
-      // No stack in HTML: each fragment is a bordered div holding a `pre`.
       l.fragments.map(f => html.elem("div", attrs: (class: "fragment"), {
         html.elem("div", attrs: (class: "fragment-head"), fragment-head(f))
         raw(f.source, lang: "rust", block: true)
@@ -259,11 +247,6 @@ Each fragment is headed by its file and lines, which link to the repository; in 
   table(
     columns: (auto, 1fr),
     align: (left, left),
-    // Definitions of the first group: qPlus sensor, NC-AFM and the PLL as
-    // frequency detector from giessibl2019 (abstract; p. 8 for the fixed
-    // prong; "frequency detector (PLL)" in the noise section); STM from
-    // binnig1982; the Safe Tip feature and the Z-controller from the Nanonis
-    // specification, nanonis-rs docs/tcp-protocol.md (SafeTip.*, ZCtrl.*).
     table.header[Term][Meaning],
     group-row(cols: 2)[Instrument and tip],
     [SPM],

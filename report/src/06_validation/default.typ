@@ -4,14 +4,6 @@
 #import "fig_effort.typ": effort-figure
 #import "fig_readings.typ": readings-figure
 
-// Run statistics: every tip_prep_*.jsonl in
-// /run/media/kronberger/DATA/Tip Prep/Experiments/ from 2026-09-15 to
-// 2026-10-06 whose run_finished outcome is `completed` or
-// `stopped_by_user` (106 logs). Logs ending in an error, and the 2026-09-14
-// logs without a run_finished record, are commissioning and not counted.
-// Rail figures: data_collected events labelled `stable_read`, |value| > 76 Hz.
-// Proxy images and their parameters: poster/main.typ, panel "Δf as a proxy".
-
 = Results <sec:validation>
 
 The routine ran on a Nanonis-controlled instrument for STM and non-contact atomic force microscopy (NC-AFM) with a qPlus sensor @nanonis, on partially oxidized Cu(110), from 15 September to 6 October 2026.
@@ -26,7 +18,6 @@ The results of the routine are only as meaningful as the quantity it optimizes.
 Ordered by the apex's frequency shift, from $-1.8$ Hz to $-0.6$ Hz, they illustrate how $Delta f$ tracks the images an operator would judge by.
 The $-0.6$ Hz apex resolves the oxide rows that the $-1.8$ Hz apex blurs, and the stripe edges sharpen from (a) to (c).
 The three images were taken at different bias and current.
-// Reading of the images: Martin, 2026-10-27.
 
 #figure(
   drawn({
@@ -60,8 +51,6 @@ Of the 106 runs, 53 completed with a confirmed sharp tip and 53 were stopped by 
 Until the live configuration reload of @sec:events was available, a different window or pulse strategy meant stopping and restarting the run.
 The reload was used in one run.
 All 106 runs, completed and stopped alike, ended with the tip withdrawn and a coarse Z retract.
-// Checked in all 106 logs on 2026-12-29: each ends in a completed `withdraw`
-// and a completed `move_motor_3d`.
 Twelve completed runs found the tip already sharp and confirmed it without a pulse.
 
 The other 41 completed runs needed 1 to 228 pulses (median 11) and $0.6$ to $34$ min (median $2.4$ min, @fig:effort).
@@ -83,7 +72,6 @@ Then a single pulse brought the tip inside it, and all three confirmation readin
 ) <fig:effort>
 
 #figure(
-  // The dark output has its own copy; figures/report-export.typ writes both.
   drawn(image(th.variant("fig_run.pdf"), width: 85%)),
   caption: flex-caption(
     [
@@ -128,8 +116,6 @@ With no failed stability test, the maximum-voltage pulse of @sec:criteria-applie
     [3 per lateral axis, coarse Z retract 3],
     [106],
     [Settling after the landing], [$1$ s], [106],
-    // From each log's configuration (reposition_steps, post_reposition_settle_ms)
-    // and the reposition parameters (z_retract -3 in all 4369).
   ),
   caption: flex-caption(
     [
@@ -147,12 +133,6 @@ A railed reading marks a frequency shift beyond what the PLL follows, possibly f
 Of the 494, 446 were negative and 48 positive; a positive frequency shift of that size indicates an insulating tip.
 All 494 passed both measurement gates of @sec:measurement.
 A further 290 readings failed the measurement gates on every retry and were used anyway (@fig:readings).
-// 76.29 Hz = 5 MHz / 2^16. Range limits, tapping and the insulating tip:
-// Martin, 2026-10-27, replacing the "most likely the PLL range" hedge of the
-// 2026-10-07 handover note, which also traces most rail reads to landings.
-// Recounted 2026-10-27 from the same 106 logs: 494 at |Δf| = 76.29 Hz (446
-// negative, 48 positive), all stable; 12 between 76.0 and 76.28 Hz (10
-// stable); 14 from 76.3 to 152.6 Hz (5 stable). 509 stable in all.
 
 #figure(
   drawn(readings-figure()),
@@ -171,9 +151,6 @@ A further 290 readings failed the measurement gates on every retry and were used
 The mock backend of @sec:controller-interface exercises paths that are hard or unwise to provoke on the instrument, from each outcome of the routine to injected faults and a panicking routine.
 Each test checks that the tip ends withdrawn and that the run reports the right outcome.
 @tab:coverage sets these tests beside the runs on the instrument.
-// Tests: rusty-tip tests/tip_prep_routine.rs (strategies at the
-// `PulseMethod` configs, endings, shutdown, faults, mid-run config), and
-// src/routine/mod.rs a_panicking_routine_is_still_withdrawn_and_the_panic_re_raised.
 
 #figure(
   table(
@@ -185,8 +162,6 @@ Each test checks that the tip ends withdrawn and that the run reports the right 
     [linear], [67],
     [stepping], [–],
     table.cell(rowspan: 3)[Checks],
-    // A lower bound: every completed run confirmed, and the 53 operator stops
-    // were not checked for confirmations.
     [confirmation readings], [$>= 53$],
     [stability test], [1],
     [maximum-voltage pulse after a failed test], [–],
@@ -194,8 +169,6 @@ Each test checks that the tip ends withdrawn and that the run reports the right 
     [completed], [53],
     [stopped by the operator], [53],
     [cycle budget reached], [–],
-    // Tested at the cycle driver, not through the routine: rusty-tip
-    // src/routine/rt.rs cycles_times_out.
     [time budget exhausted], [–],
     table.cell(rowspan: 3)[Faults],
     [I/O fault mid-run], [–],

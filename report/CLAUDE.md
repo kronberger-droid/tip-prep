@@ -18,6 +18,14 @@ abstract, or measured data. Where a source is missing, mark the gap and ask.
 Inventing a plausible DOI, title or figure is the one unrecoverable mistake
 here, because it reads exactly like a checked one.
 
+The chapter files hold prose and markup only, no comments. Where a claim comes
+from, who decided a wording and how a number was counted go into the body of
+the commit that brings the sentence in, so `git blame` leads there. An open
+question is a `#todo[..]` or a `#note[..][..]`, which show in the PDF. Comments
+stay in the figure files (`fig_*.typ`), `lib.typ` and the scripts, where they
+explain code. The source comments the chapters once carried are readable with
+`git show 1c0e7e4:report/src/<chapter>/default.typ`.
+
 ## Sources of truth
 
 | Source | Holds |

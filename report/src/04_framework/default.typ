@@ -3,16 +3,6 @@
 #import "/theme.typ" as th
 #import "fig_architecture.typ": architecture-diagram
 
-// Describes rusty-tip main at the revision pinned in data/code_refs.json.
-// Names set with `#code(..)` link to that revision and are listed in
-// @tab:code. The typed `Frame` and the classifier of PR #15 (August 2026)
-// never reached main and are not described here; @sec:outlook names the
-// classifier as planned.
-// Sources: src/routine/mod.rs, src/routine/rt.rs, src/session.rs,
-// src/action/mod.rs, src/spm_controller.rs, src/mock_controller.rs,
-// src/event/, src/experiment_log/, docs/experiment-log.md, CHANGELOG.md
-// [Unreleased], src/analyzer/mod.rs, bin/cuox-finder/main.rs.
-
 = The automation framework <sec:framework>
 
 The framework is the general foundation a routine runs on; the routine itself is the subject of @sec:routine.
@@ -46,9 +36,6 @@ It worked, but it rebuilt inside a configuration file what a general-purpose lan
 A step list read from a file can only be checked at run time, so the engine also carried a machine-state model, which tracked the instrument's state and decided whether a step was legal.
 Engine, registry and state model were deleted together.
 The question the model answered remains: a routine's author now answers it in the control flow, and a caller that sends its steps at run time would need the model again (@sec:outlook).
-// What the model tracked (tip engagement, bias, Z-setpoint, Z-controller
-// status, scan activity, safe-tip) and that actions declared requirements
-// against it: rusty-tip src/machine_state.rs before its deletion in f76a991.
 
 Measurements went into a shared store as JSON under string keys.
 Every reader had to decode the value itself, and when the stored format changed, the readers broke without warning.
@@ -106,9 +93,6 @@ It connects once, loads the instrument's layout and settings and starts the data
 It then runs jobs one at a time, each with its own log.
 Tip preparation is the reference routine, not the only one: measuring and compensating the Z-piezo drift is a second routine on the same harness.
 Both can be run from a graphical workbench, which also saves complete operating points, the Z-controller and PLLs with the bias and the scan settings, and applies them in one step.
-// Operating points: rusty-tip src/operating_point.rs:1-8 (every loop with its
-// setpoint, the bias and the scan's size, angle, resolution and speed,
-// captured in one read and applied in one job).
 
 == Event system <sec:events>
 
@@ -130,13 +114,7 @@ Tip preparation runs from a command-line tool or as a tool of the workbench (@fi
 Its setup there is a form generated from the configuration's schema, and its run view shows the apex state, the $Delta f$ trace against the sharp window and the pulse voltages.
 The view is rebuilt entry by entry from the run's log, so a live run and a log reopened from the tool's history share one code path.
 A terminal reader lists, inspects and exports archived logs.
-// rusty-tip bin/rusty-tip-gui/tools/tip_prep.rs:1-7 (setup form, run panel),
-// run_view.rs:1-6 (the fold, tested equal live and replayed at :381),
-// app.rs:104 (History per tool); bin/tip-prep, bin/rt-log.
 
-// Screenshots replaying tip_prep_20261006_133900.jsonl (completed, 119
-// pulses, 26 min): the light one of 2026-10-27, the dark one of 2026-11-13
-// from rusty-tip main (b6f6c2b) in a headless sway at the same 2545x1396.
 #figure(
   image(th.variant("fig_workbench.png"), width: 100%),
   caption: flex-caption(
@@ -148,10 +126,6 @@ A terminal reader lists, inspects and exports archived logs.
 ) <fig:workbench>
 
 == Analyzers <sec:analyzers>
-
-// The one analyzer, the CuOx-row detector (src/analyzer/cuox_rows.rs), is
-// called by bin/cuox-finder on image files; no routine consults it. The
-// classifier is planned: @sec:outlook.
 
 An analyzer turns a scan image into a decision.
 It is a pure function over a frame and its pixel size, with no access to the instrument, so the same code can run on a live frame, over archived data and in a test.

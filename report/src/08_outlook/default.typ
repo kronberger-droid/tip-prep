@@ -1,15 +1,5 @@
 = Outlook <sec:outlook>
 
-// The framing of this chapter, the toolbox argument and the line-wise
-// criterion are Martin's vision, settled in the session of 2026-11-09.
-// Existing pieces: limits file rusty-tip src/control/limits.rs:1-33; control
-// server src/control/mod.rs:1-18, Request::acts() false for every request;
-// operating points src/operating_point.rs; drift routine src/drift.rs;
-// CuOx-row detector src/analyzer/cuox_rows.rs; tilt compensation does not
-// exist. References checked on 2026-11-09 against Crossref (boiko2023,
-// mandal2025), the arXiv API (cheng2026) and the Anthropic pages (mcp2024,
-// mhs2026).
-
 The routine of @sec:routine is not only a step towards reliable automated tip functionalization; it is the first application of an automation framework designed to carry most operating procedures of a scanning probe microscope.
 As routines are added and refined, the framework is where their stability and safety can grow once, for all of them.
 
@@ -31,17 +21,12 @@ A command-line tool wraps it: each call sends one request and prints the reply.
 A run can thus be analysed in few steps and without risk to the tip.
 The acting half, routed through the same handles as a routine, does not exist yet and would need the model of the instrument named above.
 As agents improve, a toolbox of safe, defined operations gains value rather than losing it.
-// Testing the claim was Jiri's suggestion in his review of the build of
-// 2026-11-11; his wording is not at hand. The design of the test is a
-// proposal of 2026-12-27 and has not been run.
 This claim can be tested: the same task, first the analysis of a run and later a conditioning run against the mock backend, can be given to an agent with the toolbox and without it, and the steps, errors and outcomes compared.
 A second backend remains the test of whether a routine written here runs elsewhere (@sec:architecture-eval).
 
 The criterion is the next thing to change.
 Defined terminations such as CO @gross2009 or CuO#sub[x] @wiesener2024 require judging a structure in an image, not a single value, and so does STM, where no frequency shift is available.
 Such a judgement needs a classifier: a trained model that a routine consults where it would consult an analyzer (@sec:analyzers).
-// The prototype: rusty-tip PR #15 (commit e88dfe5, 2026-08-12), src/frame.rs
-// and src/classifier/; merged into its stack but never into main.
 A prototype of the boundary to such a model exists outside the released code.
 It passes the pixels as an npy array and the metadata as JSON, since models are written in Python and the control path is not.
 It treats an unreachable model and one that answers wrongly as distinct errors, because only the first justifies falling back to a simpler criterion.

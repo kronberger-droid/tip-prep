@@ -4,12 +4,6 @@
 #import "fig_cycle.typ": cycle-timeline
 #import "fig_linear.typ": strategies-figure
 
-// Sources, unless a comment says otherwise: rusty-tip
-// src/tip_prep/runner.rs (the routine), src/tip_prep/pulse_state.rs (voltage
-// strategies), src/config.rs and src/controller_types.rs (defaults),
-// src/action/z_controller.rs (calibrated approach), src/action/signals.rs
-// (stable read). Where docs/tip-prep/*.md disagree with these, the code wins.
-
 = The tip-preparation routine <sec:routine>
 
 The routine conditions a tip as an operator in our laboratory does, by pulsing it and judging the result, but never assumes what a pulse has done.
@@ -56,8 +50,6 @@ The coarse steps leave the material of the pulse behind while adding little piez
 One of three pulse strategies, set in the run's configuration, chooses the next pulse voltage.
 They encode operating experience, not a model of the apex.
 A large pulse reshapes the apex unpredictably and often strongly, while a small one often changes it little or not at all.
-// Rationale: Martin, 2026-10-27. Linear mapping: rusty-tip
-// src/tip_prep/pulse_state.rs `linear_voltage`, as fixed in #54.
 
 - *Fixed.*
   The same voltage every cycle, one known to work on the surface at hand.
@@ -66,8 +58,6 @@ A large pulse reshapes the apex unpredictably and often strongly, while a small 
   The voltage starts at the lower end of a configured range, steps up whenever $Delta f$ stops rising and drops back once it rises again.
   It suits a run with time to spare that should change the tip as little as possible (@fig:strategies).
   It was not used on the instrument (@sec:hardware-results).
-// Rise: more than a threshold over the mean since the last change; stall: a
-// configured number of cycles; step: a fixed fraction of the range, capped.
 - *Linear.*
   Within a configured $Delta f$ interval, called the clamp, the voltage rises linearly with the distance from the sharp window: the gentlest pulse at the clamp's end next to the sharp window, the hardest at its far end (@fig:strategies).
   Outside the clamp, that is below it or above the window, the hardest pulse applies.
@@ -88,8 +78,6 @@ A large pulse reshapes the apex unpredictably and often strongly, while a small 
 
 Each strategy fixes a polarity.
 Optionally, every $n$-th pulse fires at the opposite polarity.
-// The config key is `random_polarity_switch`, but the code is periodic:
-// `pulse_count.is_multiple_of(switch_every_n_pulses)`, pulse_state.rs:84.
 
 == Measurement validation <sec:measurement>
 
@@ -99,7 +87,6 @@ At a $1$ kHz stream rate, such a batch takes a tenth of a second.
 Its value is the batch mean, accepted only once the batch passes the two measurement gates.
 A noise gate bounds its standard deviation, $1.5$ Hz by default, and a drift gate the slope of a linear fit through it, $0.5$ Hz/s by default.
 A batch failing either is retried up to three times.
-// signals.rs:207, backoff_ms = 100 * 2^attempt, with read_retry_count = 3.
 
 The measurement gates delay a reading rather than veto it.
 A batch still failing after the last retry is used anyway, with a warning, and marked unstable in the log (@sec:events).
@@ -114,7 +101,6 @@ The window is a run parameter, not a routine constant.
 @tab:run-params lists the values used.
 Its lower bound depends on the use case and the tip at hand.
 Some tips never bring $Delta f$ closer to zero than a certain value, and the lower bound is moved further negative for them.
-// Martin, 2026-10-27.
 
 One reading inside the window could be chance: a favourable site or a metastable apex.
 The routine therefore repositions and measures three more times.

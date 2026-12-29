@@ -1,18 +1,5 @@
 #import "/lib.typ": todo
 
-// Sources, all checked against the papers (Zotero collection "Autonomous Tip
-// Preparation - STM", or doi.org): giessibl2019 eq. (4)-(6), the caption of
-// Fig. 6 for the sign of the force gradient k_ts, and pp. 5-6 for
-// Δf and the role of long-range forces; meyer2021 §3.5, p. 81, eq. (3.31)
-// for the van der Waals frequency shift ∝ −R (after Guggisberg et al., PRB 61,
-// 11151, 2000, not checked here) and eq. (3.30) for the electrostatic one, and
-// p. 18 for in-situ tip preparation; wiesendanger1994 p. 198 ("Other
-// field emission experiments") for voltage pulses as an in-situ tip treatment
-// at high field; ceddia2024
-// for blunt/contaminated tips and Scanbot; barker2024, krull2020, wang2021,
-// rashidi2018, alldritt2022, tewari2017 from their abstracts and full text;
-// wiesener2024 from the arXiv abstract (2402.11045).
-
 = Foundations <sec:foundations>
 
 This chapter summarizes the physical background that the later chapters rely on and reviews prior work on tip conditioning.
@@ -48,7 +35,6 @@ At nonzero bias, short- and long-range forces both act, but under STM feedback a
 $Delta f$ close to zero then indicates a sharp apex.
 This is what @sec:routine means by _blunt_ and _sharp_; _stable_ adds that the apex keeps its $Delta f$ under field stress.
 The interpretation rests on operator experience; @fig:proxy illustrates it.
-// The setpoint step and the short-range caveat: Martin, 2026-10-27.
 
 Controlled functionalization gives the apex a defined termination.
 A CO-terminated tip resolved the chemical structure of a single molecule @gross2009.

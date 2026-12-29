@@ -1,6 +1,3 @@
-// Martin's draft of 2026-12-29, reworked with Claude. Sources: runs, rejected tips and withdrawals
-// @sec:hardware-results; untaken paths @tab:coverage; operating points and
-// logs chapter 3; readings at the PLL limit and parameters @sec:limitations.
 
 = Conclusion <sec:conclusion>
 

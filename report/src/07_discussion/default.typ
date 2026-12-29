@@ -1,14 +1,5 @@
 #import "/lib.typ": todo
 
-// Sources: chapters 4 to 6 of this report and the code and logs behind them;
-// rusty-tip CHANGELOG.md (0.2.3 released 2026-05-27); the run archive on the
-// DATA drive (no hardware runs between 2026-05-27 and 2026-09-14). Related
-// work checked against the papers in Zotero: tewari2017 (mechanical
-// annealing, custom MATLAB on an RHK R9, Au at 2 to 4.2 K), rashidi2018 (CNN
-// trained on H:Si dangling bonds, 97 %, >99 % with majority voting),
-// alldritt2022 (Auto-CO-AFM, pre-trained library, requires CreaTec STMAFM),
-// ceddia2024 (Scanbot, Nanonis V5, hooks), barker2024, krull2020, wang2021.
-
 = Discussion <sec:discussion>
 
 This chapter weighs the work as a whole: the architecture of @sec:framework against what it cost, the criterion of @sec:apex and the routine built on it against the evidence of @sec:validation, and both against the related work of @sec:conditioning.
@@ -24,9 +15,6 @@ The structure also opens three routes a script could not.
 Guards can move into the harness as policy, refusing unsafe sequences before they reach the instrument; the limits file of the control server is a first piece (@sec:outlook).
 The same server already gives an agent or a script read-only access to the instrument and to a run, so that data can be analysed in few steps and without risk to the tip.
 And a routine written against the controller interface runs on another backend once one exists.
-// The three routes and the judgement that a script would do for tip
-// preparation alone: Martin, 2026-11-09. Limits file: rusty-tip
-// src/control/limits.rs; read-only server: src/control/mod.rs:1-18.
 
 Against that, the framework is large for what tip preparation alone needs: a fixed script with a minimal front end could condition a tip on this instrument.
 
@@ -42,7 +30,6 @@ The sharp window and the stability tolerance were set on one instrument and one 
 Even there the choice is unsettled: the runs used four lower bounds of the window between $-1.0$ and $-2.0$ Hz (@tab:run-params).
 On another instrument or surface, the window, the tolerance and the pulse parameters have to be chosen again.
 Good defaults help with that choice, but a single setting for all systems is neither expected nor intended.
-// Parameters are per system, no one-size-fits-all: Martin, 2026-12-29.
 
 The parameters were varied as the work went along, not in a designed comparison.
 The data therefore show that the routine reaches a confirmed sharp tip under a range of settings, not that one strategy, voltage or window does so faster than another.
@@ -50,8 +37,6 @@ The data therefore show that the routine reaches a confirmed sharp tip under a r
 The medians of @sec:hardware-results describe only the runs that completed.
 The 53 stopped runs lasted up to $69$ min, with a median of $3.6$ min, and how long they would have needed is unknown.
 The time to a sharp tip is therefore likely underestimated.
-// Durations from `run_finished` in the 53 logs stopped by the operator,
-// 2026-12-29: 32 ran longer than 2.4 min, two longer than 34 min.
 
 The measurement gates have a blind spot.
 They judge how a batch varies, not where it lies.
@@ -71,11 +56,6 @@ The criterion itself received less attention than the framework.
 Development time went into the harness, the client and the log rather than into the question of how to judge the tip.
 Operators assess a tip in real time from a few scan lines and their profiles, a classifier over a rolling window of scan lines has identified the tip state from a small fraction of an image @gordon2020, and more recent architectures could probably judge single lines with a confidence score.
 The routine decides on one scalar threshold instead; @sec:comparison sets this against the related work and @sec:outlook returns to it.
-// Where the time went, and that newer architectures could judge single lines
-// with a confidence score: Martin, 2026-11-09. gordon2020: abstract and
-// introduction (operators judge from a few scan lines and line profiles;
-// rolling window of scanlines plus a temporal network, "little-to-no
-// performance penalty").
 
 == Comparison with related work <sec:comparison>
 

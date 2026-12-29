@@ -2,18 +2,6 @@
 #import "/lib.typ": drawn, todo
 #import "fig_frame.typ": frame-diagram
 
-// Describes nanonis-rs 0.5.0 with the protocol fixes of the branch
-// fix/protocol-defects applied: a reply under the wrong name poisons the
-// connection, a nonzero error status is an error even without a description,
-// a stalled data stream surfaces as a timeout, and the Osci2T and ZSpectr
-// command names match the specification. Sources: nanonis-rs src/protocol.rs,
-// src/client/mod.rs, src/error.rs, src/tcplogger_stream.rs, and the
-// specification docs/tcp-protocol.md (R14718). The data-logger frame layout
-// comes from a LabVIEW VI the vendor supplies, not from the specification.
-// That LabVIEW reaches the controller as a client of the same TCP protocol is
-// Martin's statement (2026-11-09); the Python clients are
-// nanonis_spm (SPECS GitHub) and nanonisTCP (Zenodo), used by Scanbot.
-
 = The instrument protocol client <sec:interface>
 
 The Nanonis controller @nanonis is programmed over a TCP protocol.
@@ -72,9 +60,6 @@ Commands with many optional settings take a set of named fields, a builder, in w
 Argument order, numeric codes, and channel and step-count ranges thus move from run time to compile time.
 Signal indices do not: they are newtypes built without a range check, and conversion from a machine-sized integer truncates instead of failing.
 Of the 661 commands in the targeted specification revision, the client wraps 576 ($87 %$), including every scanning command.
-// 576 of 661 `####` command headings in docs/tcp-protocol.md, counted on
-// fix/protocol-defects (6f12b10); the client also sends BiasSwp.PropsGet and
-// Signals.InSlotsGet, which the specification does not list.
 
 Errors are reported as typed variants, not as text.
 A connection failure, a timeout, a protocol violation, and an error reported by the instrument are the four variants.
@@ -85,10 +70,6 @@ Any nonzero error status counts as an error, even without a description.
 Variation across installations is not captured by the types, and with one installation tested, the client cannot be assumed to cover it.
 Responses such as the scan properties have grown across Nanonis versions, and the specification is self-inconsistent in places, such as the number of unused header bytes, which differs between a request and a response.
 Each case is handled in the function for that command, where a caller would otherwise have had to know about it.
-// The cases: scan-properties fields appended over versions (the client falls
-// back to the core layout); 2 unused header bytes for a request, 4 for a
-// response; error status unsigned where the rest is signed; feedback slope
-// encoded differently per module; 13 data types announced, 14 listed.
 
 == Connection failures and tip withdrawal <sec:connection>
 

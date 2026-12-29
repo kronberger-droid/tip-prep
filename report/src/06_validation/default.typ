@@ -59,10 +59,9 @@ The three images were taken at different bias and current.
 Of the 106 runs, 53 completed with a confirmed sharp tip and 53 were stopped by the operator to change parameters.
 Until the live configuration reload of @sec:events was available, a different window or pulse strategy meant stopping and restarting the run.
 The reload was used in one run.
-Completed and stopped runs alike ended with the tip withdrawn and a coarse Z retract.
-// Checked in 7 of the 106 logs (6 October 2026, two completed, five stopped):
-// each ends in a completed `withdraw` and `move_motor_3d` with z = -10. The
-// other 99 were not at hand; check them before relying on this sentence.
+All 106 runs, completed and stopped alike, ended with the tip withdrawn and a coarse Z retract.
+// Checked in all 106 logs on 2026-12-29: each ends in a completed `withdraw`
+// and a completed `move_motor_3d`.
 Twelve completed runs found the tip already sharp and confirmed it without a pulse.
 
 The other 41 completed runs needed 1 to 228 pulses (median 11) and $0.6$ to $34$ min (median $2.4$ min, @fig:effort).

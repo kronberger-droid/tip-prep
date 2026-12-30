@@ -4,6 +4,7 @@
 # ...but figures live next to the chapter that uses them, as in the thesis
 !assets/*.pdf
 !src/**/*.pdf
+!*main.pdf
 
 # Viewer / editor noise
 zathura.log

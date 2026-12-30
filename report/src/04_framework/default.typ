@@ -29,7 +29,7 @@ Separating the two is meant to make a routine reproducible, shareable, extendabl
 In an earlier design, a routine was data, not code: a declarative engine with its own steps, loops and conditionals sequenced actions that it constructed by name.
 It rebuilt inside a configuration file what a general-purpose language already provides, and did so less well.
 A step list can only be checked at run time, so the engine also carried a machine-state model, which tracked the instrument's state and decided whether a step was legal.
-Control flow in Rust replaced both (@sec:harness): the compiler checks names and types, but whether a step is legal is left to the routine's author.
+Control flow in Rust replaced both: the compiler checks names and types, and the harness has since taken over the check of legal steps (@sec:harness).
 A shared store, which passed measurements between steps as JSON, broke its readers whenever the stored format changed; return values replaced it.
 A configuration file now holds a run's parameters, not its control flow.
 
@@ -59,7 +59,8 @@ Its #code("Routine::run")[`run`] method receives a runtime, #code("Rt"), which p
 - *Cleanup.*
   #code("Rt::guarded")[`rt.guarded`] pairs a body with a cleanup that runs however the body ends, restoring hardware such as a running scan or a changed scan speed.
 
-Whether an operation is legal in the instrument's current state remains the routine's responsibility (@sec:poc-lessons).
+Since the counted runs, the harness also checks a routine's preconditions before it starts and refuses commands that break a safety rule or an operator's limit, such as a pulse while the tip may be in contact.
+This has been tested against the mock backend only.
 
 Around the routine, the harness manages the run.
 It prepares the backend and sets what the routine declares it needs (for tip preparation, the Z home position and the safe-tip protection of @sec:outcomes).

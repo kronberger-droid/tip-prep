@@ -137,7 +137,7 @@ The code reference gives, for each part of the framework this report names, the 
 
     [on], [run the stability test], [`stable_tip_allowed_change`],
     [$0.2$ Hz], [tolerance between baseline and final reading], [`bias_range`],
-    [$0.01$ to $2$ V], [magnitudes the sweep steps through], [`bias_steps`],
+    [$0.2$ to $2$ V], [magnitudes the sweep steps through], [`bias_steps`],
     [$1000$], [steps per sweep], [`step_period_ms`],
     [$200$ ms], [time per step], [`polarity_mode`],
     [both], [sweep polarities, positive then negative], [`scan_speed_m_s`],
@@ -159,7 +159,7 @@ The code reference gives, for each part of the framework this report names, the 
     [
       Configuration fields that shape a run, with their defaults in rusty-tip.
       The fixed strategy takes a `voltage` and the linear one a `linear_clamp`, neither with a default; see @tab:run-params for the values the counted runs used.
-      Since the runs, `data_collection_duration_ms` ($500$ ms) sets the length of a reading in place of `stable_signal_samples`, and `max_unstable_sites` ($3$) limits the sites tried when readings fail the measurement gates.
+      Since the runs, `data_collection_duration_ms` ($500$ ms) sets the length of a reading in place of `stable_signal_samples`, and `max_unstable_sites` ($3$) limits the sites tried when readings fail the measurement gates; the tables `safety` and `tip_prep.contact_guard` are new and not listed.
     ],
     [Configuration fields and their defaults],
   ),

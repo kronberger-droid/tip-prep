@@ -96,7 +96,7 @@ Its run view is rebuilt from the run's log, so a live run and a reopened log sha
 ) <fig:workbench>
 
 #figure(
-  image("fig_config-form.png", width: 60%),
+  image(th.variant("fig_config-form.png"), width: 60%),
   caption: flex-caption(
     [
       The configuration form of the tip-preparation tool, showing the default values.

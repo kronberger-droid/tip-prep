@@ -82,7 +82,7 @@ A configuration change during tip preparation takes effect between cycles, excep
 The log alone therefore suffices to reconstruct what was run and with which parameters.
 
 Tip preparation runs from a command-line tool or as a tool of the workbench (@fig:workbench).
-Its setup there is a form generated from the configuration's schema.
+Its setup there is a form generated from the configuration's schema (@fig:config-form).
 Its run view is rebuilt from the run's log, so a live run and a reopened log share one code path.
 
 #figure(
@@ -94,3 +94,13 @@ Its run view is rebuilt from the run's log, so a live run and a reopened log sha
     [The tip-preparation tool of the workbench],
   ),
 ) <fig:workbench>
+
+#figure(
+  image("fig_config-form.png", width: 60%),
+  caption: flex-caption(
+    [
+      The configuration form of the tip-preparation tool, showing the default values.
+    ],
+    [The configuration form of the tip-preparation tool],
+  ),
+) <fig:config-form>

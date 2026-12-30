@@ -94,7 +94,9 @@ A batch still failing after the last retry is used anyway, with a warning, and m
 A run on a persistently noisy tip thus continues on the mean of its last batch.
 Both thresholds are set per run and can be loosened for noisier tips.
 The measurement gates judge how a batch varies, not where it lies, which leaves the blind spot of @sec:limitations.
-This section describes the measurement as the counted runs used it; @sec:limitations names what has changed since.
+This section describes the measurement as the counted runs used it.
+Since then, a reading lasts $500$ ms by default instead of a fixed number of samples, and a batch that holds one constant value no longer passes (@sec:limitations).
+Neither change has been tested on the instrument yet.
 
 == Sharpness and stability criteria <sec:criteria-applied>
 
@@ -119,15 +121,11 @@ Every sweep starts at a fresh site, so baseline and final reading come from diff
 The test therefore compares the apex across sites as well as across the sweep.
 
 If the two readings differ by at most a configured tolerance, $0.2$ Hz by default, the tip is stable and the run complete.
-Otherwise, the routine fires a pulse at the strategy's maximum voltage.
-It then resets the strategy to its starting voltage and returns to pulsing.
-This pulse fires with the tip still engaged from the final reading, because a pulse acts through the field at the apex.
-That field exists only near the surface, so a pulse fired with the tip withdrawn would reshape nothing.
-With the stability test switched off, a confirmed sharp tip ends the run.
+Otherwise, the routine fires a pulse at the strategy's maximum voltage, resets the strategy to its starting voltage and returns to pulsing.
 
 == Termination conditions and safety <sec:outcomes>
 
-Barring an error, a run ends in one of four outcomes: completed, cycle budget reached, time budget exhausted, or stopped by the operator.
+A run ends in one of four outcomes (completed, cycle budget reached, time budget exhausted, or stopped by the operator) or in an error, which the log records with its message.
 The time budget starts after the first approach, before the initial reading, so a stability test on a tip that arrives sharp already counts against it.
 Errors are reserved for what the routine cannot handle, such as an approach overrunning the approach timeout or a tripped safe-tip protection.
 

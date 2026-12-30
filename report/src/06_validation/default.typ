@@ -151,7 +151,7 @@ A further 290 readings failed the measurement gates on every retry and were used
 
 == Verification against the mock backend <sec:mock-results>
 
-The mock backend of @sec:controller-interface exercises paths that are hard or unwise to provoke on the instrument, from each outcome of the routine to injected faults and a panicking routine.
+The mock backend of @sec:controller-interface exercises paths that are hard or unsafe to trigger on the instrument, from each outcome of the routine to injected faults and a panicking routine.
 Each test checks that the tip ends withdrawn and that the run reports the right outcome.
 The time budget is the exception: it is tested on the cycle driver alone, not through a whole run.
 @tab:coverage sets these tests beside the runs on the instrument.

@@ -10,7 +10,7 @@ Sequence limits need the internal model of the instrument that the deleted engin
 The log allows a second kind of improvement: because every run can be reconstructed from it, parameter sweeps can run unattended, and a routine is improved by measuring it rather than by reasoning about it.
 
 A problem solved once on the harness is solved for every routine and every front end.
-Operating points and drift compensation exist as tools of the workbench, the CuO#sub[x]-row detector exists as an analyzer, and tilt compensation is planned.
+Operating points and drift compensation exist as tools of the workbench, and tilt compensation is planned.
 For an operator this is one workbench instead of a script per task.
 For an agent it is a set of tools with defined arguments, limits and a log.
 Language-model agents already run experiments and operate instruments, imperfectly @boiko2023 @mandal2025; standards for giving them tools and for reaching laboratory hardware are being written @mcp2024 @mhs2026.
@@ -26,7 +26,9 @@ A second backend remains the test of whether a routine written here runs elsewhe
 
 The criterion is the next thing to change.
 Defined terminations such as CO @gross2009 or CuO#sub[x] @wiesener2024 require judging a structure in an image, not a single value, and so does STM, where no frequency shift is available.
-Such a judgement needs a classifier: a trained model that a routine consults where it would consult an analyzer (@sec:analyzers).
+The framework's place for such a judgement is an analyzer: a pure function over a scan image and its pixel size, with no access to the instrument, so the same code can run on a live frame, over archived data and in a test.
+The CuO#sub[x]-row detector is the one analyzer so far, and it has been applied to archived images only.
+Judging the tip needs a classifier, a trained model consulted in the same place.
 A prototype of the boundary to such a model exists outside the released code.
 It passes the pixels as an npy array and the metadata as JSON, since models are written in Python and the control path is not.
 It treats an unreachable model and one that answers wrongly as distinct errors, because only the first justifies falling back to a simpler criterion.

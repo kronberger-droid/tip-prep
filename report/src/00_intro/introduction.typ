@@ -12,7 +12,7 @@ The automated approaches judge the tip from an image, a spectrum or the imprint 
 Most are tied to the surface they were trained or calibrated on, or to the setup they were written for.
 
 This work builds the conditioning loop on a signal that can be interpreted without image analysis: the frequency shift $Delta f$ of a qPlus force sensor, read each time the tip has approached the surface.
-It delivers nanonis-rs, a typed client for the instrument, which is programmed over the Transmission Control Protocol (TCP), and rusty-tip @rustytip, a framework for writing SPM routines, built on that client.
+It delivers nanonis-rs, a typed client for the instrument, which is controlled over the Transmission Control Protocol (TCP), and rusty-tip @rustytip, a framework for writing SPM routines, built on that client.
 Built on both, a tip-preparation routine conditions a tip by bias pulses until $Delta f$ indicates a sharp apex that holds at further sites and, optionally, under bias sweeps.
 The routine is considered successful if it reaches a confirmed sharp tip unattended and ends every run with the tip withdrawn, regardless of the outcome.
 It must also leave a log from which the run can be reconstructed.

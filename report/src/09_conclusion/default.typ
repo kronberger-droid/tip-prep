@@ -13,7 +13,7 @@ All run statistics in this report were computed from these logs alone, and they 
 
 These results hold for one instrument and one surface.
 The link between the frequency shift and image quality rests on operator experience and was illustrated, not calibrated.
-The sharp window and the pulse parameters have to be chosen for the instrument and surface at hand; good defaults help, but a single setting for all systems is neither expected nor intended.
+The sharp window and the pulse parameters have to be chosen for the tip, instrument and surface at hand; good defaults help, but a single setting for all systems is neither expected nor intended.
 Whether the routine itself carries over to another vendor's controller is still untested.
 The next step is a criterion that judges the image itself, which defined tip terminations require (@sec:outlook).
 Until then, a sharp tip on this system no longer needs an operator to watch over every pulse.

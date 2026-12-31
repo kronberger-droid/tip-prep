@@ -12,8 +12,8 @@ For the first, the deletions recorded there are evidence enough.
 For the second, three results of @sec:validation rest on the structure: every run statistic in that chapter was computed from the run logs alone, across thirteen source revisions (@sec:events); the paths of @tab:coverage that no counted run took are tested all the same, through the mock backend; and a configuration change mid-run and a second routine arrived without changes to the routine's control flow.
 
 The structure also opens three routes a script could not.
-Guards can move into the harness as policy, refusing unsafe sequences before they reach the instrument; the limits file of the control server is a first piece (@sec:outlook).
-The same server already gives an agent or a script read-only access to the instrument and to a run, so that data can be analysed in few steps and without risk to the tip.
+Guards can live in the harness as policy, refusing unsafe commands before they reach the instrument; its rules and limits are the first (@sec:harness).
+A control server already gives an agent or a script read-only access to the instrument and to a run, so that data can be analysed in few steps and without risk to the tip.
 And a routine written against the controller interface should run on another backend once one exists.
 
 Against that, the framework is large for what tip preparation alone needs: a fixed script with a minimal front end could condition a tip on this instrument.
@@ -47,7 +47,7 @@ That pulse fires where the tip may be in contact with the surface.
 The 290 readings that failed the measurement gates on every retry were used anyway, by design (@sec:measurement).
 This trades a stalled run for a decision on a doubtful number.
 Both cases have been addressed in the code since the runs.
-A batch that holds one constant value no longer passes the measurement gates, and a reading that fails them sends the tip to a fresh site before anything is decided.
+A batch that holds one constant value no longer passes the measurement gates, a tip in contact is backed off before it is pulsed, and a reading that fails them sends the tip to a fresh site before anything is decided.
 These changes are tested against the mock backend, not yet on the instrument.
 
 Several parts of the routine rest on little or no evidence from the instrument (@sec:mock-results).

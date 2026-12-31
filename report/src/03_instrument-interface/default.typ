@@ -67,7 +67,7 @@ Where a response is known to have grown across Nanonis versions, such as the sca
 The client treats a connection as unusable after its first failure.
 Any I/O error, and any response under a name other than the one requested, counts as such a failure.
 The connection's socket may then hold half a message, and the next response the client reads would belong to the wrong command.
-Every later command is refused until the caller explicitly reconnects, as the session of @sec:harness does.
+Every later command is refused until the caller reconnects, as the harness of @sec:harness does before it withdraws the tip.
 
 When the client is released (dropped, in Rust terms), it can withdraw the tip and make a coarse Z retract, but only on request and only while the connection is healthy.
 The routines of @sec:framework rely instead on the harness (@sec:harness), and the client's own withdrawal is a last resort for programs written directly against it.

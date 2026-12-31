@@ -4,9 +4,7 @@ The routine of @sec:routine is a step towards reliable automated tip functionali
 As routines are added and refined, their stability and safety can be improved in the framework once, for all of them.
 
 The harness is the place for these improvements.
-Guards that today live in one routine, such as the safe-tip handling of @sec:outcomes, can become harness policy that refuses an unsafe sequence before it reaches the instrument.
-Value limits are a first piece: the control server already loads an operator-written limits file, which bounds the bias, the pulse voltage, the coarse steps and the Z-controller setpoint that a request may ask for.
-Sequence limits need the internal model of the instrument that the deleted engine of @sec:poc-lessons carried, since requests that arrive from outside the compiled program can only be checked at run time.
+Its rules and limits already refuse unsafe commands (@sec:harness), and guards that still live in one routine, such as the safe-tip handling of @sec:outcomes, can follow.
 The log allows a second kind of improvement: because every run can be reconstructed from it, parameter sweeps can run unattended, and a routine is improved by measuring it rather than by reasoning about it.
 
 A problem solved once on the harness is solved for every routine and every front end.
@@ -15,11 +13,11 @@ For an operator this is one workbench instead of a script per task.
 For an agent it is a set of tools with defined arguments, limits and a log.
 Language-model agents already run experiments and operate instruments, imperfectly @boiko2023 @mandal2025; standards for giving them tools and for reaching laboratory hardware are being written @mcp2024 @mhs2026.
 Such agents have also conditioned STM tips end to end after a brief apprenticeship, reaching their limits where the effect of an action could not be observed directly or the agent's picture of the instrument did not contain the state that had changed @cheng2026.
-Those are the two things a framework like this one supplies around a routine: a measurement discipline that never assumes what a pulse has done (@sec:routine), and a harness in which the instrument's state can be modelled once, for every caller (@sec:poc-lessons).
+Those are the two things a framework like this one supplies around a routine: a measurement discipline that never assumes what a pulse has done (@sec:routine), and a harness in which the instrument's state is modelled once, for every caller (@sec:harness).
 The read-only half of such access exists: the control server answers requests from scripts and agents as JSON over a local socket.
 A command-line tool wraps it: each call sends one request and prints the reply.
 A run can thus be analysed in few steps and without risk to the tip.
-The acting half, routed through the same handles as a routine, does not exist yet and would need the model of the instrument named above.
+The acting half, routed through the same handles as a routine, does not exist yet.
 As agents improve, a toolbox of safe, defined operations gains value rather than losing it.
 This claim can be tested: the same task, first the analysis of a run and later a conditioning run against the mock backend, can be given to an agent with the toolbox and without it, and the steps, errors and outcomes compared.
 A second backend remains the test of whether a routine written here runs elsewhere (@sec:architecture-eval).
@@ -27,7 +25,8 @@ A second backend remains the test of whether a routine written here runs elsewhe
 The criterion is the next thing to change.
 Defined terminations such as CO @gross2009 or CuO#sub[x] @wiesener2024 require judging a structure in an image, not a single value, and so does STM, where no frequency shift is available.
 The framework's place for such a judgement is an analyzer: a pure function over a scan image and its pixel size, with no access to the instrument, so the same code can run on a live frame, over archived data and in a test.
-The CuO#sub[x]-row detector is the one analyzer so far, and it has been applied to archived images only.
+CuO#sub[x]-row detection is the main one so far, and it has been applied to archived and simulated images only.
+A routine that uses it to prepare an oxygen-terminated tip exists, but has run against the mock backend only.
 Judging the tip needs a classifier, a trained model consulted in the same place.
 A prototype of the boundary to such a model exists outside the released code.
 It passes the pixels as an npy array and the metadata as JSON, since models are written in Python and the control path is not.

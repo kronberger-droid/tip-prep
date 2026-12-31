@@ -126,7 +126,6 @@ const LISTINGS = [
         to: ['^        Ok\(cycles\.outcome\(\)\)$']
         cuts: [
           {from: ['^            if cycle % timing\.status_interval == 0 \{$'], to: ['^            }$']}
-          {from: ['^            let pulse_voltage = ', '^            log::info!\($'], to: ['^            \);$']}
           {from: ['^            if is_sharp \{$', '^                log::info!\($'], to: ['^                \);$']}
         ]
       }

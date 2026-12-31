@@ -10,7 +10,7 @@ It then states the limits of the criterion and of the recorded runs (@sec:limita
 For tip preparation alone, the framework is large.
 A fixed Python script could apply pulses, move the tip and read $Delta f$ on this instrument.
 Such a script, however, automates one task on one instrument.
-It often handles errors poorly, records little of what it did and contains little that another task could reuse.
+It often has little error handling, does not fully record what it did and is hard to reuse for another task.
 
 The present design is based on experience with the earlier ones (@sec:poc-lessons).
 Routines described in a configuration file could only be checked at run time, so a routine is now written as plain code.

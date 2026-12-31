@@ -51,7 +51,8 @@ In the framework, such a judgement belongs in an analyzer: a pure function over 
 The same code can thus run on a live frame, over archived data and in a test.
 The detection of CuO#sub[x] rows is one example, so far applied to archived and simulated images only.
 
-For a CuO#sub[x] tip, a promising criterion is its _fingerprint_: a close-up of the copper-oxide rows, scanned with the Z-controller off while the tip comes nearer step by step.
+A CuO#sub[x] tip can be verified by its _fingerprint_, the specific contrast of the copper-oxide rows in an image taken at constant height @moenig2027.
+The framework takes it as a close-up with the Z-controller off, while the tip comes nearer step by step.
 Once the surface oxygen repels the tip, the contrast across the rows inverts on the oxygen lines but not on the copper lines.
 This tests the termination itself, not only the sharpness, and needs no training data.
 The framework's check for this inversion found it in both recorded scans in which the tip approaches the rows, but it has not yet judged a tip on the instrument.

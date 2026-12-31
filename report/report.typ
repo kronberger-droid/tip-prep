@@ -1,7 +1,7 @@
 // Report template. The title page follows the LaTeX front page from
 // kronberger-droid/thesis-bachelor (`src/00_intro/title.tex`):
 //
-//   left-aligned logo, rules bracketing the document type and title, the
+//   logo (centred here), rules bracketing the document type and title, the
 //   institution below them, then the advisor list, the submitting author, and
 //   signature lines pushed to the foot of the page.
 //
@@ -328,7 +328,7 @@
     let gap = leading-for(sz.normal, baselineskip.normal)
 
     if logo != none {
-      image(width: logo-width, logo)
+      align(center, image(width: logo-width, logo))
     }
 
     // \vspace{2cm}, plus the \topsep the `center` environment opens with and

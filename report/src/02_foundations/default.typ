@@ -3,7 +3,7 @@
 = Foundations <sec:foundations>
 
 This chapter summarizes the physical background that the later chapters rely on and reviews prior work on tip conditioning.
-The interpretation of the frequency shift as an indicator of apex bluntness in @sec:apex is this work's own inference; all other material is prior work.
+The interpretation of the frequency shift as an indicator of apex sharpness in @sec:apex is this work's own inference; all other material is prior work.
 
 Scanning probe microscopy images a surface by scanning it with a sharp tip at a distance small enough for the two to interact.
 The measured interaction is either the tunnelling current that flows when a bias voltage is applied between tip and sample @binnig1982, or the force between tip and sample, detected through a cantilever @binnig1986.
@@ -19,7 +19,7 @@ The routine of @sec:routine reads this signal.
 
 The geometry and composition of the apex determine what the tip resolves: a blunt tip blurs an image @ceddia2024.
 
-The frequency shift can serve as an indicator of apex bluntness.
+The frequency shift can serve as an indicator of apex sharpness.
 The tip-sample force has a short-range part from chemical bonding between the apex atoms and the surface, and a long-range part from van der Waals and electrostatic forces @giessibl2019.
 The long-range part does not contribute to atomic resolution, but it grows with the amount of tip material close to the surface, and its use as an indicator rests on this dependence.
 The long-range force is weakly distance-dependent but large, and it contributes more to $Delta f$ the larger the oscillation amplitude @giessibl2019.
@@ -29,7 +29,7 @@ with the Hamaker constant $H$ @meyer2021[eq.~3.31].
 The electrostatic part likewise grows with $R$.
 At fixed separation and amplitude, a blunter apex thus shifts the frequency further negative.
 
-Reading $Delta f$ at a fixed tunnelling setpoint as an indicator of bluntness is this work's inference.
+Reading $Delta f$ at a fixed tunnelling setpoint as an indicator of sharpness is this work's inference.
 On a relatively clean surface, the feedback of scanning tunnelling microscopy (STM) sets similar tunnelling conditions from tip to tip, and with them a similar separation.
 At nonzero bias, short- and long-range forces both act, but under STM feedback a reasonably sharp tip sits far enough from the surface for the short-range part to contribute little.
 $Delta f$ close to zero then indicates a sharp apex.
@@ -39,7 +39,7 @@ The interpretation rests on operator experience; @fig:proxy illustrates it.
 Controlled functionalization gives the apex a defined termination.
 A CO-terminated tip resolved the chemical structure of a single molecule @gross2009.
 An oxygen-terminated copper tip (CuO#sub[x]) gives chemically selective contrast between metal and oxygen atoms on a range of metal-oxide surfaces @wiesener2024.
-This work uses partially oxidized Cu(110) as its model system, a surface sufficiently defined that a well-prepared tip is recognizable on it.
+This work uses partially oxidized Cu(110) as its model system, a surface sufficiently defined that a well-prepared tip is recognizable by the copper-oxide rows it resolves.
 
 == Tip conditioning and its systematization <sec:conditioning>
 

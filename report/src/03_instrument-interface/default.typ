@@ -4,7 +4,7 @@
 
 = The instrument protocol client <sec:interface>
 
-The Nanonis controller @nanonis is programmed over a TCP protocol.
+The Nanonis controller @nanonis is controlled over a TCP protocol.
 LabVIEW and the vendor's Python package @nanonisspm reach it as clients of this protocol, and so do community libraries, among them the Python library @nanonistcp that Scanbot runs on @ceddia2024.
 In this work, every higher layer reaches the instrument through one such client, nanonis-rs, a typed Rust library.
 This chapter works up from the transport to the client.
@@ -48,28 +48,19 @@ The protocol specification omits this format; only a vendor-supplied LabVIEW exa
 
 == Type safety in the client <sec:typed-api>
 
-Beyond the framing, the specification leaves much to the caller.
-Value arrays arrive untyped and arguments are positional.
-Signals are plain integers, and several per-command conventions exist only in the manual.
+The message format does not say what a value means.
+Arguments are positional, signals and settings are plain integers, and conventions differ between commands: a scan at constant linear speed is coded as $1$ when set and as $0$ when read.
 An unattended routine requires that every call either succeeds or reports why it failed, and that failures are predictable.
 
-The client answers with one function per command, so the argument order is fixed by a signature rather than remembered by the caller.
-For plain integers it uses newtypes, distinct types that each wrap an integer, such as a channel index constructible only within the logger's 24 channels or a motor step count checked to fit its field.
-For numeric codes it uses enumerations, such as the six motor directions.
-Commands with many optional settings take a set of named fields, a builder, in which an unset field means "no change".
-Argument order, numeric codes, and channel and step-count ranges thus move from run time to compile time.
-Signal indices do not: they are newtypes built without a range check, and conversion from a machine-sized integer truncates instead of failing.
+The client answers with one function per command, so its signature fixes the argument order.
+Numeric codes such as the six motor directions become enumerations.
+Commands with many optional settings take a set of named fields, in which an unset field means "no change".
 Of the 661 commands in the targeted specification revision, the client wraps 576 ($87 %$), including every scanning command.
 
-Errors are reported as typed variants, not as text.
-A connection failure, a timeout, a protocol violation, and an error reported by the instrument are the four variants.
-The last carries the instrument's code and description.
-The caller needs the distinction to choose its next step.
-Any nonzero error status counts as an error, even without a description.
+Errors are typed as well, since the caller needs the distinction to choose its next step: a connection failure, a timeout, a protocol violation, or an error reported by the instrument, with its code and description.
 
 Variation across installations is not captured by the types, and with one installation tested, the client cannot be assumed to cover it.
-Responses such as the scan properties have grown across Nanonis versions, and the specification is self-inconsistent in places, such as the number of unused header bytes, which differs between a request and a response.
-Each case is handled in the function for that command, where a caller would otherwise have had to know about it.
+Where a response is known to have grown across Nanonis versions, such as the scan properties, the function for that command handles it.
 
 == Connection failures and tip withdrawal <sec:connection>
 

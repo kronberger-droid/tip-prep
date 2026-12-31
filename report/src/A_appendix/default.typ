@@ -311,7 +311,7 @@ Each fragment is headed by its file and lines, which link to the repository; in 
     [maximum-voltage pulse],
     [pulse at the strategy's maximum voltage after a failed stability test, with the tip still engaged],
     [run],
-    [one execution of the routine; barring an error, it ends in one of four outcomes: completed, cycle budget reached, time budget exhausted, or stopped by the operator (@sec:outcomes)],
+    [one execution of the routine; it ends in one of four outcomes (completed, cycle budget reached, time budget exhausted, or stopped by the operator) or in an error (@sec:outcomes)],
     [cycle budget, time budget],
     [limits on the number of cycles and on the duration of a run, either of which can be left unset; an approach is bounded separately by the approach timeout],
     group-row(cols: 2)[Framework],

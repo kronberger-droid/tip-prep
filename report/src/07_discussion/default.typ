@@ -2,34 +2,41 @@
 
 = Discussion <sec:discussion>
 
-This chapter weighs the work as a whole: the architecture of @sec:framework against what it cost, the criterion of @sec:apex and the routine built on it against the evidence of @sec:validation, and both against the related work of @sec:conditioning.
-It also states how far the results can be trusted.
+This chapter first assesses whether the framework justifies its size (@sec:architecture-eval).
+It then states the limits of the criterion and of the recorded runs (@sec:limitations), and compares the work with other approaches to tip conditioning (@sec:comparison).
 
 == Assessment of the architecture <sec:architecture-eval>
 
-Whether the interfaces and boundaries of @sec:framework justify their cost must be judged against the shortcomings of @sec:poc-lessons and against what they delivered.
-For the first, the deletions recorded there are evidence enough.
-For the second, three results of @sec:validation rest on the structure: every run statistic in that chapter was computed from the run logs alone, across thirteen source revisions (@sec:events); the paths of @tab:coverage that no counted run took are tested all the same, through the mock backend; and a configuration change mid-run and a second routine arrived without changes to the routine's control flow.
+For tip preparation alone, the framework is large.
+A fixed Python script could pulse, move and read $Delta f$ on this instrument.
+But such a script automates one task on one machine.
+It often handles errors poorly, records little of what it did and offers no interface that another task could use, so the next task starts again from the beginning.
 
-The structure also opens three routes a script could not.
-Guards can live in the harness as policy, refusing unsafe commands before they reach the instrument; its rules and limits are the first (@sec:harness).
-A control server already gives an agent or a script read-only access to the instrument and to a run, so that data can be analysed in few steps and without risk to the tip.
-And a routine written against the controller interface should run on another backend once one exists.
+The present design follows from what the earlier ones taught (@sec:poc-lessons).
+Routines described in a configuration file could only be checked at run time, so a routine is now plain code.
+What every routine needs, such as error handling, cleanup, events and limits, sits in a harness around it and is written once (@sec:harness).
 
-Against that, the framework is large for what tip preparation alone needs: a fixed script with a minimal front end could condition a tip on this instrument.
+Tip preparation already gained from this structure.
+Every run statistic in @sec:validation was computed from the run logs alone, across thirteen source revisions (@sec:events).
+The paths of @tab:coverage that no counted run took are still tested, through the mock backend.
+A configuration change mid-run and a second routine arrived without changes to the routine's control flow.
 
-That a routine is portable across instruments is, so far, a design intention, not a result.
-The interface has two backends, the Nanonis backend and the mock, and the mock was written alongside the interface, so it shows that the interface can be implemented, not that it fits another vendor's model of an instrument.
-Only a backend for a second controller can show whether the capability set has the right granularity and whether a routine runs unchanged elsewhere; @sec:outlook returns to it.
+The size is justified by the larger goal, which is not one routine on one machine.
+This work assumes that the need for automated routines will grow, whether an operator or an agent starts them, and that such routines have to be trusted.
+Trust is easier to build if a routine consists of subroutines that are already tested, runs within enforced limits and leaves a log of every step.
+Each further routine should then cost less than the one before.
+The routine for an oxygen-terminated tip is a first example: it runs tip preparation as it is and adds only the steps that follow, though so far against the mock backend only (@sec:outlook).
+
+Portability across instruments is still a design intention, not a result.
+The mock was written alongside the interface, so it does not show that the interface fits another vendor's instrument.
+Only a backend for a second controller can show that.
 
 == Limitations of the criterion and the evidence <sec:limitations>
 
 One scalar stands in for the state of an atomic-scale apex.
 That it tracks image quality rests on operator experience; the three apexes of @sec:proxy-validation illustrate it, but they are no calibration.
-The sharp window and the stability tolerance were set on one instrument and one surface.
-Even there the choice is unsettled: the runs used four lower bounds of the window between $-1.0$ and $-2.0$ Hz (@tab:run-params).
-On another instrument or surface, the window, the tolerance and the pulse parameters have to be chosen again.
-Good defaults help with that choice, but a single setting for all systems is neither expected nor intended.
+The sharp window depends mainly on the history of the tip and the stability of the sensor, and to some extent on the surface.
+It is therefore a parameter, and the runs used four lower bounds between $-1.0$ and $-2.0$ Hz (@tab:run-params).
 
 The parameters were varied as the work went along, not in a designed comparison.
 The data therefore show that the routine reaches a confirmed sharp tip under a range of settings, not that one strategy, voltage or window does so faster than another.
@@ -50,19 +57,19 @@ Both cases have been addressed in the code since the runs.
 A batch that holds one constant value no longer passes the measurement gates, a tip in contact is backed off before it is pulsed, and a reading that fails them sends the tip to a fresh site before anything is decided.
 These changes are tested against the mock backend, not yet on the instrument.
 
-Several parts of the routine rest on little or no evidence from the instrument (@sec:mock-results).
-The one stability test was judged against a tolerance of $1.0$ Hz, where the default is $0.2$ Hz.
+The stability test was hardly used, since machine time went mostly into testing the code; it ran once, with a tolerance of $1.0$ Hz instead of the default $0.2$ Hz.
 The runs also span thirteen revisions of a development line.
 Every run is traceable through the revision its log records, but the runs were not all made on the same code.
 
 The criterion itself received less attention than the framework.
 Development time went into the harness, the client and the log rather than into the question of how to judge the tip.
-Operators assess a tip in real time from a few scan lines and their profiles, a classifier over a rolling window of scan lines has identified the tip state from a small fraction of an image @gordon2020, and more recent architectures could probably judge single lines with a confidence score.
-The routine decides on one scalar threshold instead; @sec:comparison sets this against the related work and @sec:outlook returns to it.
+Operators assess a tip from a few scan lines and their profiles, while the routine decides on one scalar threshold; @sec:image-criteria returns to this.
 
 == Comparison with related work <sec:comparison>
 
-Against that background, the approaches of @sec:conditioning differ in two things: what judges the tip and what the method is bound to.
+The routine itself is not much more than the procedure that operators in our laboratory follow by hand, automated.
+The approaches of @sec:conditioning differ from it, and from each other, in two things: what judges the tip and what the method is bound to.
+
 A standardized procedure such as mechanical annealing @tewari2017 needs no learned criterion, but runs as a script for one controller on a gold sample at liquid-helium temperature.
 Learned criteria @rashidi2018 @krull2020 @wang2021 judge tips well on the surface they were trained on.
 The labelled data each new surface needs make them costly @barker2024.
@@ -75,6 +82,10 @@ It also exposes hooks for the laboratory-specific parts, the same transferabilit
 It differs in what it judges, an imprint scan rather than a $Delta f$ reading (@sec:conditioning).
 This work also adds a typed client for the instrument (@sec:interface) and a log from which each run can be reconstructed (@sec:events).
 
-In return, this work asks that the routine be written down once and its window set for the surface at hand (@sec:limitations).
-It is bound to one vendor, as Scanbot is, until the backend for a second controller of @sec:architecture-eval exists.
+In return, this work asks that the routine be written down once and its window set for the tip and instrument at hand (@sec:limitations).
+It is bound to one vendor, as Scanbot is, until a backend for a second controller exists.
 But the binding sits in a backend behind an interface, not in the routine itself.
+
+The approaches differ in their criterion, but many of the steps around it recur: approach, move, scan, change the tip and judge it again.
+A framework that offers these steps as tested subroutines could host much of this prior work side by side, each method adding little more than its own criterion.
+@sec:outlook starts from this potential.
